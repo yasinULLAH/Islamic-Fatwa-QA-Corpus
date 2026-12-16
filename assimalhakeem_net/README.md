@@ -1,5 +1,7 @@
 # Sheikh Assim Al-Hakeem
 
+**25,297 records** · 71.74 MB · [download](#dataset-files) · [offline viewer](https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/) · [all datasets](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest)
+
 | | |
 | --- | --- |
 | Institution | Sheikh Assim Al-Hakeem |
@@ -10,14 +12,17 @@
 | Languages | `en` |
 | Records | **25,297** |
 | Dataset size | 71.74 MB |
+| Release | [`data-latest`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest) |
 
 ## Dataset files
 
-- `assimalhakeem_qa.jsonl` — 35.86 MB
+- [`assimalhakeem_qa.jsonl`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/download/data-latest/assimalhakeem_qa.jsonl) — 35.86 MB
 
-Each file is UTF-8 JSON Lines: one complete record per line, with `url`, `title`, `question`, `answer`, `institution`, `sect`, `fiqh` and `language`.
+Each link above downloads that file directly from the [`data-latest`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest) release — no build step, no authentication, no clone.
 
-Download the files from the corpus [Releases](../../releases) page, or open [`index.html`](../../index.html) and import them for offline search.
+The files are UTF-8 JSON Lines: one complete record per line, with `url`, `title`, `question`, `answer`, `institution`, `sect`, `fiqh` and `language`.
+
+Open the [offline viewer](https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/) and import a file for private in-browser search, or stream the JSON Lines straight into your pipeline.
 
 ## Licence & free-use request
 
@@ -27,8 +32,8 @@ Fatwa texts remain © their respective institutions and are provided free of cha
 
 > اللهم صلِّ على محمدٍ وعلى آل محمد
 
-Full terms: [Copyright & Free-Use Request](../../USAGE.md).
+Full terms: [Copyright & Free-Use Request](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/blob/main/USAGE.md).
 
 ---
 
-*This page is generated from the corpus index. Dataset files are distributed through Releases, not committed to this repository.*
+*This page is generated from the corpus index. Dataset files are distributed through GitHub Releases, never committed to this repository.*
