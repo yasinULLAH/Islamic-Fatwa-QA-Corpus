@@ -57,6 +57,12 @@ Each `.jsonl` file is UTF-8 JSON Lines with one record per line; each `.json` fi
 
 *Totals exclude `darulifta_info_multi_darulifta`, whose records are already counted under the institutions they were written for.*
 
-## Licence
+## Licence & free-use request
 
-Fatwa texts remain © their respective institutions and are provided for non-commercial education and research. The compilation is CC BY-NC-SA 4.0. See [License, Copyright & Legal Notices](../README.md#license-copyright--legal-notices).
+Fatwa texts remain © their respective institutions and are provided free of charge for non-commercial education and research. The compilation is CC BY-NC-SA 4.0.
+
+**Free use only** — free apps, free websites, free research and free teaching; not in paid apps, paywalls or anything sold. Please also make du'ā and keep the ṣalawāt line in your credits:
+
+> اللهم صلِّ على محمدٍ وعلى آل محمد
+
+Full terms, and copy-paste credit snippets in Markdown / HTML / plain text: [Copyright & Free-Use Request](../USAGE.md).
