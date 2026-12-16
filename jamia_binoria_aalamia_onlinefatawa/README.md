@@ -1,0 +1,27 @@
+# Darul Ifta Jamia Binoria Aalamia
+
+| | |
+| --- | --- |
+| Institution | Darul Ifta Jamia Binoria Aalamia |
+| Location | Karachi, Pakistan |
+| Website | https://www.onlinefatawa.com/ |
+| Sect | Deobandi |
+| Fiqh | Hanafi |
+| Languages | `ur`, `en` |
+| Records | **16,935** |
+| Dataset size | 104.47 MB |
+
+## Dataset files
+
+- `onlinefatawa_qa.json` — 52.24 MB
+- `onlinefatawa_qa.jsonl` — 52.23 MB
+
+Download the files from the corpus [Releases](../../releases) page, or open [`index.html`](../../index.html) and import them for offline search.
+
+## Licence
+
+Fatwa texts remain © their respective institutions and are provided for non-commercial education and research. The compilation is CC BY-NC-SA 4.0. See the root [README](../../README.md#license-copyright--legal-notices).
+
+---
+
+*This page is generated from the corpus index. Dataset files are distributed through Releases, not committed to this repository.*

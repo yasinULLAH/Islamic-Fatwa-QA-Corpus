@@ -1,0 +1,775 @@
+{
+  "updated_at": "2026-12-16T10:06:11.702725+00:00",
+  "project_count": 38,
+  "completed_projects": 38,
+  "total_completed_records": 555867,
+  "total_dataset_bytes": 4028989126,
+  "total_dataset_human": "3.75 GB",
+  "by_sect": [
+    {
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "folders": 20,
+      "records": 182325,
+      "dataset_bytes": 1233937264
+    },
+    {
+      "sect": "Salafi / Ahl-e-Hadees",
+      "fiqh": "none",
+      "folders": 10,
+      "records": 143010,
+      "dataset_bytes": 1294048707
+    },
+    {
+      "sect": "Sunni (Multi-Madhab)",
+      "fiqh": "Multi",
+      "folders": 1,
+      "records": 97641,
+      "dataset_bytes": 522179170
+    },
+    {
+      "sect": "Sunni (Multi-Madhab)",
+      "fiqh": "Multi-Madhab",
+      "folders": 2,
+      "records": 96677,
+      "dataset_bytes": 676678639
+    },
+    {
+      "sect": "Sunni (Multi-Scholar)",
+      "fiqh": "Multi",
+      "folders": 1,
+      "records": 17075,
+      "dataset_bytes": 116375263
+    },
+    {
+      "sect": "Barelvi (Ahle Sunnat)",
+      "fiqh": "Hanafi",
+      "folders": 2,
+      "records": 16730,
+      "dataset_bytes": 172949722
+    },
+    {
+      "sect": "Sunni (Multi-Madhab)",
+      "fiqh": "Hanafi / Shafi'i / Maliki",
+      "folders": 1,
+      "records": 1939,
+      "dataset_bytes": 11049816
+    },
+    {
+      "sect": "Sunni (Hanafi)",
+      "fiqh": "Hanafi",
+      "folders": 1,
+      "records": 470,
+      "dataset_bytes": 1770545
+    }
+  ],
+  "projects": [
+    {
+      "folder": "al_jamiatul_ashrafia_mubarakpur",
+      "institution": "Darul Ifta Al-Jamiatul Ashrafia",
+      "location": "Mubarakpur, Azamgarh, UP, India",
+      "website": "https://aljamiatulashrafia.in/darul-ifta.php",
+      "sect": "Barelvi (Ahle Sunnat)",
+      "fiqh": "Hanafi",
+      "languages": [
+        "ur",
+        "en"
+      ],
+      "records": 2416,
+      "dataset_bytes": 14831853,
+      "dataset_human": "14.14 MB",
+      "datasets": {
+        "aljamiatulashrafia_qa.json": 7417136,
+        "aljamiatulashrafia_qa.jsonl": 7414717
+      }
+    },
+    {
+      "folder": "almuftionline_jamiatur_rasheed_karachi",
+      "institution": "Al Mufti Online — Darul Ifta Jamiatur Rasheed",
+      "location": "Karachi, Pakistan",
+      "website": "https://almuftionline.com/",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "records": 16429,
+      "dataset_bytes": 184854338,
+      "dataset_human": "176.29 MB",
+      "datasets": {
+        "almuftionline_qa.json": 92435386,
+        "almuftionline_qa.jsonl": 92418952
+      }
+    },
+    {
+      "folder": "askmahad_mahad_ul_faqeer_jhang",
+      "institution": "Ask Mahad — Mahad-ul-Faqeer Al-Islami",
+      "location": "Jhang, Pakistan",
+      "website": "https://www.askmahad.org/",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "ur",
+        "en"
+      ],
+      "records": 3029,
+      "dataset_bytes": 15823056,
+      "dataset_human": "15.09 MB",
+      "datasets": {
+        "askmahad_qa.json": 7913044,
+        "askmahad_qa.jsonl": 7910012
+      }
+    },
+    {
+      "folder": "assimalhakeem_net",
+      "institution": "Sheikh Assim Al-Hakeem",
+      "location": "Jeddah, Saudi Arabia (Global English Q&A)",
+      "website": "https://www.assimalhakeem.net/",
+      "sect": "Salafi / Ahl-e-Hadees",
+      "fiqh": "none",
+      "languages": [
+        "en"
+      ],
+      "records": 25297,
+      "dataset_bytes": 75226211,
+      "dataset_human": "71.74 MB",
+      "datasets": {
+        "assimalhakeem_qa.json": 37624767,
+        "assimalhakeem_qa.jsonl": 37601444
+      }
+    },
+    {
+      "folder": "binbaz_org_sa",
+      "institution": "Shaykh Ibn Baz Official Archive",
+      "location": "Saudi Arabia (binbaz.org.sa)",
+      "website": "https://binbaz.org.sa/fatwas",
+      "sect": "Salafi / Ahl-e-Hadees",
+      "fiqh": "none",
+      "languages": [
+        "ar"
+      ],
+      "records": 24133,
+      "dataset_bytes": 125740990,
+      "dataset_human": "119.92 MB",
+      "datasets": {
+        "binbaz_qa.json": 64040753,
+        "binbaz_qa.jsonl": 61700237
+      }
+    },
+    {
+      "folder": "binothaimeen_net",
+      "institution": "Shaykh Ibn Uthaymeen Official Archive",
+      "location": "Saudi Arabia (binothaimeen.net)",
+      "website": "https://binothaimeen.net/",
+      "sect": "Salafi / Ahl-e-Hadees",
+      "fiqh": "none",
+      "languages": [
+        "ar"
+      ],
+      "records": 16793,
+      "dataset_bytes": 238287011,
+      "dataset_human": "227.25 MB",
+      "datasets": {
+        "binothaimeen_qa.json": 119664654,
+        "binothaimeen_qa.jsonl": 118622357
+      }
+    },
+    {
+      "folder": "dar_alifta_org",
+      "institution": "Dar al-Ifta al-Misriyyah (English)",
+      "location": "Cairo, Egypt",
+      "website": "https://www.dar-alifta.org/en/fatwa",
+      "sect": "Sunni (Multi-Madhab)",
+      "fiqh": "Hanafi / Shafi'i / Maliki",
+      "languages": [
+        "en"
+      ],
+      "records": 1939,
+      "dataset_bytes": 11049816,
+      "dataset_human": "10.54 MB",
+      "datasets": {
+        "daralifta_qa.json": 5595683,
+        "daralifta_qa.jsonl": 5454133
+      }
+    },
+    {
+      "folder": "darul_ifta_birmingham",
+      "institution": "Darul Ifta Birmingham",
+      "location": "Birmingham, United Kingdom",
+      "website": "https://daruliftabirmingham.co.uk/",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "records": 9547,
+      "dataset_bytes": 68985662,
+      "dataset_human": "65.79 MB",
+      "datasets": {
+        "daruliftabirmingham_qa.json": 34497607,
+        "daruliftabirmingham_qa.jsonl": 34488055
+      }
+    },
+    {
+      "folder": "darul_ifta_sadiqabad",
+      "institution": "Darul Ifta Sadiqabad",
+      "location": "Sadiqabad, Punjab, Pakistan",
+      "website": "https://darulifta.info/d/daruliftasadiqabad",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "records": 91,
+      "dataset_bytes": 121044,
+      "dataset_human": "118.21 KB",
+      "datasets": {
+        "daruliftasadiqabad_qa.json": 60570,
+        "daruliftasadiqabad_qa.jsonl": 60474
+      }
+    },
+    {
+      "folder": "darul_uloom_deoband",
+      "institution": "Darul Uloom Deoband — Darul Ifta",
+      "location": "Deoband, UP, India",
+      "website": "https://darulifta-deoband.com/",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "ur",
+        "en"
+      ],
+      "records": 35932,
+      "dataset_bytes": 116717545,
+      "dataset_human": "111.31 MB",
+      "datasets": {
+        "darulifta_deoband_qa.json": 58376741,
+        "darulifta_deoband_qa.jsonl": 58340804
+      }
+    },
+    {
+      "folder": "darul_uloom_haqqania_akora_khattak",
+      "institution": "Darul Ifta Darul Uloom Haqqania",
+      "location": "Akora Khattak, KP, Pakistan",
+      "website": "https://darulifta.info/d/haqqania",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "records": 6,
+      "dataset_bytes": 7651,
+      "dataset_human": "7.47 KB",
+      "datasets": {
+        "haqqania_qa.json": 3831,
+        "haqqania_qa.jsonl": 3820
+      }
+    },
+    {
+      "folder": "darul_uloom_waqf_deoband",
+      "institution": "Darul Ifta Darul Uloom Waqf Deoband",
+      "location": "Deoband, UP, India",
+      "website": "https://darulifta.info/d/deobandw",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "records": 825,
+      "dataset_bytes": 3654984,
+      "dataset_human": "3.49 MB",
+      "datasets": {
+        "deobandw_qa.json": 1827907,
+        "deobandw_qa.jsonl": 1827077
+      }
+    },
+    {
+      "folder": "darulfiqh_com",
+      "institution": "Darul Fiqh (Mufti Faraz Adam)",
+      "location": "United Kingdom",
+      "website": "https://darulfiqh.com/",
+      "sect": "Sunni (Hanafi)",
+      "fiqh": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "records": 470,
+      "dataset_bytes": 1770545,
+      "dataset_human": "1.69 MB",
+      "datasets": {
+        "darulfiqh_qa.json": 885509,
+        "darulfiqh_qa.jsonl": 885036
+      }
+    },
+    {
+      "folder": "darulifta_ahlesunnat_dawateislami_fatwaqa",
+      "institution": "Darul Ifta Ahlesunnat (Dawat-e-Islami)",
+      "location": "Karachi, Pakistan (HQ)",
+      "website": "https://www.fatwaqa.com/",
+      "sect": "Barelvi (Ahle Sunnat)",
+      "fiqh": "Hanafi",
+      "languages": [
+        "ur",
+        "en"
+      ],
+      "records": 14314,
+      "dataset_bytes": 158117869,
+      "dataset_human": "150.79 MB",
+      "datasets": {
+        "fatwaqa_qa.json": 79066093,
+        "fatwaqa_qa.jsonl": 79051776
+      }
+    },
+    {
+      "folder": "darulifta_al_ikhlas_karachi",
+      "institution": "Darulifta Al-Ikhlas",
+      "location": "Gulshan-e-Iqbal, Karachi, Pakistan",
+      "website": "https://alikhlasonline.com/",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "ur",
+        "en"
+      ],
+      "records": 14731,
+      "dataset_bytes": 101619344,
+      "dataset_human": "96.91 MB",
+      "datasets": {
+        "alikhlasonline_qa.json": 50817040,
+        "alikhlasonline_qa.jsonl": 50802304
+      }
+    },
+    {
+      "folder": "darulifta_info_multi_darulifta",
+      "institution": "Darulifta.info Multi-Institution Hub",
+      "location": "Multi-institution (Pakistan & India)",
+      "website": "https://darulifta.info/",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "records": 19991,
+      "dataset_bytes": 59912269,
+      "dataset_human": "57.14 MB",
+      "datasets": {
+        "darulifta_info_qa.jsonl": 59912269
+      }
+    },
+    {
+      "folder": "fatwa_online_com",
+      "institution": "Fatwa-Online",
+      "location": "Global (Salafi / Ahl-e-Hadees English)",
+      "website": "https://www.fatwa-online.com/category/fatwa/",
+      "sect": "Salafi / Ahl-e-Hadees",
+      "fiqh": "none",
+      "languages": [
+        "en"
+      ],
+      "records": 1978,
+      "dataset_bytes": 5307884,
+      "dataset_human": "5.06 MB",
+      "datasets": {
+        "fatwaonline_qa.json": 2739253,
+        "fatwaonline_qa.jsonl": 2568631
+      }
+    },
+    {
+      "folder": "islamqa_info_arabic",
+      "institution": "Islam Q&A — Arabic (islamqa.info)",
+      "location": "Global (Salafi / Ahl-e-Hadees)",
+      "website": "https://islamqa.info/ar",
+      "sect": "Salafi / Ahl-e-Hadees",
+      "fiqh": "none",
+      "languages": [
+        "ar"
+      ],
+      "records": 32626,
+      "dataset_bytes": 408235829,
+      "dataset_human": "389.32 MB",
+      "datasets": {
+        "islamqainfoar_qa.json": 204134230,
+        "islamqainfoar_qa.jsonl": 204101599
+      }
+    },
+    {
+      "folder": "islamqa_info_english",
+      "institution": "Islam Q&A — English (islamqa.info)",
+      "location": "Global (Salafi / Ahl-e-Hadees)",
+      "website": "https://islamqa.info/en",
+      "sect": "Salafi / Ahl-e-Hadees",
+      "fiqh": "none",
+      "languages": [
+        "en"
+      ],
+      "records": 15834,
+      "dataset_bytes": 148146511,
+      "dataset_human": "141.28 MB",
+      "datasets": {
+        "islamqainfoen_qa.json": 74081175,
+        "islamqainfoen_qa.jsonl": 74065336
+      }
+    },
+    {
+      "folder": "islamqa_info_french",
+      "institution": "Islam Q&A — French (islamqa.info)",
+      "location": "Global (Salafi / Ahl-e-Hadees)",
+      "website": "https://islamqa.info/fr",
+      "sect": "Salafi / Ahl-e-Hadees",
+      "fiqh": "none",
+      "languages": [
+        "fr"
+      ],
+      "records": 7867,
+      "dataset_bytes": 73328380,
+      "dataset_human": "69.93 MB",
+      "datasets": {
+        "islamqainfofr_qa.json": 36668126,
+        "islamqainfofr_qa.jsonl": 36660254
+      }
+    },
+    {
+      "folder": "islamqa_info_indonesian",
+      "institution": "Islam Q&A — Indonesian (islamqa.info)",
+      "location": "Global (Salafi / Ahl-e-Hadees)",
+      "website": "https://islamqa.info/id",
+      "sect": "Salafi / Ahl-e-Hadees",
+      "fiqh": "none",
+      "languages": [
+        "id"
+      ],
+      "records": 5974,
+      "dataset_bytes": 64494159,
+      "dataset_human": "61.51 MB",
+      "datasets": {
+        "islamqainfoid_qa.json": 32250069,
+        "islamqainfoid_qa.jsonl": 32244090
+      }
+    },
+    {
+      "folder": "islamqa_info_turkish",
+      "institution": "Islam Q&A — Turkish (islamqa.info)",
+      "location": "Global (Salafi / Ahl-e-Hadees)",
+      "website": "https://islamqa.info/tr",
+      "sect": "Salafi / Ahl-e-Hadees",
+      "fiqh": "none",
+      "languages": [
+        "tr"
+      ],
+      "records": 3439,
+      "dataset_bytes": 32558970,
+      "dataset_human": "31.05 MB",
+      "datasets": {
+        "islamqainfotr_qa.json": 16281207,
+        "islamqainfotr_qa.jsonl": 16277763
+      }
+    },
+    {
+      "folder": "islamqa_info_urdu",
+      "institution": "Islam Q&A — Urdu (islamqa.info)",
+      "location": "Global (Salafi / Ahl-e-Hadees)",
+      "website": "https://islamqa.info/ur",
+      "sect": "Salafi / Ahl-e-Hadees",
+      "fiqh": "none",
+      "languages": [
+        "ur"
+      ],
+      "records": 9069,
+      "dataset_bytes": 122722762,
+      "dataset_human": "117.04 MB",
+      "datasets": {
+        "islamqainfourdu_qa.json": 61365917,
+        "islamqainfourdu_qa.jsonl": 61356845
+      }
+    },
+    {
+      "folder": "islamqa_org_hub",
+      "institution": "IslamQA.org — Multi-Madhab Fatwa Hub",
+      "location": "Global aggregator (47 Darul Iftas)",
+      "website": "https://islamqa.org/",
+      "sect": "Sunni (Multi-Madhab)",
+      "fiqh": "Multi",
+      "languages": [
+        "en"
+      ],
+      "records": 97641,
+      "dataset_bytes": 522179170,
+      "dataset_human": "497.99 MB",
+      "datasets": {
+        "islamqaorg_qa.json": 261138407,
+        "islamqaorg_qa.jsonl": 261040763
+      }
+    },
+    {
+      "folder": "islamweb_arabic",
+      "institution": "IslamWeb Fatwa Center — Arabic",
+      "location": "Doha, Qatar (Global Arabic Q&A)",
+      "website": "https://www.islamweb.net/ar/fatawa/",
+      "sect": "Sunni (Multi-Madhab)",
+      "fiqh": "Multi-Madhab",
+      "languages": [
+        "ar"
+      ],
+      "records": 67495,
+      "dataset_bytes": 499954190,
+      "dataset_human": "476.79 MB",
+      "datasets": {
+        "islamweb_ar_qa.json": 254127212,
+        "islamweb_ar_qa.jsonl": 245826978
+      }
+    },
+    {
+      "folder": "islamweb_english",
+      "institution": "IslamWeb Fatwa Center — English",
+      "location": "Doha, Qatar (Global English Q&A)",
+      "website": "https://www.islamweb.net/en/fatawa/",
+      "sect": "Sunni (Multi-Madhab)",
+      "fiqh": "Multi-Madhab",
+      "languages": [
+        "en"
+      ],
+      "records": 29182,
+      "dataset_bytes": 176724449,
+      "dataset_human": "168.54 MB",
+      "datasets": {
+        "islamweb_en_qa.json": 90104487,
+        "islamweb_en_qa.jsonl": 86619962
+      }
+    },
+    {
+      "folder": "jamia_ashrafia_lahore",
+      "institution": "Darul Ifta Jamia Ashrafia Lahore",
+      "location": "Lahore, Pakistan",
+      "website": "https://darulifta.info/d/ashrafia",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "records": 983,
+      "dataset_bytes": 4899448,
+      "dataset_human": "4.67 MB",
+      "datasets": {
+        "ashrafia_lahore_qa.json": 2450218,
+        "ashrafia_lahore_qa.jsonl": 2449230
+      }
+    },
+    {
+      "folder": "jamia_ashraful_madaris_karachi",
+      "institution": "Darul Ifta Jamia Ashraful Madaris",
+      "location": "Karachi, Pakistan",
+      "website": "https://darulifta.info/d/ashrafulmadaris",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "records": 32,
+      "dataset_bytes": 43513,
+      "dataset_human": "42.49 KB",
+      "datasets": {
+        "ashrafulmadaris_qa.json": 21775,
+        "ashrafulmadaris_qa.jsonl": 21738
+      }
+    },
+    {
+      "folder": "jamia_binoria_aalamia_onlinefatawa",
+      "institution": "Darul Ifta Jamia Binoria Aalamia",
+      "location": "Karachi, Pakistan",
+      "website": "https://www.onlinefatawa.com/",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "ur",
+        "en"
+      ],
+      "records": 16935,
+      "dataset_bytes": 109545782,
+      "dataset_human": "104.47 MB",
+      "datasets": {
+        "onlinefatawa_qa.json": 54781361,
+        "onlinefatawa_qa.jsonl": 54764421
+      }
+    },
+    {
+      "folder": "jamia_darul_uloom_karachi",
+      "institution": "Darul Ifta Jamia Darul Uloom Karachi",
+      "location": "Karachi, Pakistan",
+      "website": "https://darululoomkarachi.edu.pk/",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "records": 1035,
+      "dataset_bytes": 1456484,
+      "dataset_human": "1.39 MB",
+      "datasets": {
+        "darululoomkarachi_qa.json": 728762,
+        "darululoomkarachi_qa.jsonl": 727722
+      }
+    },
+    {
+      "folder": "jamia_darul_uloom_yaseenul_quran_karachi",
+      "institution": "Darul Ifta Jamia Darul Uloom Yaseenul Quran",
+      "location": "Karachi, Pakistan",
+      "website": "https://darulifta.info/d/yaseenulquran",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "records": 28,
+      "dataset_bytes": 38681,
+      "dataset_human": "37.77 KB",
+      "datasets": {
+        "yaseenulquran_qa.json": 19357,
+        "yaseenulquran_qa.jsonl": 19324
+      }
+    },
+    {
+      "folder": "jamia_farooqia_karachi",
+      "institution": "Darul Ifta Jamia Farooqia",
+      "location": "Karachi, Pakistan",
+      "website": "https://farooqia.com/",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "records": 3861,
+      "dataset_bytes": 26864366,
+      "dataset_human": "25.62 MB",
+      "datasets": {
+        "farooqia_qa.json": 13436034,
+        "farooqia_qa.jsonl": 13428332
+      }
+    },
+    {
+      "folder": "jamia_khairul_madaris_multan",
+      "institution": "Darul Ifta Jamia Khair-ul-Madaris",
+      "location": "Multan, Pakistan",
+      "website": "https://darulifta.info/d/khairulmadaris",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "records": 56,
+      "dataset_bytes": 76987,
+      "dataset_human": "75.18 KB",
+      "datasets": {
+        "khairulmadaris_qa.json": 38524,
+        "khairulmadaris_qa.jsonl": 38463
+      }
+    },
+    {
+      "folder": "jamia_uloom_islamia_banuri_town_karachi",
+      "institution": "Jamia Uloom-ul-Islamia Allama Muhammad Yousuf Banuri Town",
+      "location": "Karachi, Pakistan",
+      "website": "https://www.banuri.edu.pk/",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "records": 68830,
+      "dataset_bytes": 523333371,
+      "dataset_human": "499.09 MB",
+      "datasets": {
+        "banuri_qa.json": 261701102,
+        "banuri_qa.jsonl": 261632269
+      }
+    },
+    {
+      "folder": "jamia_usmania_peshawar",
+      "institution": "Darul Ifta Jamia Usmania",
+      "location": "Peshawar, Pakistan",
+      "website": "https://usmaniapsh.com/",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "records": 7613,
+      "dataset_bytes": 56273556,
+      "dataset_human": "53.67 MB",
+      "datasets": {
+        "usmaniapsh_qa.json": 28140587,
+        "usmaniapsh_qa.jsonl": 28132969
+      }
+    },
+    {
+      "folder": "jamiat_ulama_kzn",
+      "institution": "Jamiatul Ulama KZN — Fatwa Department",
+      "location": "Durban, South Africa",
+      "website": "https://jamiat.org.za/",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "records": 1537,
+      "dataset_bytes": 13056640,
+      "dataset_human": "12.45 MB",
+      "datasets": {
+        "jamiatkzn_qa.json": 6529088,
+        "jamiatkzn_qa.jsonl": 6527552
+      }
+    },
+    {
+      "folder": "mathabah_org",
+      "institution": "Mathabah Institute (Mufti Yusuf Badat)",
+      "location": "Toronto, Canada",
+      "website": "https://mathabah.org/qa/",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "en"
+      ],
+      "records": 706,
+      "dataset_bytes": 5817513,
+      "dataset_human": "5.55 MB",
+      "datasets": {
+        "mathabah_qa.json": 2909112,
+        "mathabah_qa.jsonl": 2908401
+      }
+    },
+    {
+      "folder": "sabeel_ur_rashad_bangalore",
+      "institution": "Darul Uloom Sabeel-ur-Rashad — Bangalore",
+      "location": "Bangalore, India",
+      "website": "https://www.sabeelurrashad.com/",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "records": 119,
+      "dataset_bytes": 747299,
+      "dataset_human": "729.78 KB",
+      "datasets": {
+        "sabeel_qa.json": 379363,
+        "sabeel_qa.jsonl": 367936
+      }
+    },
+    {
+      "folder": "seekersguidance_answers",
+      "institution": "SeekersGuidance Answers",
+      "location": "Global (Hanafi + Shafi'i scholars)",
+      "website": "https://seekersguidance.org/answers/",
+      "sect": "Sunni (Multi-Scholar)",
+      "fiqh": "Multi",
+      "languages": [
+        "en"
+      ],
+      "records": 17075,
+      "dataset_bytes": 116375263,
+      "dataset_human": "110.98 MB",
+      "datasets": {
+        "seekersguidance_qa.json": 58014348,
+        "seekersguidance_qa.jsonl": 58360915
+      }
+    }
+  ]
+}
