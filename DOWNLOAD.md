@@ -4,7 +4,7 @@ The Q&A datasets are **not committed to this repository**. They are published as
 
 ## How to get the data
 
-1. Open the [Releases](../../releases) page and pick the newest `data-*` release.
+1. Open the [`data-latest` release](../../releases/latest). It is updated in place, so the download links never change.
 2. Download the `*_qa.jsonl` file(s) for the institutions you need.
 3. Open [`index.html`](../index.html) in a browser and import the file(s) for offline, private, in-browser search. Nothing is uploaded anywhere.
 
