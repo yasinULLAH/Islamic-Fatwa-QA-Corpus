@@ -18,7 +18,7 @@
 
 - [`darulifta_info_qa.jsonl`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/download/data-latest/darulifta_info_qa.jsonl) — 57.14 MB
 
-Each link above downloads that file directly from the [`data-latest`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest) release — no build step, no authentication, no clone.
+Each link downloads that file directly from the [`data-latest`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest) release — no clone, no build, no authentication.
 
 The files are UTF-8 JSON Lines: one complete record per line, with `url`, `title`, `question`, `answer`, `institution`, `sect`, `fiqh` and `language`.
 
@@ -36,4 +36,4 @@ Full terms: [Copyright & Free-Use Request](https://github.com/yasinULLAH/Islamic
 
 ---
 
-*This page is generated from the corpus index. Dataset files are distributed through GitHub Releases, never committed to this repository.*
+*This page is generated from the corpus index. Dataset files are distributed through GitHub Releases, not committed to this repository.*

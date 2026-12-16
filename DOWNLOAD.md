@@ -2,7 +2,7 @@
 
 **555,867 records · 39 institutions · 1.92 GB.** Every file below is a direct download link — no clone, no build, no token.
 
-The datasets are **not committed to this repository**; they live as assets of the [`data-latest`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest) release, which is updated in place so these links stay valid.
+The datasets are **not committed to this repository** (GitHub caps files at 100 MB and this corpus is 1.92 GB). They live as assets of the [`data-latest`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest) release, which is updated in place so these links never break.
 
 ## How to use it
 
