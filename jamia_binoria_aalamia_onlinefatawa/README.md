@@ -13,8 +13,9 @@
 
 ## Dataset files
 
-- `onlinefatawa_qa.json` — 52.24 MB
 - `onlinefatawa_qa.jsonl` — 52.23 MB
+
+Each file is UTF-8 JSON Lines: one complete record per line, with `url`, `title`, `question`, `answer`, `institution`, `sect`, `fiqh` and `language`.
 
 Download the files from the corpus [Releases](../../releases) page, or open [`index.html`](../../index.html) and import them for offline search.
 

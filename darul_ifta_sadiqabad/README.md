@@ -13,8 +13,9 @@
 
 ## Dataset files
 
-- `daruliftasadiqabad_qa.json` — 59.15 KB
 - `daruliftasadiqabad_qa.jsonl` — 59.06 KB
+
+Each file is UTF-8 JSON Lines: one complete record per line, with `url`, `title`, `question`, `answer`, `institution`, `sect`, `fiqh` and `language`.
 
 Download the files from the corpus [Releases](../../releases) page, or open [`index.html`](../../index.html) and import them for offline search.
 

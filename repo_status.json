@@ -79,7 +79,6 @@
       "dataset_bytes": 14831853,
       "dataset_human": "14.14 MB",
       "datasets": {
-        "aljamiatulashrafia_qa.json": 7417136,
         "aljamiatulashrafia_qa.jsonl": 7414717
       }
     },
@@ -97,7 +96,6 @@
       "dataset_bytes": 184854338,
       "dataset_human": "176.29 MB",
       "datasets": {
-        "almuftionline_qa.json": 92435386,
         "almuftionline_qa.jsonl": 92418952
       }
     },
@@ -116,7 +114,6 @@
       "dataset_bytes": 15823056,
       "dataset_human": "15.09 MB",
       "datasets": {
-        "askmahad_qa.json": 7913044,
         "askmahad_qa.jsonl": 7910012
       }
     },
@@ -134,7 +131,6 @@
       "dataset_bytes": 75226211,
       "dataset_human": "71.74 MB",
       "datasets": {
-        "assimalhakeem_qa.json": 37624767,
         "assimalhakeem_qa.jsonl": 37601444
       }
     },
@@ -152,7 +148,6 @@
       "dataset_bytes": 125740990,
       "dataset_human": "119.92 MB",
       "datasets": {
-        "binbaz_qa.json": 64040753,
         "binbaz_qa.jsonl": 61700237
       }
     },
@@ -170,7 +165,6 @@
       "dataset_bytes": 238287011,
       "dataset_human": "227.25 MB",
       "datasets": {
-        "binothaimeen_qa.json": 119664654,
         "binothaimeen_qa.jsonl": 118622357
       }
     },
@@ -188,7 +182,6 @@
       "dataset_bytes": 11049816,
       "dataset_human": "10.54 MB",
       "datasets": {
-        "daralifta_qa.json": 5595683,
         "daralifta_qa.jsonl": 5454133
       }
     },
@@ -206,7 +199,6 @@
       "dataset_bytes": 68985662,
       "dataset_human": "65.79 MB",
       "datasets": {
-        "daruliftabirmingham_qa.json": 34497607,
         "daruliftabirmingham_qa.jsonl": 34488055
       }
     },
@@ -224,7 +216,6 @@
       "dataset_bytes": 121044,
       "dataset_human": "118.21 KB",
       "datasets": {
-        "daruliftasadiqabad_qa.json": 60570,
         "daruliftasadiqabad_qa.jsonl": 60474
       }
     },
@@ -243,7 +234,6 @@
       "dataset_bytes": 116717545,
       "dataset_human": "111.31 MB",
       "datasets": {
-        "darulifta_deoband_qa.json": 58376741,
         "darulifta_deoband_qa.jsonl": 58340804
       }
     },
@@ -261,7 +251,6 @@
       "dataset_bytes": 7651,
       "dataset_human": "7.47 KB",
       "datasets": {
-        "haqqania_qa.json": 3831,
         "haqqania_qa.jsonl": 3820
       }
     },
@@ -279,7 +268,6 @@
       "dataset_bytes": 3654984,
       "dataset_human": "3.49 MB",
       "datasets": {
-        "deobandw_qa.json": 1827907,
         "deobandw_qa.jsonl": 1827077
       }
     },
@@ -297,7 +285,6 @@
       "dataset_bytes": 1770545,
       "dataset_human": "1.69 MB",
       "datasets": {
-        "darulfiqh_qa.json": 885509,
         "darulfiqh_qa.jsonl": 885036
       }
     },
@@ -316,7 +303,6 @@
       "dataset_bytes": 158117869,
       "dataset_human": "150.79 MB",
       "datasets": {
-        "fatwaqa_qa.json": 79066093,
         "fatwaqa_qa.jsonl": 79051776
       }
     },
@@ -335,7 +321,6 @@
       "dataset_bytes": 101619344,
       "dataset_human": "96.91 MB",
       "datasets": {
-        "alikhlasonline_qa.json": 50817040,
         "alikhlasonline_qa.jsonl": 50802304
       }
     },
@@ -370,7 +355,6 @@
       "dataset_bytes": 5307884,
       "dataset_human": "5.06 MB",
       "datasets": {
-        "fatwaonline_qa.json": 2739253,
         "fatwaonline_qa.jsonl": 2568631
       }
     },
@@ -388,7 +372,6 @@
       "dataset_bytes": 408235829,
       "dataset_human": "389.32 MB",
       "datasets": {
-        "islamqainfoar_qa.json": 204134230,
         "islamqainfoar_qa.jsonl": 204101599
       }
     },
@@ -406,7 +389,6 @@
       "dataset_bytes": 148146511,
       "dataset_human": "141.28 MB",
       "datasets": {
-        "islamqainfoen_qa.json": 74081175,
         "islamqainfoen_qa.jsonl": 74065336
       }
     },
@@ -424,7 +406,6 @@
       "dataset_bytes": 73328380,
       "dataset_human": "69.93 MB",
       "datasets": {
-        "islamqainfofr_qa.json": 36668126,
         "islamqainfofr_qa.jsonl": 36660254
       }
     },
@@ -442,7 +423,6 @@
       "dataset_bytes": 64494159,
       "dataset_human": "61.51 MB",
       "datasets": {
-        "islamqainfoid_qa.json": 32250069,
         "islamqainfoid_qa.jsonl": 32244090
       }
     },
@@ -460,7 +440,6 @@
       "dataset_bytes": 32558970,
       "dataset_human": "31.05 MB",
       "datasets": {
-        "islamqainfotr_qa.json": 16281207,
         "islamqainfotr_qa.jsonl": 16277763
       }
     },
@@ -478,7 +457,6 @@
       "dataset_bytes": 122722762,
       "dataset_human": "117.04 MB",
       "datasets": {
-        "islamqainfourdu_qa.json": 61365917,
         "islamqainfourdu_qa.jsonl": 61356845
       }
     },
@@ -496,7 +474,6 @@
       "dataset_bytes": 522179170,
       "dataset_human": "497.99 MB",
       "datasets": {
-        "islamqaorg_qa.json": 261138407,
         "islamqaorg_qa.jsonl": 261040763
       }
     },
@@ -514,7 +491,6 @@
       "dataset_bytes": 499954190,
       "dataset_human": "476.79 MB",
       "datasets": {
-        "islamweb_ar_qa.json": 254127212,
         "islamweb_ar_qa.jsonl": 245826978
       }
     },
@@ -532,7 +508,6 @@
       "dataset_bytes": 176724449,
       "dataset_human": "168.54 MB",
       "datasets": {
-        "islamweb_en_qa.json": 90104487,
         "islamweb_en_qa.jsonl": 86619962
       }
     },
@@ -550,7 +525,6 @@
       "dataset_bytes": 4899448,
       "dataset_human": "4.67 MB",
       "datasets": {
-        "ashrafia_lahore_qa.json": 2450218,
         "ashrafia_lahore_qa.jsonl": 2449230
       }
     },
@@ -568,7 +542,6 @@
       "dataset_bytes": 43513,
       "dataset_human": "42.49 KB",
       "datasets": {
-        "ashrafulmadaris_qa.json": 21775,
         "ashrafulmadaris_qa.jsonl": 21738
       }
     },
@@ -587,7 +560,6 @@
       "dataset_bytes": 109545782,
       "dataset_human": "104.47 MB",
       "datasets": {
-        "onlinefatawa_qa.json": 54781361,
         "onlinefatawa_qa.jsonl": 54764421
       }
     },
@@ -605,7 +577,6 @@
       "dataset_bytes": 1456484,
       "dataset_human": "1.39 MB",
       "datasets": {
-        "darululoomkarachi_qa.json": 728762,
         "darululoomkarachi_qa.jsonl": 727722
       }
     },
@@ -623,7 +594,6 @@
       "dataset_bytes": 38681,
       "dataset_human": "37.77 KB",
       "datasets": {
-        "yaseenulquran_qa.json": 19357,
         "yaseenulquran_qa.jsonl": 19324
       }
     },
@@ -641,7 +611,6 @@
       "dataset_bytes": 26864366,
       "dataset_human": "25.62 MB",
       "datasets": {
-        "farooqia_qa.json": 13436034,
         "farooqia_qa.jsonl": 13428332
       }
     },
@@ -659,7 +628,6 @@
       "dataset_bytes": 76987,
       "dataset_human": "75.18 KB",
       "datasets": {
-        "khairulmadaris_qa.json": 38524,
         "khairulmadaris_qa.jsonl": 38463
       }
     },
@@ -677,7 +645,6 @@
       "dataset_bytes": 523333371,
       "dataset_human": "499.09 MB",
       "datasets": {
-        "banuri_qa.json": 261701102,
         "banuri_qa.jsonl": 261632269
       }
     },
@@ -695,7 +662,6 @@
       "dataset_bytes": 56273556,
       "dataset_human": "53.67 MB",
       "datasets": {
-        "usmaniapsh_qa.json": 28140587,
         "usmaniapsh_qa.jsonl": 28132969
       }
     },
@@ -713,7 +679,6 @@
       "dataset_bytes": 13056640,
       "dataset_human": "12.45 MB",
       "datasets": {
-        "jamiatkzn_qa.json": 6529088,
         "jamiatkzn_qa.jsonl": 6527552
       }
     },
@@ -731,7 +696,6 @@
       "dataset_bytes": 5817513,
       "dataset_human": "5.55 MB",
       "datasets": {
-        "mathabah_qa.json": 2909112,
         "mathabah_qa.jsonl": 2908401
       }
     },
@@ -749,7 +713,6 @@
       "dataset_bytes": 747299,
       "dataset_human": "729.78 KB",
       "datasets": {
-        "sabeel_qa.json": 379363,
         "sabeel_qa.jsonl": 367936
       }
     },
@@ -767,7 +730,6 @@
       "dataset_bytes": 116375263,
       "dataset_human": "110.98 MB",
       "datasets": {
-        "seekersguidance_qa.json": 58014348,
         "seekersguidance_qa.jsonl": 58360915
       }
     }

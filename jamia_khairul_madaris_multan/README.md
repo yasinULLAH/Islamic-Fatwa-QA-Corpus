@@ -13,8 +13,9 @@
 
 ## Dataset files
 
-- `khairulmadaris_qa.json` — 37.62 KB
 - `khairulmadaris_qa.jsonl` — 37.56 KB
+
+Each file is UTF-8 JSON Lines: one complete record per line, with `url`, `title`, `question`, `answer`, `institution`, `sect`, `fiqh` and `language`.
 
 Download the files from the corpus [Releases](../../releases) page, or open [`index.html`](../../index.html) and import them for offline search.
 

@@ -13,8 +13,9 @@
 
 ## Dataset files
 
-- `yaseenulquran_qa.json` — 18.90 KB
 - `yaseenulquran_qa.jsonl` — 18.87 KB
+
+Each file is UTF-8 JSON Lines: one complete record per line, with `url`, `title`, `question`, `answer`, `institution`, `sect`, `fiqh` and `language`.
 
 Download the files from the corpus [Releases](../../releases) page, or open [`index.html`](../../index.html) and import them for offline search.
 

@@ -13,8 +13,9 @@
 
 ## Dataset files
 
-- `islamqainfoar_qa.json` — 194.68 MB
 - `islamqainfoar_qa.jsonl` — 194.65 MB
+
+Each file is UTF-8 JSON Lines: one complete record per line, with `url`, `title`, `question`, `answer`, `institution`, `sect`, `fiqh` and `language`.
 
 Download the files from the corpus [Releases](../../releases) page, or open [`index.html`](../../index.html) and import them for offline search.
 

@@ -13,8 +13,9 @@
 
 ## Dataset files
 
-- `ashrafia_lahore_qa.json` — 2.34 MB
 - `ashrafia_lahore_qa.jsonl` — 2.34 MB
+
+Each file is UTF-8 JSON Lines: one complete record per line, with `url`, `title`, `question`, `answer`, `institution`, `sect`, `fiqh` and `language`.
 
 Download the files from the corpus [Releases](../../releases) page, or open [`index.html`](../../index.html) and import them for offline search.
 
