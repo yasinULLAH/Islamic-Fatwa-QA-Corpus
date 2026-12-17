@@ -682,7 +682,7 @@ function edit1(a,b){
 </script>
 <script type="text/plain" id="worker-src">'use strict';
 /* Search worker. Concatenated after the shared core source. */
-var DB_NAME='fatwa-library', DB_VER=1;
+var DB_NAME='fatwa-library', DB_VER=2;
 var K1=1.2, B=0.75, W_TITLE=6, W_QUESTION=2.5, W_ANSWER=1, HIT_CAP=250000;
 var R={
   ready:false, building:false, includeAnswers:true, docCount:0,
@@ -709,14 +709,57 @@ function openDB(){
         var s = db.createObjectStore('docs',{keyPath:'uid'});
         s.createIndex('ds','ds');
       }
+      if(!db.objectStoreNames.contains('indexCache')) db.createObjectStore('indexCache',{keyPath:'k'});
     };
-    req.onsuccess = function(){ res(req.result); };
+    req.onsuccess = function(){ var db=req.result; db.onversionchange=function(){ db.close(); }; res(db); };
     req.onerror = function(){ rej(req.error); };
   });
 }
 function getAll(db, store){
   return new Promise(function(res, rej){
-    var out=[]; var req = db.transaction(store,'readonly').objectStore(store).openCursor();
+    var st = db.transaction(store,'readonly').objectStore(store);
+    if(st.getAll){
+      var r = st.getAll();
+      r.onsuccess = function(){ res(r.result||[]); };
+      r.onerror = function(){ rej(r.error); };
+      return;
+    }
+    var out=[]; var req = st.openCursor();
+    req.onsuccess = function(){ var c=req.result; if(!c){ res(out); return; } out.push(c.value); c.continue(); };
+    req.onerror = function(){ rej(req.error); };
+  });
+}
+function getIndexSnapshot(db, key){
+  if(!db.objectStoreNames.contains('indexCache')) return Promise.resolve(null);
+  return new Promise(function(res){
+    try{
+      var req = db.transaction('indexCache','readonly').objectStore('indexCache').get(key);
+      req.onsuccess = function(){ res(req.result||null); };
+      req.onerror = function(){ res(null); };
+    }catch(e){ res(null); }
+  });
+}
+function saveIndexSnapshot(db, key, snap){
+  if(!db.objectStoreNames.contains('indexCache')) return;
+  try{
+    var tx = db.transaction('indexCache','readwrite');
+    var st = tx.objectStore('indexCache');
+    st.clear();
+    snap.k = key;
+    st.put(snap);
+  }catch(e){}
+}
+function getDocsByDataset(db, dsId){
+  return new Promise(function(res, rej){
+    var idx = db.transaction('docs','readonly').objectStore('docs').index('ds');
+    var range = IDBKeyRange.only(dsId);
+    if(idx.getAll){
+      var r = idx.getAll(range);
+      r.onsuccess = function(){ res(r.result||[]); };
+      r.onerror = function(){ rej(r.error); };
+      return;
+    }
+    var out=[]; var req = idx.openCursor(range);
     req.onsuccess = function(){ var c=req.result; if(!c){ res(out); return; } out.push(c.value); c.continue(); };
     req.onerror = function(){ rej(req.error); };
   });
@@ -779,6 +822,37 @@ async function buildIndex(includeAnswers){
     var dsIds=[], dsNames=[], dsMap=new Map();
     datasets.forEach(function(d,i){ dsIds.push(d.id); dsNames.push(d.name||d.id); dsMap.set(d.id,i); });
 
+    if(!datasets.length){
+      R.uid=[]; R.ds=new Int32Array(0); R.inst=new Int32Array(0); R.lang=new Int32Array(0);
+      R.sect=new Int32Array(0); R.fiqh=new Int32Array(0); R.year=new Uint16Array(0);
+      R.flags=new Uint8Array(0); R.dl=new Uint16Array(0); R.titles=[];
+      R.instNames=[]; R.langNames=[]; R.sectNames=[]; R.fiqhNames=[];
+      R.dsIds=[]; R.dsNames=[];
+      R.titleIdx={chunks:[],starts:Uint32Array.from([0])}; R.qIdx={chunks:[],starts:Uint32Array.from([0])}; R.aIdx={chunks:[],starts:Uint32Array.from([0])};
+      R.docCount=0; R.avgdl=1; R.vocab=[]; R.vocabDf=[];
+      R.ready=true; R.building=false; R.builtAt=Date.now();
+      post('ready',{ docs:0, took:Date.now()-t0, datasets:[], includeAnswers:R.includeAnswers });
+      if(R.pending){ var p0=R.pending; R.pending=null; handleSearch(p0); }
+      return;
+    }
+
+    var cacheKey = 'idx2|' + (R.includeAnswers ? '1' : '0') + '|' + datasets.map(function(d){ return d.id + '@' + (d.count||0) + '@' + (d.importedAt||0); }).join(',');
+    var cached = await getIndexSnapshot(db, cacheKey);
+    if(cached && cached.docCount >= 0){
+      R.uid=cached.uid; R.ds=cached.ds; R.inst=cached.inst; R.lang=cached.lang;
+      R.sect=cached.sect; R.fiqh=cached.fiqh; R.year=cached.year;
+      R.flags=cached.flags; R.dl=cached.dl; R.titles=cached.titles;
+      R.instNames=cached.instNames; R.langNames=cached.langNames; R.sectNames=cached.sectNames; R.fiqhNames=cached.fiqhNames;
+      R.dsIds=cached.dsIds; R.dsNames=cached.dsNames;
+      R.titleIdx=cached.titleIdx; R.qIdx=cached.qIdx; R.aIdx=cached.aIdx;
+      R.docCount=cached.docCount; R.avgdl=cached.avgdl;
+      R.vocab=cached.vocab; R.vocabDf=cached.vocabDf;
+      R.ready=true; R.building=false; R.builtAt=Date.now();
+      post('ready',{ docs:R.docCount, took:Date.now()-t0, datasets:datasets.map(function(d){return {id:d.id,name:d.name,count:d.count};}), includeAnswers:R.includeAnswers });
+      if(R.pending){ var pc=R.pending; R.pending=null; handleSearch(pc); }
+      return;
+    }
+
     var uid=[], dsArr=[], instArr=[], langArr=[], sectArr=[], fiqhArr=[], yearArr=[], flagArr=[], dlArr=[], titles=[];
     var instMap=new Map(), langMap=new Map(), sectMap=new Map(), fiqhMap=new Map();
     var instNames=[], langNames=[], sectNames=[], fiqhNames=[];
@@ -792,20 +866,15 @@ async function buildIndex(includeAnswers){
       return i;
     }
 
-    await new Promise(function(res, rej){
-      var req = db.transaction('docs','readonly').objectStore('docs').openCursor();
-      req.onsuccess = function(){
-        var cur = req.result;
-        if(!cur){ res(); return; }
-        var v = cur.value;
-        var dsi = dsMap.get(v.ds);
-        if(dsi === undefined){ cur.continue(); return; }
+    for(var dsi=0; dsi<datasets.length; dsi++){
+      var rows = await getDocsByDataset(db, datasets[dsi].id);
+      for(var ri=0; ri<rows.length; ri++){
+        var v = rows[ri];
         var nt = normalise(v.t||'');
         var nq = normalise(v.q||'');
         var na = R.includeAnswers ? normalise(v.a||'') : '';
-        var key = v.uid;
 
-        uid.push(key); dsArr.push(dsi);
+        uid.push(v.uid); dsArr.push(dsi);
         instArr.push(idxOf(instMap, instNames, v.i||''));
         langArr.push(idxOf(langMap, langNames, v.l||''));
         sectArr.push(idxOf(sectMap, sectNames, v.s||''));
@@ -825,10 +894,9 @@ async function buildIndex(includeAnswers){
           lastPost = Date.now();
           post('progress',{ phase:'index', done:n, total:0, message:'Indexing documents' });
         }
-        cur.continue();
-      };
-      req.onerror = function(){ rej(req.error); };
-    });
+      }
+      rows = null;
+    }
 
     R.uid=uid; R.ds=Int32Array.from(dsArr); R.inst=Int32Array.from(instArr); R.lang=Int32Array.from(langArr);
     R.sect=Int32Array.from(sectArr); R.fiqh=Int32Array.from(fiqhArr); R.year=Uint16Array.from(yearArr);
@@ -848,6 +916,15 @@ async function buildIndex(includeAnswers){
     R.ready=true; R.building=false; R.builtAt=Date.now();
     post('ready',{ docs:n, took:Date.now()-t0, datasets:datasets.map(function(d){return {id:d.id,name:d.name,count:d.count};}), includeAnswers:R.includeAnswers });
     if(R.pending){ var p=R.pending; R.pending=null; handleSearch(p); }
+    setTimeout(function(){
+      saveIndexSnapshot(db, cacheKey, {
+        uid:R.uid, ds:R.ds, inst:R.inst, lang:R.lang, sect:R.sect, fiqh:R.fiqh, year:R.year,
+        flags:R.flags, dl:R.dl, titles:R.titles, instNames:R.instNames, langNames:R.langNames,
+        sectNames:R.sectNames, fiqhNames:R.fiqhNames, dsIds:R.dsIds, dsNames:R.dsNames,
+        titleIdx:R.titleIdx, qIdx:R.qIdx, aIdx:R.aIdx, docCount:R.docCount, avgdl:R.avgdl,
+        vocab:R.vocab, vocabDf:R.vocabDf
+      });
+    }, 60);
   }catch(err){
     R.building=false;
     post('error',{ message:'Index build failed: '+(err&&err.message||err) });
@@ -1264,7 +1341,7 @@ function topProgress(on){
 }
 
 /* ---------- IndexedDB ---------- */
-var DB_NAME='fatwa-library', DB_VER=1, dbPromise=null;
+var DB_NAME='fatwa-library', DB_VER=2, dbPromise=null;
 function dbOpen(){
   if(dbPromise) return dbPromise;
   dbPromise=new Promise(function(res,rej){
@@ -1277,8 +1354,9 @@ function dbOpen(){
         var st=db.createObjectStore('docs',{keyPath:'uid'});
         st.createIndex('ds','ds');
       }
+      if(!db.objectStoreNames.contains('indexCache')) db.createObjectStore('indexCache',{keyPath:'k'});
     };
-    req.onsuccess=function(){ res(req.result); };
+    req.onsuccess=function(){ var db=req.result; db.onversionchange=function(){ db.close(); dbPromise=null; }; res(db); };
     req.onerror=function(){ rej(req.error); };
   });
   return dbPromise;
@@ -1287,7 +1365,14 @@ function idbReq(req){ return new Promise(function(res,rej){ req.onsuccess=functi
 async function idbAll(store){
   var db=await dbOpen();
   return new Promise(function(res,rej){
-    var out=[], req=db.transaction(store,'readonly').objectStore(store).openCursor();
+    var st=db.transaction(store,'readonly').objectStore(store);
+    if(st.getAll){
+      var r=st.getAll();
+      r.onsuccess=function(){res(r.result||[]);};
+      r.onerror=function(){rej(r.error);};
+      return;
+    }
+    var out=[], req=st.openCursor();
     req.onsuccess=function(){ var c=req.result; if(!c){res(out);return;} out.push(c.value); c.continue(); };
     req.onerror=function(){ rej(req.error); };
   });
