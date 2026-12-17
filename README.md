@@ -398,7 +398,7 @@ All institution names, marks, logos and titles referenced here belong to their r
 
 This is a **voluntary, good-faith** policy: no legal action or formal notice is required to have material corrected or removed. Rights holders, institutions and individuals are asked to:
 
-1. **Open an issue** at <https://github.com/yasinULLAH/Islamic-Fatwa-Corpus/issues> titled `[TAKEDOWN] <institution or record>` (or `[CORRECTION]` / `[PRIVACY]`), identifying the affected folder, record `key`/`url`, or file and line.
+1. **Open an issue** at <https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/issues> titled `[TAKEDOWN] <institution or record>` (or `[CORRECTION]` / `[PRIVACY]`), identifying the affected folder, record `key`/`url`, or file and line.
 2. **State the basis** briefly — copyright, attribution error, personal data, outdated ruling, or a `robots.txt`/terms change.
 3. **Receive acknowledgement** within `5` working days, with verified removals typically applied within `72` hours.
 
@@ -409,21 +409,21 @@ On a valid request the affected records are removed (or redacted) from the live 
 If you use this corpus, please cite **both** the project and the original institution:
 
 ```bibtex
-@misc{islamic_fatwa_corpus,
-  title        = {Islamic-Fatwa-Corpus: A Multi-Institution Urdu \& English Fatwa Q\&A Dataset},
-  author       = {{Islamic-Fatwa-Corpus contributors}},
+@misc{islamic_fatwa_qa_corpus,
+  title        = {Islamic Fatwa Q\&A Corpus: A Multi-Institution Urdu \& English Fatwa Q\&A Dataset},
+  author       = {{Islamic Fatwa Q\&A Corpus contributors}},
   year         = {2026},
-  howpublished = {\url{https://github.com/yasinULLAH/Islamic-Fatwa-Corpus}},
+  howpublished = {\url{https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus}},
   note         = {Compiled from publicly published Fatawa; original texts \copyright\ their respective Darul Iftas}
 }
 ```
 
-> Islamic-Fatwa-Corpus contributors (2026). *Islamic-Fatwa-Corpus: A Multi-Institution Urdu & English Fatwa Q&A Dataset* [Data set]. GitHub. https://github.com/yasinULLAH/Islamic-Fatwa-Corpus
+> Islamic Fatwa Q&A Corpus contributors (2026). *Islamic Fatwa Q&A Corpus: A Multi-Institution Urdu & English Fatwa Q&A Dataset* [Data set]. GitHub. https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus
 
 Individual records should additionally cite the issuing institution and the record's `url`, which is always retained in the dataset.
 
 ### 14. Changes to This Notice & Contact
 
-This notice is versioned alongside the code; material changes are recorded in Git history. It is a statement of project policy and intent, **not a contract**, and creates no obligation on the maintainers beyond the good-faith commitments described above. Questions, permissions and commercial licensing enquiries: open an issue at <https://github.com/yasinULLAH/Islamic-Fatwa-Corpus/issues>.
+This notice is versioned alongside the code; material changes are recorded in Git history. It is a statement of project policy and intent, **not a contract**, and creates no obligation on the maintainers beyond the good-faith commitments described above. Questions, permissions and commercial licensing enquiries: open an issue at <https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/issues>.
 
 *Notice version 1.0 — last reviewed 2026-12-14.*
