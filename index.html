@@ -1520,6 +1520,7 @@ function wireSearchboxes(root){
     var st={ items:[], idx:-1, timer:null, token:0 };
     sbState.set(form,st);
     if(!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) voiceBtn.hidden=true;
+    else voiceBtn.hidden=false;
 
     function close(){ box.hidden=true; input.setAttribute('aria-expanded','false'); st.idx=-1; }
     function shown(){ return !box.hidden && st.items.length; }
@@ -1645,7 +1646,7 @@ function renderHome(view){
       '<span><span class="dot"></span>'+(S.indexReady?(count?'Search ready':'Empty library'):'Preparing search')+'</span>'+
       '<span>'+nf(count)+' records</span>'+
       '<span>'+(installed||0)+' '+(installed===1?'institution':'institutions')+'</span>'+
-      '<span>Urdu &amp; English</span>'+
+      '<span>Multi-language</span>'+
       '<span>Works offline</span>'+
     '</div>'+
     '<div class="chips" style="justify-content:center;margin-top:18px">'+
@@ -1724,7 +1725,12 @@ function renderResults(view){
   var r=S.route, f=S.filters;
   S.facets=null;
   document.title=S.query?('“'+S.query+'” — Fatwa Search'):'Fatwa Search';
-  var inp=$('.appbar-search input'); if(inp) inp.value=S.query;
+  var inp=$('.appbar-search input');
+  if(inp){
+    inp.value=S.query;
+    var cb=$('.appbar-search [data-act="clear-input"]');
+    if(cb) cb.hidden=!S.query;
+  }
   view.innerHTML=
   tabsHTML()+
   '<div class="wrap search-body">'+
@@ -1784,7 +1790,7 @@ function appliedHTML(){
   });
   return out.join('');
 }
-function langLabel(code){ return {ur:'Urdu',en:'English',ar:'Arabic',fa:'Persian',hi:'Hindi'}[code]||code.toUpperCase(); }
+function langLabel(code){ return {ur:'Urdu',en:'English',ar:'Arabic',fr:'French',id:'Indonesian',tr:'Turkish',fa:'Persian',hi:'Hindi'}[code]||String(code||'').toUpperCase(); }
 function formatLabel(f){ return f==='pdf'?'PDF answers only':f==='img'?'Image answers only':f==='text'?'Text answers only':f; }
 
 function filtersHTML(){
@@ -1825,7 +1831,7 @@ function langOptionsHTML(){
   }).join('');
 }
 function sectOptionsHTML(){
-  var vals=(S.facets&&S.facets.sect&&S.facets.sect.length)?S.facets.sect:['Deobandi','Barelvi (Ahle Sunnat)','Sunni (Multi-Madhab)','Shia'].map(function(n){return {name:n,count:0};});
+  var vals=(S.facets&&S.facets.sect&&S.facets.sect.length)?S.facets.sect:['Deobandi','Barelvi (Ahle Sunnat)','Salafi / Ahl-e-Hadees','Sunni (Multi-Madhab)','Sunni (Multi-Scholar)','Sunni (Hanafi)'].map(function(n){return {name:n,count:0};});
   return facetGroup('sect',vals);
 }
 function fiqhOptionsHTML(){
@@ -2194,7 +2200,7 @@ function renderAbout(view){
   document.title='About — Fatwa Search';
   view.innerHTML=tabsHTML()+'<div class="wrap-narrow"><div class="page-head"><h1>About this app</h1>'+
     '<p>A private, offline-first search engine for a multi-institution Islamic fatwa corpus. It runs entirely in your browser. No server sees your queries.</p></div>'+
-    '<div class="panel"><h2>'+icon('library')+' What is inside</h2><p class="sub" style="margin-top:8px">Fatwas and Q&amp;A records collected from public Darul Ifta websites. Each record keeps its institution, mufti, reference number, date and source URL. The collection covers Deobandi, Barelvi (Ahle Sunnat) and multi-madhab Sunni sources, in Urdu and English.</p>'+
+    '<div class="panel"><h2>'+icon('library')+' What is inside</h2><p class="sub" style="margin-top:8px">Fatwas and Q&amp;A records collected from public Darul Ifta websites. Each record keeps its institution, mufti, reference number, date and source URL. The collection covers Deobandi, Barelvi (Ahle Sunnat), Salafi / Ahl-e-Hadees and multi-madhab Sunni sources across Arabic, Urdu, English, French, Indonesian and Turkish.</p>'+
       '<div class="ds-list" style="margin-top:10px">'+
         '<div class="ds"><div><div class="nm">Search</div><div class="sub2">Title and question text, with an option to scan full answers. BM25-style ranking, phrase search, typo hints, filters and facets.</div></div></div>'+
         '<div class="ds"><div><div class="nm">Storage</div><div class="sub2">IndexedDB holds the records on this device. You choose which datasets to download. Nothing leaves the browser.</div></div></div>'+
@@ -2217,7 +2223,10 @@ function openDialog(html){
   var focus=d.querySelector('[autofocus]')||d.querySelector('input,button');
   if(focus) setTimeout(function(){ try{focus.focus();}catch(e){} },30);
 }
-function closeDialog(){ var d=$('#dlg'); if(d.open) d.close(); else d.removeAttribute('open'); }
+function closeDialog(){
+  var d=$('#dlg'); if(d.open) d.close(); else d.removeAttribute('open');
+  if(confirmResolve){ var r=confirmResolve; confirmResolve=null; r(false); }
+}
 function dialogHead(title){
   return '<div class="dlg-head"><h2>'+esc(title)+'</h2><button class="icon-btn" data-act="close-dialog" aria-label="Close">'+icon('x')+'</button></div>';
 }
@@ -2282,31 +2291,47 @@ function shortcutsDialog(){
   }).join('')+'</div></div>');
 }
 /* ---------- dataset catalogue ---------- */
+var RELEASE_BASE='https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/download/data-latest/';
 var CATALOG=[
-  {id:'jamia_uloom_islamia_banuri_town_karachi',short:'Banuri Town',name:'Jamia Uloom-ul-Islamia Banuri Town',inst:'Jamia Uloom-ul-Islamia Banuri Town',place:'Karachi, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:68830,bytes:261632269,file:'banuri_qa.jsonl',website:'https://www.banuri.edu.pk/',def:true},
-  {id:'islamqa_org_hub',short:'IslamQA.org',name:'IslamQA.org Multi-Madhab Hub',inst:'IslamQA.org (47 Darul Iftas)',place:'Global',sect:'Sunni (Multi-Madhab)',fiqh:'Multi',langs:['en'],count:97641,bytes:522000000,file:'islamqaorg_qa.jsonl',website:'https://islamqa.org/'},
-  {id:'darul_uloom_deoband',short:'Darul Uloom Deoband',name:'Darul Uloom Deoband — Darul Ifta',inst:'Darul Ifta Darul Uloom Deoband',place:'Deoband, India',sect:'Deobandi',fiqh:'Hanafi',langs:['ur','en'],count:35932,bytes:116700000,file:'darulifta_deoband_qa.jsonl',website:'https://darulifta-deoband.com/'},
-  {id:'darulifta_info_multi_darulifta',short:'Darulifta.info hub',name:'Darulifta.info Multi-Institution Hub',inst:'Darulifta.info (9 Darul Iftas)',place:'Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:19991,bytes:59920000,file:'darulifta_info_qa.jsonl',website:'https://darulifta.info/'},
-  {id:'jamia_binoria_aalamia_onlinefatawa',short:'Jamia Binoria',name:'Darul Ifta Jamia Binoria Aalamia',inst:'Darul Ifta Jamia Binoria Aalamia',place:'Karachi, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur','en'],count:16935,bytes:109540000,file:'onlinefatawa_qa.jsonl',website:'https://www.onlinefatawa.com/'},
-  {id:'almuftionline_jamiatur_rasheed_karachi',short:'Al Mufti Online',name:'Al Mufti Online — Jamiatur Rasheed',inst:'Al Mufti Online — Darul Ifta Jamiatur Rasheed',place:'Karachi, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:16429,bytes:184860000,file:'almuftionline_qa.jsonl',website:'https://almuftionline.com/'},
-  {id:'darulifta_al_ikhlas_karachi',short:'Darulifta Al-Ikhlas',name:'Darulifta Al-Ikhlas',inst:'Darulifta Al-Ikhlas',place:'Karachi, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur','en'],count:14731,bytes:101610000,file:'alikhlasonline_qa.jsonl',website:'https://alikhlasonline.com/'},
-  {id:'darulifta_ahlesunnat_dawateislami_fatwaqa',short:'Dawat-e-Islami',name:'Darul Ifta Ahlesunnat (Dawat-e-Islami)',inst:'Darul Ifta Ahlesunnat (Dawat-e-Islami)',place:'Karachi, Pakistan',sect:'Barelvi (Ahle Sunnat)',fiqh:'Hanafi',langs:['ur','en'],count:14314,bytes:158120000,file:'fatwaqa_qa.jsonl',website:'https://www.fatwaqa.com/'},
-  {id:'jamia_usmania_peshawar',short:'Jamia Usmania',name:'Darul Ifta Jamia Usmania',inst:'Darul Ifta Jamia Usmania',place:'Peshawar, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:7613,bytes:56280000,file:'usmaniapsh_qa.jsonl',website:'https://usmaniapsh.com/'},
-  {id:'jamia_farooqia_karachi',short:'Jamia Farooqia',name:'Darul Ifta Jamia Farooqia',inst:'Darul Ifta Jamia Farooqia',place:'Karachi, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:3861,bytes:26860000,file:'farooqia_qa.jsonl',website:'https://farooqia.com/'},
-  {id:'askmahad_mahad_ul_faqeer_jhang',short:'Ask Mahad',name:'Ask Mahad — Mahad-ul-Faqeer Al-Islami',inst:'Ask Mahad — Mahad-ul-Faqeer Al-Islami',place:'Jhang, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur','en'],count:3029,bytes:15820000,file:'askmahad_qa.jsonl',website:'https://www.askmahad.org/'},
-  {id:'al_jamiatul_ashrafia_mubarakpur',short:'Al-Jamiatul Ashrafia',name:'Darul Ifta Al-Jamiatul Ashrafia',inst:'Darul Ifta Al-Jamiatul Ashrafia',place:'Mubarakpur, India',sect:'Barelvi (Ahle Sunnat)',fiqh:'Hanafi',langs:['ur','en'],count:2416,bytes:14820000,file:'aljamiatulashrafia_qa.jsonl',website:'https://aljamiatulashrafia.in/'},
-  {id:'jamia_darul_uloom_karachi',short:'Jamia Darul Uloom Karachi',name:'Darul Ifta Jamia Darul Uloom Karachi',inst:'Darul Ifta Jamia Darul Uloom Karachi',place:'Karachi, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:1035,bytes:1457000,file:'darululoomkarachi_qa.jsonl',website:'https://www.darululoomkarachi.edu.pk/'},
-  {id:'jamia_ashrafia_lahore',short:'Jamia Ashrafia Lahore',name:'Darul Ifta Jamia Ashrafia Lahore',inst:'Darul Ifta Jamia Ashrafia Lahore',place:'Lahore, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:983,bytes:4897000,file:'ashrafia_lahore_qa.jsonl',website:'https://jamiaashrafia.edu.pk/'},
-  {id:'darul_uloom_waqf_deoband',short:'Waqf Deoband',name:'Darul Uloom Waqf Deoband',inst:'Darul Ifta Darul Uloom Waqf Deoband',place:'Deoband, India',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:825,bytes:3660000,file:'deobandw_qa.jsonl',website:'https://darulifta.info/d/deobandw'},
-  {id:'darul_ifta_sadiqabad',short:'Darul Ifta Sadiqabad',name:'Darul Ifta Sadiqabad',inst:'Darul Ifta Sadiqabad',place:'Sadiqabad, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:91,bytes:121000,file:'daruliftasadiqabad_qa.jsonl',website:'https://darulifta.info/'},
-  {id:'jamia_khairul_madaris_multan',short:'Khair-ul-Madaris',name:'Darul Ifta Jamia Khair-ul-Madaris',inst:'Darul Ifta Jamia Khair-ul-Madaris',place:'Multan, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:56,bytes:77000,file:'khairulmadaris_qa.jsonl',website:'https://darulifta.info/'},
-  {id:'jamia_ashraful_madaris_karachi',short:'Ashraful Madaris',name:'Darul Ifta Jamia Ashraful Madaris',inst:'Darul Ifta Jamia Ashraful Madaris',place:'Karachi, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:32,bytes:43500,file:'ashrafulmadaris_qa.jsonl',website:'https://darulifta.info/'},
-  {id:'jamia_darul_uloom_yaseenul_quran_karachi',short:'Yaseenul Quran',name:'Darul Ifta Jamia Darul Uloom Yaseenul Quran',inst:'Darul Ifta Jamia Darul Uloom Yaseenul Quran',place:'Karachi, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:28,bytes:38700,file:'yaseenulquran_qa.jsonl',website:'https://darulifta.info/'},
-  {id:'darul_uloom_haqqania_akora_khattak',short:'Haqqania',name:'Darul Ifta Darul Uloom Haqqania',inst:'Darul Ifta Darul Uloom Haqqania',place:'Akora Khattak, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:6,bytes:7650,file:'haqqania_qa.jsonl',website:'https://darulifta.info/'},
-  {id:'islamqa_info_urdu',short:'IslamQA Urdu',name:'Islam Q&A — Urdu',inst:'Islam Q&A (Urdu)',place:'Global',sect:'Salafi',fiqh:'Ahl-e-Hadees',langs:['ur'],count:0,bytes:0,file:'',pending:true,website:'https://islamqa.info/ur'},
-  {id:'darul_ifta_birmingham',short:'Darul Ifta Birmingham',name:'Darul Ifta Birmingham',inst:'Darul Ifta Birmingham',place:'Birmingham, UK',sect:'Deobandi',fiqh:'Hanafi',langs:['en'],count:0,bytes:0,file:'',pending:true,website:'https://daruliftabirmingham.co.uk/'},
-  {id:'jamiat_ulama_kzn',short:'Jamiatul Ulama KZN',name:'Jamiatul Ulama KZN',inst:'Jamiatul Ulama KZN',place:'Durban, South Africa',sect:'Deobandi',fiqh:'Hanafi',langs:['en'],count:0,bytes:0,file:'',pending:true,website:'https://jamiat.org.za/'},
-  {id:'seekersguidance_answers',short:'SeekersGuidance',name:'SeekersGuidance Answers',inst:'SeekersGuidance',place:'Global',sect:'Sunni',fiqh:'Multi',langs:['en'],count:0,bytes:0,file:'',pending:true,website:'https://seekersguidance.org/answers/'}
+  {id:'islamqa_org_hub',short:'IslamQA.org',name:'IslamQA.org — Multi-Madhab Fatwa Hub',inst:'IslamQA.org — Multi-Madhab Fatwa Hub',place:'Global aggregator (47 Darul Iftas)',sect:'Sunni (Multi-Madhab)',fiqh:'Multi',langs:['en'],count:97641,bytes:261040763,file:'islamqaorg_qa.jsonl',website:'https://islamqa.org/'},
+  {id:'jamia_uloom_islamia_banuri_town_karachi',short:'Banuri Town',name:'Jamia Uloom-ul-Islamia Allama Muhammad Yousuf Banuri Town',inst:'Jamia Uloom-ul-Islamia Allama Muhammad Yousuf Banuri Town',place:'Karachi, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:68830,bytes:261632269,file:'banuri_qa.jsonl',website:'https://www.banuri.edu.pk/',def:true},
+  {id:'islamweb_arabic',short:'IslamWeb Arabic',name:'IslamWeb Fatwa Center — Arabic',inst:'IslamWeb Fatwa Center — Arabic',place:'Doha, Qatar (Global Arabic Q&A)',sect:'Sunni (Multi-Madhab)',fiqh:'Multi-Madhab',langs:['ar'],count:67495,bytes:245826978,file:'islamweb_ar_qa.jsonl',website:'https://www.islamweb.net/ar/fatawa/'},
+  {id:'darul_uloom_deoband',short:'Darul Uloom Deoband',name:'Darul Uloom Deoband — Darul Ifta',inst:'Darul Uloom Deoband — Darul Ifta',place:'Deoband, UP, India',sect:'Deobandi',fiqh:'Hanafi',langs:['ur','en'],count:35932,bytes:58340804,file:'darulifta_deoband_qa.jsonl',website:'https://darulifta-deoband.com/'},
+  {id:'islamqa_info_arabic',short:'IslamQA Arabic',name:'Islam Q&A — Arabic (islamqa.info)',inst:'Islam Q&A — Arabic (islamqa.info)',place:'Global (Salafi / Ahl-e-Hadees)',sect:'Salafi / Ahl-e-Hadees',fiqh:'none',langs:['ar'],count:32626,bytes:204101599,file:'islamqainfoar_qa.jsonl',website:'https://islamqa.info/ar'},
+  {id:'islamweb_english',short:'IslamWeb English',name:'IslamWeb Fatwa Center — English',inst:'IslamWeb Fatwa Center — English',place:'Doha, Qatar (Global English Q&A)',sect:'Sunni (Multi-Madhab)',fiqh:'Multi-Madhab',langs:['en'],count:29182,bytes:86619962,file:'islamweb_en_qa.jsonl',website:'https://www.islamweb.net/en/fatawa/'},
+  {id:'assimalhakeem_net',short:'Assim Al-Hakeem',name:'Sheikh Assim Al-Hakeem',inst:'Sheikh Assim Al-Hakeem',place:'Jeddah, Saudi Arabia (Global English Q&A)',sect:'Salafi / Ahl-e-Hadees',fiqh:'none',langs:['en'],count:25297,bytes:37601444,file:'assimalhakeem_qa.jsonl',website:'https://www.assimalhakeem.net/'},
+  {id:'binbaz_org_sa',short:'Ibn Baz Archive',name:'Shaykh Ibn Baz Official Archive',inst:'Shaykh Ibn Baz Official Archive',place:'Saudi Arabia (binbaz.org.sa)',sect:'Salafi / Ahl-e-Hadees',fiqh:'none',langs:['ar'],count:24133,bytes:61700237,file:'binbaz_qa.jsonl',website:'https://binbaz.org.sa/fatwas'},
+  {id:'darulifta_info_multi_darulifta',short:'Darulifta.info hub',name:'Darulifta.info Multi-Institution Hub',inst:'Darulifta.info Multi-Institution Hub',place:'Multi-institution (Pakistan & India)',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:19991,bytes:59912269,file:'darulifta_info_qa.jsonl',website:'https://darulifta.info/'},
+  {id:'seekersguidance_answers',short:'SeekersGuidance',name:'SeekersGuidance Answers',inst:'SeekersGuidance Answers',place:'Global (Hanafi + Shafi\'i scholars)',sect:'Sunni (Multi-Scholar)',fiqh:'Multi',langs:['en'],count:17075,bytes:58360915,file:'seekersguidance_qa.jsonl',website:'https://seekersguidance.org/answers/'},
+  {id:'jamia_binoria_aalamia_onlinefatawa',short:'Jamia Binoria',name:'Darul Ifta Jamia Binoria Aalamia',inst:'Darul Ifta Jamia Binoria Aalamia',place:'Karachi, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur','en'],count:16935,bytes:54764421,file:'onlinefatawa_qa.jsonl',website:'https://www.onlinefatawa.com/'},
+  {id:'binothaimeen_net',short:'Ibn Uthaymeen Archive',name:'Shaykh Ibn Uthaymeen Official Archive',inst:'Shaykh Ibn Uthaymeen Official Archive',place:'Saudi Arabia (binothaimeen.net)',sect:'Salafi / Ahl-e-Hadees',fiqh:'none',langs:['ar'],count:16793,bytes:118622357,file:'binothaimeen_qa.jsonl',website:'https://binothaimeen.net/'},
+  {id:'almuftionline_jamiatur_rasheed_karachi',short:'Al Mufti Online',name:'Al Mufti Online — Darul Ifta Jamiatur Rasheed',inst:'Al Mufti Online — Darul Ifta Jamiatur Rasheed',place:'Karachi, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:16429,bytes:92418952,file:'almuftionline_qa.jsonl',website:'https://almuftionline.com/'},
+  {id:'islamqa_info_english',short:'IslamQA English',name:'Islam Q&A — English (islamqa.info)',inst:'Islam Q&A — English (islamqa.info)',place:'Global (Salafi / Ahl-e-Hadees)',sect:'Salafi / Ahl-e-Hadees',fiqh:'none',langs:['en'],count:15834,bytes:74065336,file:'islamqainfoen_qa.jsonl',website:'https://islamqa.info/en'},
+  {id:'darulifta_al_ikhlas_karachi',short:'Darulifta Al-Ikhlas',name:'Darulifta Al-Ikhlas',inst:'Darulifta Al-Ikhlas',place:'Gulshan-e-Iqbal, Karachi, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur','en'],count:14731,bytes:50802304,file:'alikhlasonline_qa.jsonl',website:'https://alikhlasonline.com/'},
+  {id:'darulifta_ahlesunnat_dawateislami_fatwaqa',short:'Dawat-e-Islami',name:'Darul Ifta Ahlesunnat (Dawat-e-Islami)',inst:'Darul Ifta Ahlesunnat (Dawat-e-Islami)',place:'Karachi, Pakistan (HQ)',sect:'Barelvi (Ahle Sunnat)',fiqh:'Hanafi',langs:['ur','en'],count:14314,bytes:79051776,file:'fatwaqa_qa.jsonl',website:'https://www.fatwaqa.com/'},
+  {id:'darul_ifta_birmingham',short:'Darul Ifta Birmingham',name:'Darul Ifta Birmingham',inst:'Darul Ifta Birmingham',place:'Birmingham, United Kingdom',sect:'Deobandi',fiqh:'Hanafi',langs:['en'],count:9547,bytes:34488055,file:'daruliftabirmingham_qa.jsonl',website:'https://daruliftabirmingham.co.uk/'},
+  {id:'islamqa_info_urdu',short:'IslamQA Urdu',name:'Islam Q&A — Urdu (islamqa.info)',inst:'Islam Q&A — Urdu (islamqa.info)',place:'Global (Salafi / Ahl-e-Hadees)',sect:'Salafi / Ahl-e-Hadees',fiqh:'none',langs:['ur'],count:9069,bytes:61356845,file:'islamqainfourdu_qa.jsonl',website:'https://islamqa.info/ur'},
+  {id:'islamqa_info_french',short:'IslamQA French',name:'Islam Q&A — French (islamqa.info)',inst:'Islam Q&A — French (islamqa.info)',place:'Global (Salafi / Ahl-e-Hadees)',sect:'Salafi / Ahl-e-Hadees',fiqh:'none',langs:['fr'],count:7867,bytes:36660254,file:'islamqainfofr_qa.jsonl',website:'https://islamqa.info/fr'},
+  {id:'jamia_usmania_peshawar',short:'Jamia Usmania',name:'Darul Ifta Jamia Usmania',inst:'Darul Ifta Jamia Usmania',place:'Peshawar, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:7613,bytes:28132969,file:'usmaniapsh_qa.jsonl',website:'https://usmaniapsh.com/'},
+  {id:'islamqa_info_indonesian',short:'IslamQA Indonesian',name:'Islam Q&A — Indonesian (islamqa.info)',inst:'Islam Q&A — Indonesian (islamqa.info)',place:'Global (Salafi / Ahl-e-Hadees)',sect:'Salafi / Ahl-e-Hadees',fiqh:'none',langs:['id'],count:5974,bytes:32244090,file:'islamqainfoid_qa.jsonl',website:'https://islamqa.info/id'},
+  {id:'jamia_farooqia_karachi',short:'Jamia Farooqia',name:'Darul Ifta Jamia Farooqia',inst:'Darul Ifta Jamia Farooqia',place:'Karachi, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:3861,bytes:13428332,file:'farooqia_qa.jsonl',website:'https://farooqia.com/'},
+  {id:'islamqa_info_turkish',short:'IslamQA Turkish',name:'Islam Q&A — Turkish (islamqa.info)',inst:'Islam Q&A — Turkish (islamqa.info)',place:'Global (Salafi / Ahl-e-Hadees)',sect:'Salafi / Ahl-e-Hadees',fiqh:'none',langs:['tr'],count:3439,bytes:16277763,file:'islamqainfotr_qa.jsonl',website:'https://islamqa.info/tr'},
+  {id:'askmahad_mahad_ul_faqeer_jhang',short:'Ask Mahad',name:'Ask Mahad — Mahad-ul-Faqeer Al-Islami',inst:'Ask Mahad — Mahad-ul-Faqeer Al-Islami',place:'Jhang, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur','en'],count:3029,bytes:7910012,file:'askmahad_qa.jsonl',website:'https://www.askmahad.org/'},
+  {id:'al_jamiatul_ashrafia_mubarakpur',short:'Al-Jamiatul Ashrafia',name:'Darul Ifta Al-Jamiatul Ashrafia',inst:'Darul Ifta Al-Jamiatul Ashrafia',place:'Mubarakpur, Azamgarh, UP, India',sect:'Barelvi (Ahle Sunnat)',fiqh:'Hanafi',langs:['ur','en'],count:2416,bytes:7414717,file:'aljamiatulashrafia_qa.jsonl',website:'https://aljamiatulashrafia.in/darul-ifta.php'},
+  {id:'fatwa_online_com',short:'Fatwa-Online',name:'Fatwa-Online',inst:'Fatwa-Online',place:'Global (Salafi / Ahl-e-Hadees English)',sect:'Salafi / Ahl-e-Hadees',fiqh:'none',langs:['en'],count:1978,bytes:2568631,file:'fatwaonline_qa.jsonl',website:'https://www.fatwa-online.com/category/fatwa/'},
+  {id:'dar_alifta_org',short:'Dar al-Ifta (Egypt)',name:'Dar al-Ifta al-Misriyyah (English)',inst:'Dar al-Ifta al-Misriyyah (English)',place:'Cairo, Egypt',sect:'Sunni (Multi-Madhab)',fiqh:'Hanafi / Shafi\'i / Maliki',langs:['en'],count:1939,bytes:5454133,file:'daralifta_qa.jsonl',website:'https://www.dar-alifta.org/en/fatwa'},
+  {id:'jamiat_ulama_kzn',short:'Jamiatul Ulama KZN',name:'Jamiatul Ulama KZN — Fatwa Department',inst:'Jamiatul Ulama KZN — Fatwa Department',place:'Durban, South Africa',sect:'Deobandi',fiqh:'Hanafi',langs:['en'],count:1537,bytes:6527552,file:'jamiatkzn_qa.jsonl',website:'https://jamiat.org.za/'},
+  {id:'jamia_darul_uloom_karachi',short:'Jamia Darul Uloom Karachi',name:'Darul Ifta Jamia Darul Uloom Karachi',inst:'Darul Ifta Jamia Darul Uloom Karachi',place:'Karachi, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:1035,bytes:727722,file:'darululoomkarachi_qa.jsonl',website:'https://darululoomkarachi.edu.pk/'},
+  {id:'jamia_ashrafia_lahore',short:'Jamia Ashrafia Lahore',name:'Darul Ifta Jamia Ashrafia Lahore',inst:'Darul Ifta Jamia Ashrafia Lahore',place:'Lahore, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:983,bytes:2449230,file:'ashrafia_lahore_qa.jsonl',website:'https://darulifta.info/d/ashrafia'},
+  {id:'darul_uloom_waqf_deoband',short:'Waqf Deoband',name:'Darul Ifta Darul Uloom Waqf Deoband',inst:'Darul Ifta Darul Uloom Waqf Deoband',place:'Deoband, UP, India',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:825,bytes:1827077,file:'deobandw_qa.jsonl',website:'https://darulifta.info/d/deobandw'},
+  {id:'mathabah_org',short:'Mathabah Institute',name:'Mathabah Institute (Mufti Yusuf Badat)',inst:'Mathabah Institute (Mufti Yusuf Badat)',place:'Toronto, Canada',sect:'Deobandi',fiqh:'Hanafi',langs:['en'],count:706,bytes:2908401,file:'mathabah_qa.jsonl',website:'https://mathabah.org/qa/'},
+  {id:'darulfiqh_com',short:'Darul Fiqh',name:'Darul Fiqh (Mufti Faraz Adam)',inst:'Darul Fiqh (Mufti Faraz Adam)',place:'United Kingdom',sect:'Sunni (Hanafi)',fiqh:'Hanafi',langs:['en'],count:470,bytes:885036,file:'darulfiqh_qa.jsonl',website:'https://darulfiqh.com/'},
+  {id:'sabeel_ur_rashad_bangalore',short:'Sabeel-ur-Rashad',name:'Darul Uloom Sabeel-ur-Rashad — Bangalore',inst:'Darul Uloom Sabeel-ur-Rashad — Bangalore',place:'Bangalore, India',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:119,bytes:367936,file:'sabeel_qa.jsonl',website:'https://www.sabeelurrashad.com/'},
+  {id:'darul_ifta_sadiqabad',short:'Darul Ifta Sadiqabad',name:'Darul Ifta Sadiqabad',inst:'Darul Ifta Sadiqabad',place:'Sadiqabad, Punjab, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:91,bytes:60474,file:'daruliftasadiqabad_qa.jsonl',website:'https://darulifta.info/d/daruliftasadiqabad'},
+  {id:'jamia_khairul_madaris_multan',short:'Khair-ul-Madaris',name:'Darul Ifta Jamia Khair-ul-Madaris',inst:'Darul Ifta Jamia Khair-ul-Madaris',place:'Multan, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:56,bytes:38463,file:'khairulmadaris_qa.jsonl',website:'https://darulifta.info/d/khairulmadaris'},
+  {id:'jamia_ashraful_madaris_karachi',short:'Ashraful Madaris',name:'Darul Ifta Jamia Ashraful Madaris',inst:'Darul Ifta Jamia Ashraful Madaris',place:'Karachi, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:32,bytes:21738,file:'ashrafulmadaris_qa.jsonl',website:'https://darulifta.info/d/ashrafulmadaris'},
+  {id:'jamia_darul_uloom_yaseenul_quran_karachi',short:'Yaseenul Quran',name:'Darul Ifta Jamia Darul Uloom Yaseenul Quran',inst:'Darul Ifta Jamia Darul Uloom Yaseenul Quran',place:'Karachi, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:28,bytes:19324,file:'yaseenulquran_qa.jsonl',website:'https://darulifta.info/d/yaseenulquran'},
+  {id:'darul_uloom_haqqania_akora_khattak',short:'Haqqania',name:'Darul Ifta Darul Uloom Haqqania',inst:'Darul Ifta Darul Uloom Haqqania',place:'Akora Khattak, KP, Pakistan',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:6,bytes:3820,file:'haqqania_qa.jsonl',website:'https://darulifta.info/d/haqqania'}
 ];
 function catById(id){ for(var i=0;i<CATALOG.length;i++) if(CATALOG[i].id===id) return CATALOG[i]; return null; }
 function fmtCount(n){ return n?nf(n):'—'; }
@@ -2322,7 +2347,7 @@ function renderLibrary(view){
   }).join('');
   view.innerHTML=tabsHTML()+'<div class="wrap"><div class="page-head"><h1>Library</h1><p>Download datasets into this browser, or import a dataset file. New folders that use the same <b>*_qa.jsonl</b> schema work the same way.</p></div>'+
     '<div class="panel"><h2>'+icon('download')+' Storage on this device</h2><div class="storage" id="storage-box"><div class="empty">Reading storage…</div></div>'+
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">'+icon('shield')+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center">'+icon('shield')+
         '<button class="btn btn-sm" data-act="persist">Keep data on this device</button><span style="font-size:12.5px;color:var(--text-3);align-self:center">Ask the browser not to clear the library under storage pressure.</span></div></div>'+
     '<div class="panel"><h2>'+icon('library')+' Installed '+('<span class="badge" style="margin-left:4px">'+nf(S.datasets.length)+'</span>')+'</h2>'+
       '<div class="ds-list">'+(installedRows||'<div class="empty">Nothing installed yet. Add the default library below.</div>')+'</div></div>'+
@@ -2371,28 +2396,64 @@ async function updateStorageBox(){
 /* ---------- catalogue refresh ---------- */
 async function refreshCatalog(silent){
   var done=0;
-  for(var i=0;i<CATALOG.length;i++){
-    var c=CATALOG[i];
-    try{
-      var r=await fetch(c.id+'/status.json',{cache:'no-store'});
-      if(r.ok){
-        var s=await r.json();
-        var keys=Object.keys(s.files_bytes||{});
+  try{
+    var rr=await fetch('repo_status.json',{cache:'no-store'});
+    if(rr.ok){
+      var rootData=await rr.json();
+      var list=Array.isArray(rootData.projects)?rootData.projects:[];
+      list.forEach(function(p){
+        var id=p.folder; if(!id) return;
+        var map=p.datasets||p.files_bytes||{};
+        var keys=Object.keys(map);
         var jl=keys.filter(function(k){return /_qa\.jsonl$/.test(k);})[0];
         var js=keys.filter(function(k){return /_qa\.json$/.test(k);})[0];
-        if(jl||js){
-          c.file=jl||js;
-          c.bytes=(s.files_bytes||{})[c.file]||c.bytes;
-          c.count=s.completed_count||s.estimated_total_count||c.count;
-          c.langs=s.languages||c.langs;
-          c.inst=s.institution||c.inst;
-          c.sect=s.sect||c.sect;
-          c.fiqh=s.fiqh||c.fiqh;
-          c.place=s.location||c.place;
-          c.pending=false; done++;
+        var file=jl||js||'';
+        var cnt=p.records!=null?p.records:(p.completed_count||0);
+        var sz=file?(map[file]||0):(p.dataset_bytes||0);
+        var c=catById(id);
+        if(!c){
+          c={id:id,short:p.institution||id,name:p.institution||id,inst:p.institution||id,place:p.location||'',sect:p.sect||'',fiqh:p.fiqh||'',langs:p.languages||[],count:cnt,bytes:sz,file:file,website:p.website||''};
+          CATALOG.push(c);
+        } else {
+          if(file) c.file=file;
+          if(sz) c.bytes=sz;
+          if(cnt) c.count=cnt;
+          if(p.languages) c.langs=p.languages;
+          if(p.institution) c.inst=c.name=p.institution;
+          if(p.sect) c.sect=p.sect;
+          if(p.fiqh) c.fiqh=p.fiqh;
+          if(p.location) c.place=p.location;
+          if(p.website) c.website=p.website;
+          c.pending=false;
         }
-      }
-    }catch(e){ /* folder may not have data yet */ }
+        if(file) done++;
+      });
+    }
+  }catch(e){}
+  if(!done){
+    for(var i=0;i<CATALOG.length;i++){
+      var c=CATALOG[i];
+      try{
+        var r=await fetch(c.id+'/status.json',{cache:'no-store'});
+        if(r.ok){
+          var s=await r.json();
+          var keys=Object.keys(s.files_bytes||{});
+          var jl=keys.filter(function(k){return /_qa\.jsonl$/.test(k);})[0];
+          var js=keys.filter(function(k){return /_qa\.json$/.test(k);})[0];
+          if(jl||js){
+            c.file=jl||js;
+            c.bytes=(s.files_bytes||{})[c.file]||c.bytes;
+            c.count=s.completed_count||s.estimated_total_count||c.count;
+            c.langs=s.languages||c.langs;
+            c.inst=s.institution||c.inst;
+            c.sect=s.sect||c.sect;
+            c.fiqh=s.fiqh||c.fiqh;
+            c.place=s.location||c.place;
+            c.pending=false; done++;
+          }
+        }
+      }catch(e){ /* folder may not have data yet */ }
+    }
   }
   try{ await idbPut('kv',{k:'catalog',v:{ts:Date.now(),items:CATALOG}}); }catch(e){}
   if(!silent) toast(done?'Catalogue refreshed.':'No status files were reachable. Using bundled information.');
@@ -2464,21 +2525,42 @@ async function resolveSource(entry){
   if(!file) throw new Error('No dataset file found in this folder yet.');
   var url=encodeURI(folder+'/'+file);
   var res=await fetch(url);
-  if(!res.ok) throw new Error('The data file answered HTTP '+res.status+'. Host the folder on a web server or import the file from disk.');
-  if((res.headers.get('content-type')||'').indexOf('json')<0 && !/\.jsonl?$/i.test(file)){ }
-  return {kind:/\.json$/i.test(file)&&!/\.jsonl$/i.test(file)?'json':'lines', stream:res.body, size:+(res.headers.get('content-length')||0), url:url};
+  if(res.ok){
+    return {kind:/\.json$/i.test(file)&&!/\.jsonl$/i.test(file)?'json':'lines', stream:res.body, size:+(res.headers.get('content-length')||0), url:url};
+  }
+  var relUrl=RELEASE_BASE+encodeURIComponent(file);
+  var err=new Error('Dataset files live on GitHub Releases (HTTP '+res.status+' locally). Click Save file to download '+file+', then import it with Choose files.');
+  err.downloadUrl=relUrl;
+  err.fileName=file;
+  throw err;
 }
 async function discoverFolder(folder){
   try{
     var r=await fetch(folder+'/status.json',{cache:'no-store'});
-    if(!r.ok) return null;
-    var s=await r.json();
-    var keys=Object.keys(s.files_bytes||{});
-    var jl=keys.filter(function(k){return /_qa\.jsonl$/.test(k);})[0];
-    var js=keys.filter(function(k){return /_qa\.json$/.test(k);})[0];
-    if(!jl&&!js) return null;
-    return {file:jl||js, count:s.completed_count||0, bytes:(s.files_bytes||{})[jl||js]||0, langs:s.languages, inst:s.institution, sect:s.sect, fiqh:s.fiqh, place:s.location};
-  }catch(e){ return null; }
+    if(r.ok){
+      var s=await r.json();
+      var keys=Object.keys(s.files_bytes||{});
+      var jl=keys.filter(function(k){return /_qa\.jsonl$/.test(k);})[0];
+      var js=keys.filter(function(k){return /_qa\.json$/.test(k);})[0];
+      if(jl||js) return {file:jl||js, count:s.completed_count||0, bytes:(s.files_bytes||{})[jl||js]||0, langs:s.languages, inst:s.institution, sect:s.sect, fiqh:s.fiqh, place:s.location};
+    }
+  }catch(e){}
+  try{
+    var rr=await fetch('repo_status.json',{cache:'no-store'});
+    if(rr.ok){
+      var rd=await rr.json();
+      var p=(rd.projects||[]).filter(function(x){return x.folder===folder;})[0];
+      if(p){
+        var map=p.datasets||p.files_bytes||{};
+        var ks=Object.keys(map);
+        var jlf=ks.filter(function(k){return /_qa\.jsonl$/.test(k);})[0];
+        var jsf=ks.filter(function(k){return /_qa\.json$/.test(k);})[0];
+        var f=jlf||jsf||'';
+        if(f) return {file:f, count:p.records!=null?p.records:(p.completed_count||0), bytes:map[f]||p.dataset_bytes||0, langs:p.languages, inst:p.institution, sect:p.sect, fiqh:p.fiqh, place:p.location};
+      }
+    }
+  }catch(e){}
+  return null;
 }
 function applyMeta(entry,meta){
   if(meta.count) entry.count=meta.count;
@@ -2571,7 +2653,8 @@ async function importDataset(entry,opts){
       toast('Import cancelled.');
     } else {
       console.warn(err);
-      toast('Import failed: '+(err&&err.message||err),'error');
+      var act=(err&&err.downloadUrl)?{label:'Save file',run:function(){ window.open(err.downloadUrl,'_blank','noopener'); }}:null;
+      toast('Import failed: '+(err&&err.message||err),'error',act);
     }
     if(S.route.name==='library'||S.route.name==='home') renderRoute();
   }
@@ -2603,12 +2686,17 @@ async function readJsonLines(stream,cb,job){
   if(buf.trim()) await cb(buf.trim());
 }
 async function readJsonArray(stream,cb,job){
-  var reader=stream.getReader(), dec=new TextDecoder('utf-8'), buf='', pos=0, depth=0, inStr=false, escp=false, start=-1;
+  var reader=stream.getReader(), dec=new TextDecoder('utf-8'), buf='', pos=0, depth=0, inStr=false, escp=false, start=-1, first=true;
   while(true){
     var r=await reader.read();
     if(r.done) break;
     job.bytes=(job.bytes||0)+r.value.length;
-    buf+=dec.decode(r.value,{stream:true});
+    var chunk=dec.decode(r.value,{stream:true});
+    if(first){
+      first=false;
+      if(/^version https:\/\/git-lfs/.test(chunk)) throw new Error('This is a Git LFS pointer, not the dataset. Host the real file or import it from disk.');
+    }
+    buf+=chunk;
     while(true){
       if(depth===0){
         var b=buf.indexOf('{',pos);
@@ -2642,9 +2730,15 @@ async function downloadDatasetFile(id){
   var file=(ds&&ds.file)||(c&&c.file);
   if(!file){ file=await discoverFileFor(id); }
   if(!file) return toast('No data file is published for this dataset yet.','error');
-  var url=encodeURI(id+'/'+file);
+  var localUrl=encodeURI(id+'/'+file);
+  var releaseUrl=RELEASE_BASE+encodeURIComponent(file);
+  var url=releaseUrl;
   try{
-    if(window.showSaveFilePicker){
+    var head=await fetch(localUrl,{method:'HEAD',cache:'no-store'});
+    if(head.ok) url=localUrl;
+  }catch(e){}
+  try{
+    if(url===localUrl && window.showSaveFilePicker){
       try{
         var handle=await window.showSaveFilePicker({suggestedName:file});
         var w=await handle.createWritable();
@@ -2655,7 +2749,8 @@ async function downloadDatasetFile(id){
         return;
       }catch(e){ if(e&&e.name==='AbortError') return; }
     }
-    var a=document.createElement('a'); a.href=url; a.download=file; document.body.appendChild(a); a.click(); a.remove();
+    var a=document.createElement('a'); a.href=url; a.download=file; if(url===releaseUrl){ a.target='_blank'; a.rel='noopener noreferrer'; }
+    document.body.appendChild(a); a.click(); a.remove();
     toast('Download of '+file+' started.');
   }catch(err){ toast('Download failed: '+(err&&err.message||err),'error'); }
 }
@@ -2891,10 +2986,11 @@ document.addEventListener('click',async function(e){
       case 'advanced': advancedDialog(); break;
       case 'shortcuts': e.preventDefault(); shortcutsDialog(); break;
       case 'close-dialog': closeDialog(); break;
-      case 'confirm-ok':
-        closeDialog(); if(confirmResolve){ var cr=confirmResolve; confirmResolve=null; cr(true); } break;
+      case 'confirm-ok': {
+        var cr=confirmResolve; confirmResolve=null; closeDialog(); if(cr) cr(true); break;
+      }
       case 'confirm-cancel':
-        closeDialog(); if(confirmResolve){ var cc=confirmResolve; confirmResolve=null; cc(false); } break;
+        closeDialog(); break;
       case 'home-search': {
         var form=$('.hero-search [data-searchbox]');
         if(form){ if(form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true})); }
@@ -3103,6 +3199,7 @@ async function boot(){
   window.addEventListener('offline',function(){ $('#offline').hidden=false; });
   $('#offline').hidden=navigator.onLine!==false;
   $('#dlg').addEventListener('click',function(e){ if(e.target===this) closeDialog(); });
+  $('#dlg').addEventListener('cancel',function(e){ e.preventDefault(); closeDialog(); });
   document.addEventListener('click',function(e){
     if(e.target.closest('[data-searchbox]')) return;
     $$('[data-searchbox]').forEach(function(form){
@@ -3126,7 +3223,7 @@ async function autoStartDefault(){
   if(!/^https?:$/.test(location.protocol)) return;
   if(S.settings.autoDefault===false) return;
   try{
-    var r=await fetch('jamia_uloom_islamia_banuri_town_karachi/status.json',{method:'HEAD',cache:'no-store'});
+    var r=await fetch('jamia_uloom_islamia_banuri_town_karachi/banuri_qa.jsonl',{method:'HEAD',cache:'no-store'});
     if(!r.ok) return;
   }catch(e){ return; }
   var def=catById('jamia_uloom_islamia_banuri_town_karachi');
