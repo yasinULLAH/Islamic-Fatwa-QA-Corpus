@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-17T07:21:57.208017+00:00",
-  "project_count": 38,
-  "completed_projects": 38,
-  "total_completed_records": 550926,
-  "total_dataset_bytes": 4028989126,
-  "total_dataset_human": "3.75 GB",
+  "updated_at": "2026-12-17T09:40:06.357299+00:00",
+  "project_count": 41,
+  "completed_projects": 40,
+  "total_completed_records": 883046,
+  "total_dataset_bytes": 6437575887,
+  "total_dataset_human": "6.00 GB",
   "by_sect": [
     {
       "sect": "Deobandi",
       "fiqh": "Hanafi",
-      "folders": 20,
-      "records": 182321,
-      "dataset_bytes": 1233937264
+      "folders": 23,
+      "records": 514441,
+      "dataset_bytes": 3642524025
     },
     {
       "sect": "Salafi / Ahl-e-Hadees",
@@ -228,13 +228,14 @@
       "fiqh": "Hanafi",
       "languages": [
         "ur",
-        "en"
+        "en",
+        "hi"
       ],
-      "records": 35932,
-      "dataset_bytes": 116717545,
-      "dataset_human": "111.31 MB",
+      "records": 65454,
+      "dataset_bytes": 274499213,
+      "dataset_human": "261.78 MB",
       "datasets": {
-        "darulifta_deoband_qa.jsonl": 58340804
+        "darulifta_deoband_qa.jsonl": 137216878
       }
     },
     {
@@ -680,6 +681,57 @@
       "dataset_human": "12.45 MB",
       "datasets": {
         "jamiatkzn_qa.jsonl": 6527552
+      }
+    },
+    {
+      "folder": "maktaba_jibreel_fatawa_fiqh_books",
+      "institution": "Maktaba Jibreel — Full Fatawa & Fiqh Books",
+      "location": "Urdu Fatawa & Fiqh Library (813 books)",
+      "website": "",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "records": 813,
+      "dataset_bytes": 981155154,
+      "dataset_human": "935.70 MB",
+      "datasets": {
+        "maktaba_jibreel_fiqh_books_qa.jsonl": 490577169
+      }
+    },
+    {
+      "folder": "maktaba_jibreel_fatawa_qa",
+      "institution": "Maktaba Jibreel — Extracted Fatawa Q&A",
+      "location": "Urdu Fatawa Book Library (.mjbz)",
+      "website": "",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "records": 81181,
+      "dataset_bytes": 653081624,
+      "dataset_human": "622.83 MB",
+      "datasets": {
+        "maktaba_jibreel_fatawa_qa.jsonl": 326500220
+      }
+    },
+    {
+      "folder": "maktaba_jibreel_topic_index",
+      "institution": "Maktaba Jibreel — Fatawa & Fiqh Topic Index",
+      "location": "620 Classical Urdu Fatawa & Fiqh PDFs",
+      "website": "https://yasinullah.github.io/fatawa-and-fiqh/",
+      "sect": "Deobandi",
+      "fiqh": "Hanafi",
+      "languages": [
+        "ur"
+      ],
+      "records": 220604,
+      "dataset_bytes": 616568315,
+      "dataset_human": "588.01 MB",
+      "datasets": {
+        "maktaba_jibreel_topic_index_qa.jsonl": 308173854
       }
     },
     {

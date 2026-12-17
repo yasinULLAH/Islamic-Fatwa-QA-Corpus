@@ -9,45 +9,47 @@ A structured, multi-institution collection of **Islamic jurisprudence (Fatawa / 
 ---
 
 <!-- README_STATS_START -->
-*Last auto-updated on **2026-12-17 07:21:57 UTC***
+*Last auto-updated on **2026-12-17 09:40:06 UTC***
 
 ## Corpus Overview & Counts Summary
 
 | Metric | Value | Details |
 | --- | ---: | --- |
-| **Dataset Projects Tracked** | **`38`** | **`38`** completed · **`0`** in progress · **`0`** not started (+ `1` shared hub) |
-| **Completed Q&A / Fatwa Records** | **`550,926`** | Committed & verified across `38` completed institutions |
-| **Remaining Planned Records** | **`0`** | All sources complete |
-| **Projected Total Corpus** | **`550,926`** | Completed + Remaining across all `38` sources |
-| **Dataset Size (`.json` + `.jsonl`)** | **`3.75 GB`** | `4,028,989,126` bytes tracked under Git LFS |
+| **Dataset Projects Tracked** | **`41`** | **`40`** completed · **`1`** in progress · **`0`** not started (+ `1` shared hub) |
+| **Completed Q&A / Fatwa Records** | **`883,046`** | Committed & verified across `40` completed institutions |
+| **Remaining Planned Records** | **`4,728`** | `darul_uloom_deoband` |
+| **Projected Total Corpus** | **`887,774`** | Completed + Remaining across all `41` sources |
+| **Dataset Size (`.json` + `.jsonl`)** | **`6.00 GB`** | `6,437,575,887` bytes tracked under Git LFS |
 
 ### Breakdown by Sect & Fiqh
 
 | Sect / Movement | Fiqh | Sources | Completed Sources | Completed Records | Share | Remaining | Dataset Size |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Deobandi** | Hanafi | 20 | 20 | **182,321** | 33.1% | 0 | 1.15 GB |
-| **Salafi / Ahl-e-Hadees** | none | 10 | 10 | **138,229** | 25.1% | 0 | 1.21 GB |
-| **Sunni (Multi-Madhab)** | Multi | 1 | 1 | **97,641** | 17.7% | 0 | 497.99 MB |
-| **Sunni (Multi-Madhab)** | Multi-Madhab | 2 | 2 | **96,520** | 17.5% | 0 | 645.33 MB |
-| **Sunni (Multi-Scholar)** | Multi | 1 | 1 | **17,076** | 3.1% | 0 | 110.98 MB |
-| **Barelvi (Ahle Sunnat)** | Hanafi | 2 | 2 | **16,730** | 3.0% | 0 | 164.94 MB |
-| **Sunni (Multi-Madhab)** | Hanafi / Shafi'i / Maliki | 1 | 1 | **1,939** | 0.4% | 0 | 10.54 MB |
+| **Deobandi** | Hanafi | 23 | 22 | **514,441** | 58.3% | 4,728 | 3.39 GB |
+| **Salafi / Ahl-e-Hadees** | none | 10 | 10 | **138,229** | 15.7% | 0 | 1.21 GB |
+| **Sunni (Multi-Madhab)** | Multi | 1 | 1 | **97,641** | 11.1% | 0 | 497.99 MB |
+| **Sunni (Multi-Madhab)** | Multi-Madhab | 2 | 2 | **96,520** | 10.9% | 0 | 645.33 MB |
+| **Sunni (Multi-Scholar)** | Multi | 1 | 1 | **17,076** | 1.9% | 0 | 110.98 MB |
+| **Barelvi (Ahle Sunnat)** | Hanafi | 2 | 2 | **16,730** | 1.9% | 0 | 164.94 MB |
+| **Sunni (Multi-Madhab)** | Hanafi / Shafi'i / Maliki | 1 | 1 | **1,939** | 0.2% | 0 | 10.54 MB |
 | **Sunni (Hanafi)** | Hanafi | 1 | 1 | **470** | 0.1% | 0 | 1.69 MB |
-| **Total** | — | **38** | **38** | **550,926** | **100.0%** | **0** | **3.75 GB** |
+| **Total** | — | **41** | **40** | **883,046** | **100.0%** | **4,728** | **6.00 GB** |
 
 ### Breakdown by Language & Content Format (Completed Records)
 
 | Category | Bucket | Records | Share | Notes |
 | --- | --- | ---: | ---: | --- |
-| Language | English (`en`) | **211,290** | 38.4% | — |
-| Language | Urdu (`ur`) | **183,828** | 33.4% | — |
-| Language | Arabic (`ar`) | **138,528** | 25.1% | — |
-| Language | French (`fr`) | **7,867** | 1.4% | — |
-| Language | Indonesian (`id`) | **5,974** | 1.1% | — |
-| Language | Turkish (`tr`) | **3,439** | 0.6% | — |
-| Format | Full Text Q&A (`question` + `answer`) | **547,228** | 99.3% | Ready directly for RAG, search & embeddings |
-| Format | Scanned PDF (`is_pdf: true`, `pdf_url`) | **3,342** | 0.6% | PDF URL + title/metadata (Jamia Binoria, Darul Uloom Karachi, etc.) |
-| Format | Text Question + JPG Answer (`is_image: true`) | **356** | 0.1% | Text question + `answer_image_url` (Al-Jamiatul Ashrafia) |
+| Language | Urdu (`ur`) | **511,387** | 57.9% | — |
+| Language | English (`en`) | **215,822** | 24.4% | — |
+| Language | Arabic (`ar`) | **138,528** | 15.7% | — |
+| Language | French (`fr`) | **7,867** | 0.9% | — |
+| Language | Indonesian (`id`) | **5,974** | 0.7% | — |
+| Language | Turkish (`tr`) | **3,439** | 0.4% | — |
+| Language | Hindi (`hi`) | **29** | 0.0% | — |
+| Format | Full Text Q&A (`question` + `answer`) | **657,931** | 74.5% | Ready directly for RAG, search & embeddings |
+| Format | PDF / Topic Index (`is_pdf: true`, `pdf_url`) | **223,946** | 25.4% | PDF page links + topic/title metadata (Maktaba Jibreel Index, Jamia Binoria, Darul Uloom Karachi) |
+| Format | Full Fiqh & Fatawa Books (`pages` + `toc`) | **813** | 0.1% | Complete book text and table of contents (Maktaba Jibreel 813 books) |
+| Format | Text Question + JPG Answer (`is_image: true`) | **356** | 0.0% | Text question + `answer_image_url` (Al-Jamiatul Ashrafia) |
 
 ---
 
@@ -58,7 +60,7 @@ A structured, multi-institution collection of **Islamic jurisprudence (Fatawa / 
 | [`jamia_uloom_islamia_banuri_town_karachi/`](./jamia_uloom_islamia_banuri_town_karachi/) | Jamia Uloom-ul-Islamia Allama Muhammad Yousuf Banuri Town (Karachi, Pakistan) | **Deobandi** | Hanafi | `ur` | `completed` | **68,830** | 0 | 499.09 MB |
 | [`darulifta_ahlesunnat_dawateislami_fatwaqa/`](./darulifta_ahlesunnat_dawateislami_fatwaqa/) | Darul Ifta Ahlesunnat (Dawat-e-Islami) (Karachi, Pakistan (HQ)) | **Barelvi (Ahle Sunnat)** | Hanafi | `ur`, `en` | `completed` | **14,314** | 0 | 150.79 MB |
 | [`darulifta_al_ikhlas_karachi/`](./darulifta_al_ikhlas_karachi/) | Darulifta Al-Ikhlas (Gulshan-e-Iqbal, Karachi, Pakistan) | **Deobandi** | Hanafi | `ur`, `en` | `completed` | **14,731** | 0 | 96.91 MB |
-| [`darul_uloom_deoband/`](./darul_uloom_deoband/) | Darul Uloom Deoband — Darul Ifta (Deoband, UP, India) | **Deobandi** | Hanafi | `ur`, `en` | `completed` | **35,932** | 0 | 111.31 MB |
+| [`darul_uloom_deoband/`](./darul_uloom_deoband/) | Darul Uloom Deoband — Darul Ifta (Deoband, UP, India) | **Deobandi** | Hanafi | `ur`, `en`, `hi` | `in_progress` | **65,454** | 4,728 | 261.78 MB |
 | [`jamia_binoria_aalamia_onlinefatawa/`](./jamia_binoria_aalamia_onlinefatawa/) | Darul Ifta Jamia Binoria Aalamia (Karachi, Pakistan) | **Deobandi** | Hanafi | `ur`, `en` | `completed` | **16,935** | 0 | 104.47 MB |
 | [`jamia_darul_uloom_karachi/`](./jamia_darul_uloom_karachi/) | Darul Ifta Jamia Darul Uloom Karachi (Karachi, Pakistan) | **Deobandi** | Hanafi | `ur` | `completed` | **1,035** | 0 | 1.39 MB |
 | [`jamia_ashrafia_lahore/`](./jamia_ashrafia_lahore/) | Darul Ifta Jamia Ashrafia Lahore (Lahore, Pakistan) | **Deobandi** | Hanafi | `ur` | `completed` | **983** | 0 | 4.67 MB |
@@ -94,7 +96,10 @@ A structured, multi-institution collection of **Islamic jurisprudence (Fatawa / 
 | [`islamqa_info_turkish/`](./islamqa_info_turkish/) | Islam Q&A — Turkish (islamqa.info) (Global (Salafi / Ahl-e-Hadees)) | **Salafi / Ahl-e-Hadees** | none | `tr` | `completed` | **3,439** | 0 | 31.05 MB |
 | [`sabeel_ur_rashad_bangalore/`](./sabeel_ur_rashad_bangalore/) | Darul Uloom Sabeel-ur-Rashad — Bangalore (Bangalore, India) | **Deobandi** | Hanafi | `ur` | `completed` | **119** | 0 | 729.78 KB |
 | [`islamweb_arabic/`](./islamweb_arabic/) | IslamWeb Fatwa Center — Arabic (Doha, Qatar (Global Arabic Q&A)) | **Sunni (Multi-Madhab)** | Multi-Madhab | `ar` | `completed` | **67,495** | 0 | 476.79 MB |
-| **Total (`38` datasets)** | **All Unique Institutions + IslamQA.org Hub** | — | — | `en`, `ur`, `ar`, `fr`, `id`, `tr` | **`38` done** | **550,926** | **0** | **3.75 GB** |
+| [`maktaba_jibreel_fatawa_qa/`](./maktaba_jibreel_fatawa_qa/) | Maktaba Jibreel — Extracted Fatawa Q&A (Urdu Fatawa Book Library (.mjbz)) | **Deobandi** | Hanafi | `ur` | `completed` | **81,181** | 0 | 622.83 MB |
+| [`maktaba_jibreel_fatawa_fiqh_books/`](./maktaba_jibreel_fatawa_fiqh_books/) | Maktaba Jibreel — Full Fatawa & Fiqh Books (Urdu Fatawa & Fiqh Library (813 books)) | **Deobandi** | Hanafi | `ur` | `completed` | **813** | 0 | 935.70 MB |
+| [`maktaba_jibreel_topic_index/`](./maktaba_jibreel_topic_index/) | Maktaba Jibreel — Fatawa & Fiqh Topic Index (620 Classical Urdu Fatawa & Fiqh PDFs) | **Deobandi** | Hanafi | `ur` | `completed` | **220,604** | 0 | 588.01 MB |
+| **Total (`41` datasets)** | **All Unique Institutions + IslamQA.org Hub** | — | — | `ur`, `en`, `ar`, `fr`, `id`, `tr`, `hi` | **`40` done** | **883,046** | **4,728** | **6.00 GB** |
 <!-- README_STATS_END -->
 
 ---

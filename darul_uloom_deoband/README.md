@@ -1,6 +1,6 @@
 # Darul Uloom Deoband — Darul Ifta
 
-**35,932 records** · 111.31 MB · [download](#dataset-files) · [offline viewer](https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/) · [all datasets](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest)
+**65,454 records** · 261.78 MB · [download](#dataset-files) · [offline viewer](https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/) · [all datasets](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest)
 
 | | |
 | --- | --- |
@@ -9,14 +9,14 @@
 | Website | https://darulifta-deoband.com/ |
 | Sect | Deobandi |
 | Fiqh | Hanafi |
-| Languages | `ur`, `en` |
-| Records | **35,932** |
-| Dataset size | 111.31 MB |
+| Languages | `ur`, `en`, `hi` |
+| Records | **65,454** |
+| Dataset size | 261.78 MB |
 | Release | [`data-latest`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest) |
 
 ## Dataset files
 
-- [`darulifta_deoband_qa.jsonl`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/download/data-latest/darulifta_deoband_qa.jsonl) — 55.64 MB
+- [`darulifta_deoband_qa.jsonl`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/download/data-latest/darulifta_deoband_qa.jsonl) — 130.86 MB
 
 Each link downloads that file directly from the [`data-latest`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest) release — no clone, no build, no authentication.
 
