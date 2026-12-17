@@ -1,6 +1,6 @@
 # Shaykh Ibn Baz Official Archive
 
-**24,133 records** · 119.92 MB · [download](#dataset-files) · [offline viewer](https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/) · [all datasets](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest)
+**24,129 records** · 119.92 MB · [download](#dataset-files) · [offline viewer](https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/) · [all datasets](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest)
 
 | | |
 | --- | --- |
@@ -10,7 +10,7 @@
 | Sect | Salafi / Ahl-e-Hadees |
 | Fiqh | none |
 | Languages | `ar` |
-| Records | **24,133** |
+| Records | **24,129** |
 | Dataset size | 119.92 MB |
 | Release | [`data-latest`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest) |
 

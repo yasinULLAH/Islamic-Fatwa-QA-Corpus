@@ -1,6 +1,6 @@
 # Shaykh Ibn Uthaymeen Official Archive
 
-**16,793 records** · 227.25 MB · [download](#dataset-files) · [offline viewer](https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/) · [all datasets](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest)
+**14,278 records** · 227.25 MB · [download](#dataset-files) · [offline viewer](https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/) · [all datasets](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest)
 
 | | |
 | --- | --- |
@@ -10,7 +10,7 @@
 | Sect | Salafi / Ahl-e-Hadees |
 | Fiqh | none |
 | Languages | `ar` |
-| Records | **16,793** |
+| Records | **14,278** |
 | Dataset size | 227.25 MB |
 | Release | [`data-latest`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest) |
 

@@ -1,6 +1,6 @@
 # IslamWeb Fatwa Center — English
 
-**29,182 records** · 168.54 MB · [download](#dataset-files) · [offline viewer](https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/) · [all datasets](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest)
+**29,025 records** · 168.54 MB · [download](#dataset-files) · [offline viewer](https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/) · [all datasets](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest)
 
 | | |
 | --- | --- |
@@ -10,7 +10,7 @@
 | Sect | Sunni (Multi-Madhab) |
 | Fiqh | Multi-Madhab |
 | Languages | `en` |
-| Records | **29,182** |
+| Records | **29,025** |
 | Dataset size | 168.54 MB |
 | Release | [`data-latest`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest) |
 

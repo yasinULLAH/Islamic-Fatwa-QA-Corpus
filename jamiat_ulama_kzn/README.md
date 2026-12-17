@@ -1,6 +1,6 @@
 # Jamiatul Ulama KZN — Fatwa Department
 
-**1,537 records** · 12.45 MB · [download](#dataset-files) · [offline viewer](https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/) · [all datasets](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest)
+**1,533 records** · 12.45 MB · [download](#dataset-files) · [offline viewer](https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/) · [all datasets](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest)
 
 | | |
 | --- | --- |
@@ -10,7 +10,7 @@
 | Sect | Deobandi |
 | Fiqh | Hanafi |
 | Languages | `en` |
-| Records | **1,537** |
+| Records | **1,533** |
 | Dataset size | 12.45 MB |
 | Release | [`data-latest`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest) |
 

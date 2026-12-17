@@ -1,6 +1,6 @@
 # SeekersGuidance Answers
 
-**17,075 records** · 110.98 MB · [download](#dataset-files) · [offline viewer](https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/) · [all datasets](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest)
+**17,076 records** · 110.98 MB · [download](#dataset-files) · [offline viewer](https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/) · [all datasets](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest)
 
 | | |
 | --- | --- |
@@ -10,7 +10,7 @@
 | Sect | Sunni (Multi-Scholar) |
 | Fiqh | Multi |
 | Languages | `en` |
-| Records | **17,075** |
+| Records | **17,076** |
 | Dataset size | 110.98 MB |
 | Release | [`data-latest`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest) |
 

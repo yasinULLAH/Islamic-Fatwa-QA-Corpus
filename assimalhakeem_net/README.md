@@ -1,6 +1,6 @@
 # Sheikh Assim Al-Hakeem
 
-**25,297 records** · 71.74 MB · [download](#dataset-files) · [offline viewer](https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/) · [all datasets](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest)
+**23,320 records** · 71.74 MB · [download](#dataset-files) · [offline viewer](https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/) · [all datasets](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest)
 
 | | |
 | --- | --- |
@@ -10,7 +10,7 @@
 | Sect | Salafi / Ahl-e-Hadees |
 | Fiqh | none |
 | Languages | `en` |
-| Records | **25,297** |
+| Records | **23,320** |
 | Dataset size | 71.74 MB |
 | Release | [`data-latest`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest) |
 

@@ -1,4 +1,4 @@
-# Islamic Fatwa Q&A Corpus (Urdu & English)
+# Islamic Fatwa Q&A Corpus
 
 A structured, multi-institution collection of **Islamic jurisprudence (Fatawa / Q&A)** datasets organized in descriptive per-institution folders, ready for **search engines, NLP research, RAG pipelines, and Islamic Q&A chatbots**.
 
@@ -9,43 +9,43 @@ A structured, multi-institution collection of **Islamic jurisprudence (Fatawa / 
 ---
 
 <!-- README_STATS_START -->
-*Last auto-updated on **2026-12-16 10:06:11 UTC***
+*Last auto-updated on **2026-12-17 07:21:57 UTC***
 
 ## Corpus Overview & Counts Summary
 
 | Metric | Value | Details |
 | --- | ---: | --- |
 | **Dataset Projects Tracked** | **`38`** | **`38`** completed · **`0`** in progress · **`0`** not started (+ `1` shared hub) |
-| **Completed Q&A / Fatwa Records** | **`555,867`** | Committed & verified across `38` completed institutions |
+| **Completed Q&A / Fatwa Records** | **`550,926`** | Committed & verified across `38` completed institutions |
 | **Remaining Planned Records** | **`0`** | All sources complete |
-| **Projected Total Corpus** | **`555,867`** | Completed + Remaining across all `38` sources |
+| **Projected Total Corpus** | **`550,926`** | Completed + Remaining across all `38` sources |
 | **Dataset Size (`.json` + `.jsonl`)** | **`3.75 GB`** | `4,028,989,126` bytes tracked under Git LFS |
 
 ### Breakdown by Sect & Fiqh
 
 | Sect / Movement | Fiqh | Sources | Completed Sources | Completed Records | Share | Remaining | Dataset Size |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Deobandi** | Hanafi | 20 | 20 | **182,325** | 32.8% | 0 | 1.15 GB |
-| **Salafi / Ahl-e-Hadees** | none | 10 | 10 | **143,010** | 25.7% | 0 | 1.21 GB |
-| **Sunni (Multi-Madhab)** | Multi | 1 | 1 | **97,641** | 17.6% | 0 | 497.99 MB |
-| **Sunni (Multi-Madhab)** | Multi-Madhab | 2 | 2 | **96,677** | 17.4% | 0 | 645.33 MB |
-| **Sunni (Multi-Scholar)** | Multi | 1 | 1 | **17,075** | 3.1% | 0 | 110.98 MB |
+| **Deobandi** | Hanafi | 20 | 20 | **182,321** | 33.1% | 0 | 1.15 GB |
+| **Salafi / Ahl-e-Hadees** | none | 10 | 10 | **138,229** | 25.1% | 0 | 1.21 GB |
+| **Sunni (Multi-Madhab)** | Multi | 1 | 1 | **97,641** | 17.7% | 0 | 497.99 MB |
+| **Sunni (Multi-Madhab)** | Multi-Madhab | 2 | 2 | **96,520** | 17.5% | 0 | 645.33 MB |
+| **Sunni (Multi-Scholar)** | Multi | 1 | 1 | **17,076** | 3.1% | 0 | 110.98 MB |
 | **Barelvi (Ahle Sunnat)** | Hanafi | 2 | 2 | **16,730** | 3.0% | 0 | 164.94 MB |
-| **Sunni (Multi-Madhab)** | Hanafi / Shafi'i / Maliki | 1 | 1 | **1,939** | 0.3% | 0 | 10.54 MB |
+| **Sunni (Multi-Madhab)** | Hanafi / Shafi'i / Maliki | 1 | 1 | **1,939** | 0.4% | 0 | 10.54 MB |
 | **Sunni (Hanafi)** | Hanafi | 1 | 1 | **470** | 0.1% | 0 | 1.69 MB |
-| **Total** | — | **38** | **38** | **555,867** | **100.0%** | **0** | **3.75 GB** |
+| **Total** | — | **38** | **38** | **550,926** | **100.0%** | **0** | **3.75 GB** |
 
 ### Breakdown by Language & Content Format (Completed Records)
 
 | Category | Bucket | Records | Share | Notes |
 | --- | --- | ---: | ---: | --- |
-| Language | English (`en`) | **211,339** | 38.0% | — |
-| Language | Urdu (`ur`) | **183,828** | 33.1% | — |
-| Language | ar | **138,528** | 24.9% | — |
-| Language | fr | **7,867** | 1.4% | — |
-| Language | id | **5,974** | 1.1% | — |
-| Language | tr | **3,439** | 0.6% | — |
-| Format | Full Text Q&A (`question` + `answer`) | **547,277** | 98.5% | Ready directly for RAG, search & embeddings |
+| Language | English (`en`) | **211,290** | 38.4% | — |
+| Language | Urdu (`ur`) | **183,828** | 33.4% | — |
+| Language | Arabic (`ar`) | **138,528** | 25.1% | — |
+| Language | French (`fr`) | **7,867** | 1.4% | — |
+| Language | Indonesian (`id`) | **5,974** | 1.1% | — |
+| Language | Turkish (`tr`) | **3,439** | 0.6% | — |
+| Format | Full Text Q&A (`question` + `answer`) | **547,228** | 99.3% | Ready directly for RAG, search & embeddings |
 | Format | Scanned PDF (`is_pdf: true`, `pdf_url`) | **3,342** | 0.6% | PDF URL + title/metadata (Jamia Binoria, Darul Uloom Karachi, etc.) |
 | Format | Text Question + JPG Answer (`is_image: true`) | **356** | 0.1% | Text question + `answer_image_url` (Al-Jamiatul Ashrafia) |
 
@@ -77,24 +77,24 @@ A structured, multi-institution collection of **Islamic jurisprudence (Fatawa / 
 | [`islamqa_org_hub/`](./islamqa_org_hub/) | IslamQA.org — Multi-Madhab Fatwa Hub (Global aggregator (47 Darul Iftas)) | **Sunni (Multi-Madhab)** | Multi | `en` | `completed` | **97,641** | 0 | 497.99 MB |
 | [`darul_ifta_birmingham/`](./darul_ifta_birmingham/) | Darul Ifta Birmingham (Birmingham, United Kingdom) | **Deobandi** | Hanafi | `en` | `completed` | **9,547** | 0 | 65.79 MB |
 | [`islamqa_info_urdu/`](./islamqa_info_urdu/) | Islam Q&A — Urdu (islamqa.info) (Global (Salafi / Ahl-e-Hadees)) | **Salafi / Ahl-e-Hadees** | none | `ur` | `completed` | **9,069** | 0 | 117.04 MB |
-| [`seekersguidance_answers/`](./seekersguidance_answers/) | SeekersGuidance Answers (Global (Hanafi + Shafi'i scholars)) | **Sunni (Multi-Scholar)** | Multi | `en` | `completed` | **17,075** | 0 | 110.98 MB |
-| [`jamiat_ulama_kzn/`](./jamiat_ulama_kzn/) | Jamiatul Ulama KZN — Fatwa Department (Durban, South Africa) | **Deobandi** | Hanafi | `en` | `completed` | **1,537** | 0 | 12.45 MB |
+| [`seekersguidance_answers/`](./seekersguidance_answers/) | SeekersGuidance Answers (Global (Hanafi + Shafi'i scholars)) | **Sunni (Multi-Scholar)** | Multi | `en` | `completed` | **17,076** | 0 | 110.98 MB |
+| [`jamiat_ulama_kzn/`](./jamiat_ulama_kzn/) | Jamiatul Ulama KZN — Fatwa Department (Durban, South Africa) | **Deobandi** | Hanafi | `en` | `completed` | **1,533** | 0 | 12.45 MB |
 | [`darulfiqh_com/`](./darulfiqh_com/) | Darul Fiqh (Mufti Faraz Adam) (United Kingdom) | **Sunni (Hanafi)** | Hanafi | `en` | `completed` | **470** | 0 | 1.69 MB |
-| [`assimalhakeem_net/`](./assimalhakeem_net/) | Sheikh Assim Al-Hakeem (Jeddah, Saudi Arabia (Global English Q&A)) | **Salafi / Ahl-e-Hadees** | none | `en` | `completed` | **25,297** | 0 | 71.74 MB |
+| [`assimalhakeem_net/`](./assimalhakeem_net/) | Sheikh Assim Al-Hakeem (Jeddah, Saudi Arabia (Global English Q&A)) | **Salafi / Ahl-e-Hadees** | none | `en` | `completed` | **23,320** | 0 | 71.74 MB |
 | [`islamqa_info_english/`](./islamqa_info_english/) | Islam Q&A — English (islamqa.info) (Global (Salafi / Ahl-e-Hadees)) | **Salafi / Ahl-e-Hadees** | none | `en` | `completed` | **15,834** | 0 | 141.28 MB |
 | [`mathabah_org/`](./mathabah_org/) | Mathabah Institute (Mufti Yusuf Badat) (Toronto, Canada) | **Deobandi** | Hanafi | `en` | `completed` | **706** | 0 | 5.55 MB |
 | [`dar_alifta_org/`](./dar_alifta_org/) | Dar al-Ifta al-Misriyyah (English) (Cairo, Egypt) | **Sunni (Multi-Madhab)** | Hanafi / Shafi'i / Maliki | `en` | `completed` | **1,939** | 0 | 10.54 MB |
-| [`islamweb_english/`](./islamweb_english/) | IslamWeb Fatwa Center — English (Doha, Qatar (Global English Q&A)) | **Sunni (Multi-Madhab)** | Multi-Madhab | `en` | `completed` | **29,182** | 0 | 168.54 MB |
-| [`fatwa_online_com/`](./fatwa_online_com/) | Fatwa-Online (Global (Salafi / Ahl-e-Hadees English)) | **Salafi / Ahl-e-Hadees** | none | `en` | `completed` | **1,978** | 0 | 5.06 MB |
-| [`binbaz_org_sa/`](./binbaz_org_sa/) | Shaykh Ibn Baz Official Archive (Saudi Arabia (binbaz.org.sa)) | **Salafi / Ahl-e-Hadees** | none | `ar` | `completed` | **24,133** | 0 | 119.92 MB |
-| [`binothaimeen_net/`](./binothaimeen_net/) | Shaykh Ibn Uthaymeen Official Archive (Saudi Arabia (binothaimeen.net)) | **Salafi / Ahl-e-Hadees** | none | `ar` | `completed` | **16,793** | 0 | 227.25 MB |
+| [`islamweb_english/`](./islamweb_english/) | IslamWeb Fatwa Center — English (Doha, Qatar (Global English Q&A)) | **Sunni (Multi-Madhab)** | Multi-Madhab | `en` | `completed` | **29,025** | 0 | 168.54 MB |
+| [`fatwa_online_com/`](./fatwa_online_com/) | Fatwa-Online (Global (Salafi / Ahl-e-Hadees English)) | **Salafi / Ahl-e-Hadees** | none | `en` | `completed` | **1,693** | 0 | 5.06 MB |
+| [`binbaz_org_sa/`](./binbaz_org_sa/) | Shaykh Ibn Baz Official Archive (Saudi Arabia (binbaz.org.sa)) | **Salafi / Ahl-e-Hadees** | none | `ar` | `completed` | **24,129** | 0 | 119.92 MB |
+| [`binothaimeen_net/`](./binothaimeen_net/) | Shaykh Ibn Uthaymeen Official Archive (Saudi Arabia (binothaimeen.net)) | **Salafi / Ahl-e-Hadees** | none | `ar` | `completed` | **14,278** | 0 | 227.25 MB |
 | [`islamqa_info_arabic/`](./islamqa_info_arabic/) | Islam Q&A — Arabic (islamqa.info) (Global (Salafi / Ahl-e-Hadees)) | **Salafi / Ahl-e-Hadees** | none | `ar` | `completed` | **32,626** | 0 | 389.32 MB |
 | [`islamqa_info_french/`](./islamqa_info_french/) | Islam Q&A — French (islamqa.info) (Global (Salafi / Ahl-e-Hadees)) | **Salafi / Ahl-e-Hadees** | none | `fr` | `completed` | **7,867** | 0 | 69.93 MB |
 | [`islamqa_info_indonesian/`](./islamqa_info_indonesian/) | Islam Q&A — Indonesian (islamqa.info) (Global (Salafi / Ahl-e-Hadees)) | **Salafi / Ahl-e-Hadees** | none | `id` | `completed` | **5,974** | 0 | 61.51 MB |
 | [`islamqa_info_turkish/`](./islamqa_info_turkish/) | Islam Q&A — Turkish (islamqa.info) (Global (Salafi / Ahl-e-Hadees)) | **Salafi / Ahl-e-Hadees** | none | `tr` | `completed` | **3,439** | 0 | 31.05 MB |
 | [`sabeel_ur_rashad_bangalore/`](./sabeel_ur_rashad_bangalore/) | Darul Uloom Sabeel-ur-Rashad — Bangalore (Bangalore, India) | **Deobandi** | Hanafi | `ur` | `completed` | **119** | 0 | 729.78 KB |
 | [`islamweb_arabic/`](./islamweb_arabic/) | IslamWeb Fatwa Center — Arabic (Doha, Qatar (Global Arabic Q&A)) | **Sunni (Multi-Madhab)** | Multi-Madhab | `ar` | `completed` | **67,495** | 0 | 476.79 MB |
-| **Total (`38` datasets)** | **All Unique Institutions + IslamQA.org Hub** | — | — | `ur`, `en` | **`38` done** | **555,867** | **0** | **3.75 GB** |
+| **Total (`38` datasets)** | **All Unique Institutions + IslamQA.org Hub** | — | — | `en`, `ur`, `ar`, `fr`, `id`, `tr` | **`38` done** | **550,926** | **0** | **3.75 GB** |
 <!-- README_STATS_END -->
 
 ---
@@ -107,128 +107,17 @@ A structured, multi-institution collection of **Islamic jurisprudence (Fatawa / 
 import json
 from pathlib import Path
 
-SOURCES = {
-    "banuri_town": {
-        "path": Path("jamia_uloom_islamia_banuri_town_karachi/banuri_qa.jsonl"),
-        "institution": "Jamia Uloom-ul-Islamia Banuri Town, Karachi",
-        "sect": "Deobandi",
-        "fiqh": "Hanafi",
-    },
-    "fatwaqa_dawateislami": {
-        "path": Path("darulifta_ahlesunnat_dawateislami_fatwaqa/fatwaqa_qa.jsonl"),
-        "institution": "Darul Ifta Ahlesunnat (Dawat-e-Islami)",
-        "sect": "Barelvi (Ahle Sunnat)",
-        "fiqh": "Hanafi",
-    },
-    "al_ikhlas_karachi": {
-        "path": Path("darulifta_al_ikhlas_karachi/alikhlasonline_qa.jsonl"),
-        "institution": "Darulifta Al-Ikhlas, Karachi",
-        "sect": "Deobandi",
-        "fiqh": "Hanafi",
-    },
-    "darul_uloom_deoband": {
-        "path": Path("darul_uloom_deoband/darulifta_deoband_qa.jsonl"),
-        "institution": "Darul Uloom Deoband, India",
-        "sect": "Deobandi",
-        "fiqh": "Hanafi",
-    },
-    "jamia_binoria_onlinefatawa": {
-        "path": Path("jamia_binoria_aalamia_onlinefatawa/onlinefatawa_qa.jsonl"),
-        "institution": "Darul Ifta Jamia Binoria Aalamia, Karachi",
-        "sect": "Deobandi",
-        "fiqh": "Hanafi",
-    },
-    "jamia_darul_uloom_karachi": {
-        "path": Path("jamia_darul_uloom_karachi/darululoomkarachi_qa.jsonl"),
-        "institution": "Darul Ifta Jamia Darul Uloom Karachi",
-        "sect": "Deobandi",
-        "fiqh": "Hanafi",
-    },
-    "jamia_ashrafia_lahore": {
-        "path": Path("jamia_ashrafia_lahore/ashrafia_lahore_qa.jsonl"),
-        "institution": "Darul Ifta Jamia Ashrafia Lahore",
-        "sect": "Deobandi",
-        "fiqh": "Hanafi",
-    },
-    "darul_uloom_waqf_deoband": {
-        "path": Path("darul_uloom_waqf_deoband/deobandw_qa.jsonl"),
-        "institution": "Darul Uloom Waqf Deoband",
-        "sect": "Deobandi",
-        "fiqh": "Hanafi",
-    },
-    "darul_ifta_sadiqabad": {
-        "path": Path("darul_ifta_sadiqabad/daruliftasadiqabad_qa.jsonl"),
-        "institution": "Darul Ifta Sadiqabad",
-        "sect": "Deobandi",
-        "fiqh": "Hanafi",
-    },
-    "jamia_khairul_madaris_multan": {
-        "path": Path("jamia_khairul_madaris_multan/khairulmadaris_qa.jsonl"),
-        "institution": "Darul Ifta Jamia Khair-ul-Madaris Multan",
-        "sect": "Deobandi",
-        "fiqh": "Hanafi",
-    },
-    "jamia_ashraful_madaris_karachi": {
-        "path": Path("jamia_ashraful_madaris_karachi/ashrafulmadaris_qa.jsonl"),
-        "institution": "Darul Ifta Jamia Ashraful Madaris Karachi",
-        "sect": "Deobandi",
-        "fiqh": "Hanafi",
-    },
-    "jamia_yaseenul_quran_karachi": {
-        "path": Path("jamia_darul_uloom_yaseenul_quran_karachi/yaseenulquran_qa.jsonl"),
-        "institution": "Darul Ifta Jamia Darul Uloom Yaseenul Quran Karachi",
-        "sect": "Deobandi",
-        "fiqh": "Hanafi",
-    },
-    "darul_uloom_haqqania": {
-        "path": Path("darul_uloom_haqqania_akora_khattak/haqqania_qa.jsonl"),
-        "institution": "Darul Ifta Darul Uloom Haqqania Akora Khattak",
-        "sect": "Deobandi",
-        "fiqh": "Hanafi",
-    },
-    "jamia_farooqia_karachi": {
-        "path": Path("jamia_farooqia_karachi/farooqia_qa.jsonl"),
-        "institution": "Darul Ifta Jamia Farooqia Karachi",
-        "sect": "Deobandi",
-        "fiqh": "Hanafi",
-    },
-    "jamia_usmania_peshawar": {
-        "path": Path("jamia_usmania_peshawar/usmaniapsh_qa.jsonl"),
-        "institution": "Darul Ifta Jamia Usmania Peshawar",
-        "sect": "Deobandi",
-        "fiqh": "Hanafi",
-    },
-    "almuftionline_jamiatur_rasheed": {
-        "path": Path("almuftionline_jamiatur_rasheed_karachi/almuftionline_qa.jsonl"),
-        "institution": "Al Mufti Online — Darul Ifta Jamiatur Rasheed Karachi",
-        "sect": "Deobandi",
-        "fiqh": "Hanafi",
-    },
-    "askmahad_jhang": {
-        "path": Path("askmahad_mahad_ul_faqeer_jhang/askmahad_qa.jsonl"),
-        "institution": "Ask Mahad — Mahad-ul-Faqeer Al-Islami",
-        "sect": "Deobandi",
-        "fiqh": "Hanafi",
-    },
-    "al_jamiatul_ashrafia": {
-        "path": Path("al_jamiatul_ashrafia_mubarakpur/aljamiatulashrafia_qa.jsonl"),
-        "institution": "Darul Ifta Al-Jamiatul Ashrafia, Mubarakpur",
-        "sect": "Barelvi (Ahle Sunnat)",
-        "fiqh": "Hanafi",
-    },
-    "islamqa_org_hub": {
-        "path": Path("islamqa_org_hub/islamqaorg_qa.jsonl"),
-        "institution": "IslamQA.org (47 Multi-Madhab Darul Iftas)",
-        "sect": "Sunni (Multi-Madhab)",
-        "fiqh": "Multi",
-    },
+meta_by_folder = {
+    p["folder"]: p
+    for p in json.loads(Path("repo_status.json").read_text(encoding="utf-8")).get("projects", [])
 }
 
-def iter_unified_fatwas():
-    for source_name, meta in SOURCES.items():
-        path = meta["path"]
-        if not path.exists():
+def iter_unified_fatwas(data_root="."):
+    for path in sorted(Path(data_root).glob("*/*_qa.jsonl")):
+        folder = path.parent.name
+        if folder == "darulifta_info_multi_darulifta":
             continue
+        meta = meta_by_folder.get(folder, {})
         with path.open("r", encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
@@ -238,11 +127,11 @@ def iter_unified_fatwas():
                 category = rec.get("category") or " > ".join(rec.get("category_path", []))
                 fatwa_id = rec.get("id") or rec.get("ref_no") or rec.get("fatwa_no") or rec.get("key")
                 yield {
-                    "doc_id": f"{source_name}:{rec.get('key', fatwa_id)}",
-                    "source": source_name,
-                    "institution": rec.get("institution") or meta["institution"],
-                    "sect": rec.get("sect") or meta["sect"],
-                    "fiqh": rec.get("fiqh") or meta["fiqh"],
+                    "doc_id": f"{folder}:{rec.get('key', fatwa_id)}",
+                    "source": folder,
+                    "institution": rec.get("institution") or meta.get("institution", folder),
+                    "sect": rec.get("sect") or meta.get("sect", ""),
+                    "fiqh": rec.get("fiqh") or meta.get("fiqh", ""),
                     "fatwa_id": str(fatwa_id),
                     "language": rec.get("language", "ur"),
                     "title": rec.get("title", ""),
@@ -259,9 +148,9 @@ def iter_unified_fatwas():
 
 ### 2. Recommended RAG Design for Islamic Q&A Chatbots
 
-- **Filter by `sect`, `fiqh`, and `institution`:** The corpus spans **Deobandi**, **Barelvi (Ahle Sunnat)**, and **Sunni Multi-Madhab (Hanafi, Shafi'i, Maliki, Hanbali)** sources. Always store `sect`, `fiqh`, and `institution` in your vector DB metadata so users can filter by school of thought or compare clearly attributed answers.
+- **Filter by `sect`, `fiqh`, and `institution`:** The corpus spans **Deobandi**, **Barelvi (Ahle Sunnat)**, **Salafi / Ahl-e-Hadees**, and **Sunni Multi-Madhab (Hanafi, Shafi'i, Maliki, Hanbali)** sources. Always store `sect`, `fiqh`, and `institution` in your vector DB metadata so users can filter by school of thought or compare clearly attributed answers.
 - **Embed `title + question`:** Embed titles/questions for semantic matching while storing the full `answer`, `fatwa_id`, `mufti`, and `url` in metadata for grounded citations.
-- **Multilingual / Urdu embeddings:** Pair hybrid BM25 + dense multilingual retrieval (`BAAI/bge-m3`, `intfloat/multilingual-e5-large`) to handle Urdu, Arabic quotations, Roman Urdu, and English queries cleanly.
+- **Multilingual embeddings:** Pair hybrid BM25 + dense multilingual retrieval (`BAAI/bge-m3`, `intfloat/multilingual-e5-large`) to handle English, Urdu, Arabic, French, Indonesian, Turkish, and Roman Urdu queries cleanly.
 
 ---
 
@@ -305,7 +194,7 @@ Every dataset in this repository was assembled under a **robots.txt-first, minim
 
 | Origin | `robots.txt` / signals observed | How this repository complies |
 | --- | --- | --- |
-| `darulifta.info` | `Content-Signal: search=yes, ai-train=no, use=reference`; named AI crawlers disallowed | Used only as a search/reference mirror (`37,961` records across 3 folders); excluded from training data |
+| `darulifta.info` | `Content-Signal: search=yes, ai-train=no, use=reference`; named AI crawlers disallowed | Used only as a search/reference mirror (`19,991` records split across `9` institution folders); excluded from training data |
 | `www.fatwaqa.com` | `search=yes, ai-input=yes, ai-train=no, use=reference`; `Disallow: /search`, `/cgi-bin/` | `14,314` records from sitemap article URLs only; no search endpoints touched; training excluded |
 | `farooqia.com` | `Content-Signal: search=yes, ai-train=no, use=reference`; named AI crawlers disallowed | `3,861` records; reference/RAG only; training excluded |
 | `www.banuri.edu.pk` | `Allow: /`; `Disallow: /search/*`, `/api/`, `/*.pdf$` | `68,830` records from sitemap article pages; no API calls, no PDF retrieval |
@@ -410,7 +299,7 @@ If you use this corpus, please cite **both** the project and the original instit
 
 ```bibtex
 @misc{islamic_fatwa_qa_corpus,
-  title        = {Islamic Fatwa Q\&A Corpus: A Multi-Institution Urdu \& English Fatwa Q\&A Dataset},
+  title        = {Islamic Fatwa Q\&A Corpus: A Multi-Institution Islamic Fatwa Q\&A Dataset},
   author       = {{Islamic Fatwa Q\&A Corpus contributors}},
   year         = {2026},
   howpublished = {\url{https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus}},
@@ -418,7 +307,7 @@ If you use this corpus, please cite **both** the project and the original instit
 }
 ```
 
-> Islamic Fatwa Q&A Corpus contributors (2026). *Islamic Fatwa Q&A Corpus: A Multi-Institution Urdu & English Fatwa Q&A Dataset* [Data set]. GitHub. https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus
+> Islamic Fatwa Q&A Corpus contributors (2026). *Islamic Fatwa Q&A Corpus: A Multi-Institution Islamic Fatwa Q\&A Dataset* [Data set]. GitHub. https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus
 
 Individual records should additionally cite the issuing institution and the record's `url`, which is always retained in the dataset.
 

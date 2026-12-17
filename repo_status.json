@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-16T10:06:11.702725+00:00",
+  "updated_at": "2026-12-17T07:21:57.208017+00:00",
   "project_count": 38,
   "completed_projects": 38,
-  "total_completed_records": 555867,
+  "total_completed_records": 550926,
   "total_dataset_bytes": 4028989126,
   "total_dataset_human": "3.75 GB",
   "by_sect": [
@@ -10,14 +10,14 @@
       "sect": "Deobandi",
       "fiqh": "Hanafi",
       "folders": 20,
-      "records": 182325,
+      "records": 182321,
       "dataset_bytes": 1233937264
     },
     {
       "sect": "Salafi / Ahl-e-Hadees",
       "fiqh": "none",
       "folders": 10,
-      "records": 143010,
+      "records": 138229,
       "dataset_bytes": 1294048707
     },
     {
@@ -31,14 +31,14 @@
       "sect": "Sunni (Multi-Madhab)",
       "fiqh": "Multi-Madhab",
       "folders": 2,
-      "records": 96677,
+      "records": 96520,
       "dataset_bytes": 676678639
     },
     {
       "sect": "Sunni (Multi-Scholar)",
       "fiqh": "Multi",
       "folders": 1,
-      "records": 17075,
+      "records": 17076,
       "dataset_bytes": 116375263
     },
     {
@@ -127,7 +127,7 @@
       "languages": [
         "en"
       ],
-      "records": 25297,
+      "records": 23320,
       "dataset_bytes": 75226211,
       "dataset_human": "71.74 MB",
       "datasets": {
@@ -144,7 +144,7 @@
       "languages": [
         "ar"
       ],
-      "records": 24133,
+      "records": 24129,
       "dataset_bytes": 125740990,
       "dataset_human": "119.92 MB",
       "datasets": {
@@ -161,7 +161,7 @@
       "languages": [
         "ar"
       ],
-      "records": 16793,
+      "records": 14278,
       "dataset_bytes": 238287011,
       "dataset_human": "227.25 MB",
       "datasets": {
@@ -351,7 +351,7 @@
       "languages": [
         "en"
       ],
-      "records": 1978,
+      "records": 1693,
       "dataset_bytes": 5307884,
       "dataset_human": "5.06 MB",
       "datasets": {
@@ -504,7 +504,7 @@
       "languages": [
         "en"
       ],
-      "records": 29182,
+      "records": 29025,
       "dataset_bytes": 176724449,
       "dataset_human": "168.54 MB",
       "datasets": {
@@ -675,7 +675,7 @@
       "languages": [
         "en"
       ],
-      "records": 1537,
+      "records": 1533,
       "dataset_bytes": 13056640,
       "dataset_human": "12.45 MB",
       "datasets": {
@@ -726,7 +726,7 @@
       "languages": [
         "en"
       ],
-      "records": 17075,
+      "records": 17076,
       "dataset_bytes": 116375263,
       "dataset_human": "110.98 MB",
       "datasets": {
