@@ -1,8 +1,8 @@
 # Download the corpus
 
-**883,046 records · 41 institutions (+ 1 shared hub) · 2.99 GB.** Every file below is a direct download link — no clone, no build, no token.
+**887,874 records · 41 institutions (+ 1 shared hub) · 3.00 GB.** Every file below is a direct download link — no clone, no build, no token.
 
-The datasets are **not committed to this repository** (GitHub caps files at 100 MB and the release payload is 3.05 GB across 42 files). They live as assets of the [`data-latest`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest) release, which is updated in place so these links never break.
+The datasets are **not committed to this repository** (GitHub caps files at 100 MB and the release payload is 3.06 GB across 42 files). They live as assets of the [`data-latest`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/latest) release, which is updated in place so these links never break.
 
 ## How to use it
 
@@ -19,9 +19,9 @@ Each asset is UTF-8 **JSON Lines**: one complete record per line, with `url`, `t
 | [Maktaba Jibreel — Fatawa & Fiqh Topic Index](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/tree/main/maktaba_jibreel_topic_index/) | Deobandi | Hanafi | `ur` | **220,604** | 293.90 MB | [`maktaba_jibreel_topic_index_qa.jsonl`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/download/data-latest/maktaba_jibreel_topic_index_qa.jsonl) |
 | [IslamQA.org — Multi-Madhab Fatwa Hub](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/tree/main/islamqa_org_hub/) | Sunni (Multi-Madhab) | Multi | `en` | **97,641** | 248.95 MB | [`islamqaorg_qa.jsonl`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/download/data-latest/islamqaorg_qa.jsonl) |
 | [Maktaba Jibreel — Extracted Fatawa Q&A](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/tree/main/maktaba_jibreel_fatawa_qa/) | Deobandi | Hanafi | `ur` | **81,181** | 311.37 MB | [`maktaba_jibreel_fatawa_qa.jsonl`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/download/data-latest/maktaba_jibreel_fatawa_qa.jsonl) |
+| [Darul Uloom Deoband — Darul Ifta](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/tree/main/darul_uloom_deoband/) | Deobandi | Hanafi | `ur`, `en`, `hi` | **70,282** | 141.97 MB | [`darulifta_deoband_qa.jsonl`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/download/data-latest/darulifta_deoband_qa.jsonl) |
 | [Jamia Uloom-ul-Islamia Allama Muhammad Yousuf Banuri Town](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/tree/main/jamia_uloom_islamia_banuri_town_karachi/) | Deobandi | Hanafi | `ur` | **68,830** | 249.51 MB | [`banuri_qa.jsonl`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/download/data-latest/banuri_qa.jsonl) |
 | [IslamWeb Fatwa Center — Arabic](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/tree/main/islamweb_arabic/) | Sunni (Multi-Madhab) | Multi-Madhab | `ar` | **67,495** | 234.44 MB | [`islamweb_ar_qa.jsonl`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/download/data-latest/islamweb_ar_qa.jsonl) |
-| [Darul Uloom Deoband — Darul Ifta](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/tree/main/darul_uloom_deoband/) | Deobandi | Hanafi | `ur`, `en`, `hi` | **65,454** | 130.86 MB | [`darulifta_deoband_qa.jsonl`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/download/data-latest/darulifta_deoband_qa.jsonl) |
 | [Islam Q&A — Arabic (islamqa.info)](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/tree/main/islamqa_info_arabic/) | Salafi / Ahl-e-Hadees | none | `ar` | **32,626** | 194.65 MB | [`islamqainfoar_qa.jsonl`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/download/data-latest/islamqainfoar_qa.jsonl) |
 | [IslamWeb Fatwa Center — English](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/tree/main/islamweb_english/) | Sunni (Multi-Madhab) | Multi-Madhab | `en` | **29,025** | 82.61 MB | [`islamweb_en_qa.jsonl`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/download/data-latest/islamweb_en_qa.jsonl) |
 | [Shaykh Ibn Baz Official Archive](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/tree/main/binbaz_org_sa/) | Salafi / Ahl-e-Hadees | none | `ar` | **24,129** | 58.84 MB | [`binbaz_qa.jsonl`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/download/data-latest/binbaz_qa.jsonl) |
@@ -58,7 +58,7 @@ Each asset is UTF-8 **JSON Lines**: one complete record per line, with `url`, `t
 | [Darul Ifta Jamia Ashraful Madaris](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/tree/main/jamia_ashraful_madaris_karachi/) | Deobandi | Hanafi | `ur` | **32** | 21.23 KB | [`ashrafulmadaris_qa.jsonl`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/download/data-latest/ashrafulmadaris_qa.jsonl) |
 | [Darul Ifta Jamia Darul Uloom Yaseenul Quran](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/tree/main/jamia_darul_uloom_yaseenul_quran_karachi/) | Deobandi | Hanafi | `ur` | **28** | 18.87 KB | [`yaseenulquran_qa.jsonl`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/download/data-latest/yaseenulquran_qa.jsonl) |
 | [Darul Ifta Darul Uloom Haqqania](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/tree/main/darul_uloom_haqqania_akora_khattak/) | Deobandi | Hanafi | `ur` | **6** | 3.73 KB | [`haqqania_qa.jsonl`](https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/download/data-latest/haqqania_qa.jsonl) |
-| **Total (41 institutions)** | — | — | — | **883,046** | **2.99 GB** | **41 unique files** |
+| **Total (41 institutions)** | — | — | — | **887,874** | **3.00 GB** | **41 unique files** |
 
 *Totals exclude `darulifta_info_multi_darulifta`, whose records are already counted under the institutions they were written for.*
 

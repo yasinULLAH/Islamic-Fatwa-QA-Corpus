@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-17T09:40:06.357299+00:00",
+  "updated_at": "2026-12-17T10:25:17.804137+00:00",
   "project_count": 41,
-  "completed_projects": 40,
-  "total_completed_records": 883046,
-  "total_dataset_bytes": 6437575887,
-  "total_dataset_human": "6.00 GB",
+  "completed_projects": 41,
+  "total_completed_records": 887874,
+  "total_dataset_bytes": 6460885583,
+  "total_dataset_human": "6.02 GB",
   "by_sect": [
     {
       "sect": "Deobandi",
       "fiqh": "Hanafi",
       "folders": 23,
-      "records": 514441,
-      "dataset_bytes": 3642524025
+      "records": 519269,
+      "dataset_bytes": 3665833721
     },
     {
       "sect": "Salafi / Ahl-e-Hadees",
@@ -231,11 +231,11 @@
         "en",
         "hi"
       ],
-      "records": 65454,
-      "dataset_bytes": 274499213,
-      "dataset_human": "261.78 MB",
+      "records": 70282,
+      "dataset_bytes": 297808909,
+      "dataset_human": "284.01 MB",
       "datasets": {
-        "darulifta_deoband_qa.jsonl": 137216878
+        "darulifta_deoband_qa.jsonl": 148869311
       }
     },
     {
