@@ -2545,12 +2545,12 @@ async function updateStorageLabel(){
 /* ---------- results ---------- */
 /* ---------- smart Google fatwa search (pipes + site scoping + strict limits) ---------- */
 var GOOGLE_DEFAULT_SITES={
-  ur:['banuri.edu.pk','darulifta-deoband.com','darulifta.info','almuftionline.com','onlinefatawa.com','islamqa.info/ur','fatwaqa.com'],
-  ar:['islamweb.net/ar/fatawa','islamqa.info/ar','binbaz.org.sa','binothaimeen.net'],
-  en:['islamqa.org','islamqa.info/en','seekersguidance.org','islamweb.net/en/fatawa','darulifta-deoband.com','daruliftabirmingham.co.uk','dar-alifta.org','assimalhakeem.net'],
-  fr:['islamqa.info/fr'],
-  id:['islamqa.info/id'],
-  tr:['islamqa.info/tr']
+  ur:['darulifta-deoband.com','banuri.edu.pk','darulifta.info','almuftionline.com','onlinefatawa.com','darululoomkarachi.edu.pk','alikhlasonline.com'],
+  en:['darulifta-deoband.com','darulfiqh.com','islamqa.org','daruliftabirmingham.co.uk','askimam.org','jamiat.org.za','seekersguidance.org','mathabah.org'],
+  ar:['darulifta-deoband.com','islamweb.net/ar/fatawa','dar-alifta.org','islamqa.info/ar','binbaz.org.sa'],
+  fr:['darulifta-deoband.com','islamqa.org','islamqa.info/fr'],
+  id:['darulifta-deoband.com','islamqa.org','islamqa.info/id'],
+  tr:['darulifta-deoband.com','islamqa.org','islamqa.info/tr']
 };
 function siteDomainOf(url){
   if(!url) return '';
@@ -2744,8 +2744,8 @@ function buildGoogleFatwaQuery(rawQuery, uiFilters){
   }
 
   var query=compose(chosenSites);
-  var hasFatwaWord=/\b(?:fatwa|fatawa|ruling|islamic)\b|فتو[یٰى]|شرعی|حکم|حكم/i.test(query);
-  var fatwaTag=hasFatwaWord?'':(langMode==='ur'?'(فتویٰ | شرعی حکم)':(langMode==='ar'?'(فتوى | حكم شرعي)':'(fatwa | ruling | فتویٰ)'));
+  var hasFatwaWord=/\b(?:fatwa|fatawa|fiqh|ruling|islamic)\b|فتو[یٰى]|فق[ہه]|دارالافتاء|شرعی|حکم|حكم/i.test(query);
+  var fatwaTag=hasFatwaWord?'':(langMode==='ur'?'(فتویٰ | فقہ | دارالافتاء)':(langMode==='ar'?'(فتوى | فقه)':'(fatwa | fiqh | فتویٰ)'));
   var broadQuery=compose([], fatwaTag);
   if(!gFits(broadQuery)) broadQuery=compose([], hasFatwaWord?'':'fatwa');
   if(!gFits(broadQuery)) broadQuery=compose([]);
@@ -2758,7 +2758,7 @@ function buildGoogleFatwaQuery(rawQuery, uiFilters){
 }
 function googleFallbackHTML(g, total){
   var head=total===0?'No offline matches — search trusted fatwa sites on Google':('Only '+plural(total,'offline result')+' — expand your search on Google');
-  var sub='Built with pipe (|) variants'+(g.sitesCount?' across '+g.sitesCount+' trusted Darul Ifta '+(g.sitesCount===1?'site':'sites'):'')+' · '+g.words+'/32 Google words · '+g.query.length+' chars';
+  var sub='Built with pipe (|) variants'+(g.sitesCount?' across '+g.sitesCount+' Deoband & Fiqh Darul Ifta '+(g.sitesCount===1?'site':'sites'):'')+' · '+g.words+'/32 Google words · '+g.query.length+' chars';
   return '<section class="gsearch-card" aria-label="Google web search">'+
     '<div class="gsearch-head"><span class="gsearch-ic">'+googleMark()+'</span><div class="gsearch-txt"><b>'+esc(head)+'</b><span>'+esc(sub)+'</span></div></div>'+
     '<div class="gsearch-q" dir="auto" title="Optimised Google search query">'+esc(g.query)+'</div>'+
