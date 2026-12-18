@@ -1,4 +1,4 @@
-const APP_VERSION = '1797582587-91eadf66';
+const APP_VERSION = '1797583007-1065294c';
 const CACHE_NAME = 'fatwa-search-' + APP_VERSION;
 const APP_SHELL = [
   "./",

@@ -714,6 +714,77 @@ html[data-compact] .result-foot{margin-top:5px}
 .sheet-row .sub{margin-left:auto;font-size:12.5px;font-weight:500;color:var(--text-3)}
 html[data-offline] .online-only{display:none!important}
 .gmark{width:17px;height:17px;flex:none;display:inline-block;vertical-align:middle}
+/* ===================== User guide ===================== */
+.guide-head{max-width:860px}
+.guide-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:38px;align-items:start;padding-bottom:52px}
+.guide-toc{position:sticky;top:86px;display:flex;flex-direction:column;gap:2px;font-size:13.5px}
+.guide-toc .toc-title{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--text-3);padding:0 10px 8px}
+.toc-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;color:var(--text-2);text-decoration:none;font-weight:500}
+.toc-item:hover{background:var(--surface-2);color:var(--text);text-decoration:none}
+.toc-item .toc-n{width:20px;height:20px;border-radius:6px;background:var(--surface-2);color:var(--text-3);font-size:11px;font-weight:800;display:grid;place-items:center;flex:none}
+.toc-item:hover .toc-n{background:var(--accent-soft);color:var(--accent)}
+.toc-help{display:flex;align-items:center;gap:8px;margin-top:12px;padding:9px 10px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-weight:600;text-decoration:none}
+.toc-help .i{width:16px;height:16px}
+.guide-body{min-width:0;max-width:820px}
+.gsec{padding:4px 0 26px;margin-bottom:26px;border-bottom:1px solid var(--line-soft);scroll-margin-top:92px}
+.gsec:last-child{border-bottom:0;margin-bottom:0}
+.gsec h2{font-size:22px;letter-spacing:-.4px;margin-bottom:10px}
+.gsec>p{color:var(--text-2);font-size:14.5px;line-height:1.75;margin:0 0 12px}
+.gsec .gh3{font-size:15px;font-weight:700;margin:18px 0 8px}
+.gsec code{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:5px;padding:1px 5px;font:600 12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.gnum{margin:10px 0 12px;padding-inline-start:22px;color:var(--text-2);font-size:14.5px;line-height:1.8}
+.gnum li{margin:7px 0}
+.gbul{margin:8px 0 12px;padding-inline-start:22px;color:var(--text-2);font-size:14.5px;line-height:1.75}
+.gbul li{margin:6px 0}
+.gnote{display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:12px 14px;border-radius:12px;background:var(--bg-soft);border:1px solid var(--line-soft);font-size:13.5px;color:var(--text-2);line-height:1.6}
+.gnote .i{width:17px;height:17px;flex:none;margin-top:2px;color:var(--accent)}
+.gnote.warn{background:color-mix(in srgb,var(--warn) 9%,var(--surface));border-color:color-mix(in srgb,var(--warn) 40%,var(--line))}
+.gnote.warn .i{color:var(--warn)}
+.gtwo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.gcard{border:1px solid var(--line-soft);border-radius:14px;padding:16px;background:var(--surface);box-shadow:var(--shadow-1)}
+.gcard h3{font-size:14.5px;display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.gcard h3 .i{width:17px;height:17px;color:var(--accent)}
+.gcard p{font-size:13.5px;color:var(--text-2);line-height:1.65;margin:0 0 8px}
+.gcard .gmuted{color:var(--text-3);font-size:12.5px}
+.gtag{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:2px 8px}
+.glist{display:flex;flex-direction:column;gap:6px;margin:10px 0 14px}
+.gex{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 12px;border-radius:10px;background:var(--bg-soft);border:1px solid var(--line-soft);font-size:13px;color:var(--text-2)}
+.gex code{background:var(--surface);border-color:var(--line)}
+.gex span{flex:1;min-width:180px;line-height:1.5}
+.gop-try{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:99px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));background:var(--surface);color:var(--accent);font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;flex:none}
+.gop-try:hover{background:var(--accent-soft);border-color:var(--accent)}
+.gop-try .i{width:13px;height:13px}
+.gops{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.gop{display:grid;grid-template-columns:minmax(160px,240px) minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid var(--line-soft);background:var(--surface)}
+.gop-code{background:var(--bg-soft)!important;border-color:var(--line)!important;font-size:12px!important;justify-self:start}
+.gop-what{font-size:13px;color:var(--text-2);line-height:1.55}
+.gtab{display:flex;flex-direction:column;gap:2px;margin:10px 0 16px;border:1px solid var(--line-soft);border-radius:12px;overflow:hidden}
+.gtab-row{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr);gap:12px;padding:10px 13px;font-size:13px;color:var(--text-2);background:var(--surface)}
+.gtab-row:nth-child(odd){background:var(--bg-soft)}
+.gtab-row code{background:var(--surface);border-color:var(--line);justify-self:start}
+.gfix{display:flex;flex-direction:column;gap:2px;margin:10px 0 16px;border:1px solid var(--line-soft);border-radius:12px;overflow:hidden}
+.gfix-row{display:grid;grid-template-columns:minmax(130px,190px) minmax(0,1fr);gap:12px;padding:11px 13px;font-size:13px;color:var(--text-2);background:var(--surface)}
+.gfix-row:nth-child(odd){background:var(--bg-soft)}
+.gfix-row b{color:var(--text);font-size:13px}
+.gfoot-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.gsec.flash{animation:gflash 1.3s ease both}
+@keyframes gflash{0%{background:var(--accent-soft);border-radius:14px}100%{background:transparent}}
+@media (max-width:1000px){
+  .guide-grid{grid-template-columns:1fr;gap:8px}
+  .guide-toc{position:static;flex-direction:row;overflow-x:auto;gap:6px;padding:4px 0 12px;scrollbar-width:none}
+  .guide-toc::-webkit-scrollbar{display:none}
+  .guide-toc .toc-title{display:none}
+  .toc-item{white-space:nowrap;background:var(--surface);border:1px solid var(--line-soft);border-radius:99px;padding:7px 12px;font-size:12.5px}
+  .toc-item .toc-n{display:none}
+  .toc-help{display:none}
+  .gtwo{grid-template-columns:1fr}
+  .gop{grid-template-columns:1fr auto;gap:6px 10px}
+  .gop-code{grid-column:1}
+  .gop-what{grid-column:1/-1;grid-row:2}
+  .gop .gop-try{grid-row:1;grid-column:2}
+  .gtab-row,.gfix-row{grid-template-columns:1fr;gap:4px}
+}
+
 /* Google fallback & smart pattern-search fallback */
 .engine-seg{height:34px;padding:2px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line-soft)}
 .engine-seg button{height:28px;padding:0 11px;border:0;border-radius:99px;background:none;color:var(--text-2);font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
@@ -1199,7 +1270,7 @@ function leafRegex(leaf){
     var gap = leaf.slop>0 ? '(?:[ ]+[^ \\u0001]+){0,'+Math.min(10, leaf.slop)+'}[ ]+' : '[ ]+';
     src = qTokenSource(words[0]);
     for(var wi=1;wi<words.length;wi++) src += gap + qTokenSource(words[wi]);
-  } else if(/[*?\[]/.test(raw)) {
+  } else if(/[*?\[]/.test(raw) || raw.indexOf('/')>=0) {
     src = qTokenSource(raw);
   } else {
     var forms = conceptForms(leaf.t).slice(0,6), alts = [], seen = {};
@@ -1872,7 +1943,13 @@ function evalLeafIndex(leaf, opts, memo){
         if(tA) scanFieldRegex(R.aIdx, re, tA);
       }
     } else {
-      var forms=conceptForms(leaf.t);
+      var forms;
+      if(String(raw).indexOf('/')>=0){
+        forms=[];
+        String(raw).split('/').forEach(function(part){ var nf=normalise(part); if(nf && forms.indexOf(nf)<0) forms.push(nf); });
+      } else {
+        forms=conceptForms(leaf.t);
+      }
       for(var fi=0; fi<forms.length; fi++){
         if(useT) scanField(R.titleIdx, forms[fi], tT, 50000);
         if(useQ) scanField(R.qIdx, forms[fi], tQ);
@@ -2306,6 +2383,7 @@ var ICONS={
   shield:'<path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z"/>',
   spark:'<path d="M12 3l1.7 4.6L18.5 9l-4.8 1.4L12 15l-1.7-4.6L5.5 9l4.8-1.4zM19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/>',
   keyboard:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.1M10 10h.1M14 10h.1M18 10h.1M8 14h8"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.8 2.3c-.9.5-1.3 1.1-1.3 2.1"/><path d="M12 17.1v.4"/>',
   folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
   file:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/>',
   loader:'<path d="M12 3a9 9 0 1 0 9 9"/>',
@@ -2529,7 +2607,7 @@ function parseHash(){
   if(!parts.length) return {name:'home',params:params};
   if(parts[0]==='search') return {name:'search',q:parts.slice(1).join('/'),params:params};
   if(parts[0]==='fatwa') return {name:'reader',uid:parts.slice(1).join('/'),params:params};
-  if(parts[0]==='library'||parts[0]==='saved'||parts[0]==='stats'||parts[0]==='about'||parts[0]==='ask') return {name:parts[0],params:params};
+  if(parts[0]==='library'||parts[0]==='saved'||parts[0]==='stats'||parts[0]==='about'||parts[0]==='ask'||parts[0]==='help') return {name:parts[0],params:params};
   return {name:'home',params:params};
 }
 function filtersToParams(f,params){
@@ -2589,6 +2667,7 @@ function renderRoute(){
   else if(r.name==='library') renderLibrary(view);
   else if(r.name==='stats') renderStats(view);
   else if(r.name==='ask') renderAsk(view);
+  else if(r.name==='help') renderHelp(view);
   else renderAbout(view);
   wireSearchboxes(view);
   syncInstallUI();
@@ -2629,6 +2708,7 @@ function openMoreSheet(){
       '<div class="sheet-list">'+
         '<button type="button" class="sheet-row" data-act="advanced">'+icon('sliders')+'<span>Advanced search</span></button>'+
         '<button type="button" class="sheet-row" data-act="syntax-help">'+icon('keyboard')+'<span>Search operators</span><span class="sub">* OR " " -x</span></button>'+
+        '<a class="sheet-row" href="#/help" data-act="nav" data-to="help">'+icon('help')+'<span>Full user guide</span></a>'+
         '<button type="button" class="sheet-row" data-act="random">'+icon('spark')+'<span>Surprise me (Random fatwa)</span></button>'+
         '<a class="sheet-row" href="#/stats" data-act="nav" data-to="stats">'+icon('stats')+'<span>Library statistics</span><span class="sub">'+nf(S.docs)+' records</span></a>'+
         '<button type="button" class="sheet-row" data-act="settings">'+icon('settings')+'<span>Settings &amp; data backup</span></button>'+
@@ -2667,6 +2747,7 @@ function renderAppbar(r){
         '<button class="icon-btn" data-act="nav" data-to="ask" title="Ask the library" aria-label="Ask the library" data-mobile-hide>'+icon('spark')+'</button>'+
         '<button class="icon-btn" data-act="nav" data-to="saved" title="Saved &amp; Notes" aria-label="Saved &amp; Notes" data-desktop>'+icon('bookmark')+'</button>'+
         '<button class="icon-btn" data-act="nav" data-to="library" title="Library" aria-label="Library" data-desktop>'+icon('library')+'</button>'+
+        '<button class="icon-btn" data-act="nav" data-to="help" title="User guide" aria-label="User guide">'+icon('help')+'</button>'+
         '<button class="icon-btn" data-act="nav" data-to="stats" title="Statistics" aria-label="Statistics" data-desktop>'+icon('stats')+'</button>'+
         '<span class="sep" aria-hidden="true"></span>'+
         '<button class="icon-btn" data-act="theme" title="Toggle theme" aria-label="Toggle theme">'+icon('moon')+'</button>'+
@@ -2692,7 +2773,7 @@ function renderFooter(){
   f.innerHTML='<div class="wrap footer-in">'+
     '<span><b>'+nf(S.docs)+'</b> records indexed</span><span class="dotsep"></span>'+
     '<a href="#/ask">Ask</a><a href="#/library">Library</a><a href="#/stats">Statistics</a>'+
-    '<a href="#/saved">Saved</a><a href="#/about">About</a>'+
+    '<a href="#/saved">Saved</a><a href="#/help">Guide</a><a href="#/about">About</a>'+
     '<a href="#" data-act="install-app" hidden>Install app</a>'+
     '<a href="#" data-act="shortcuts">Keyboard shortcuts</a>'+
     '<span class="grow"></span>'+
@@ -2824,6 +2905,7 @@ function renderHome(view){
       '<button class="icon-btn" data-act="install-app" title="Install app" aria-label="Install app" hidden>'+icon('download')+'</button>'+
       '<button class="icon-btn" data-act="nav" data-to="saved" title="Saved &amp; Notes" aria-label="Saved &amp; Notes" data-desktop>'+icon('bookmark')+'</button>'+
       '<button class="icon-btn" data-act="nav" data-to="library" title="Library" aria-label="Library" data-desktop>'+icon('library')+'</button>'+
+      '<button class="icon-btn" data-act="nav" data-to="help" title="User guide" aria-label="User guide">'+icon('help')+'</button>'+
       '<button class="icon-btn" data-act="theme" title="Change theme" aria-label="Change theme">'+icon(isDark?'sun':'moon')+'</button>'+
       '<button class="icon-btn" data-act="settings" title="Settings" aria-label="Settings">'+icon('settings')+'</button>'+
     '</div>'+
@@ -2908,6 +2990,7 @@ function homeStatusHTML(){
         '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
           '<button class="btn" data-act="nav" data-to="library">'+icon('library')+' Choose datasets</button>'+
           '<button class="btn" data-act="import-files">'+icon('upload')+' Import files</button>'+
+          '<a class="btn" href="#/help">'+icon('help')+' Read the guide</a>'+
         '</div>'+
       '</div>';
   }
@@ -3271,6 +3354,7 @@ function renderResults(view){
             '<button type="button" role="radio" aria-checked="'+(S.searchMode==='pattern')+'" data-act="engine" data-mode="pattern" class="'+(S.searchMode==='pattern'?'on':'')+'" title="Pattern search — phrases, wildcards and partial words">'+icon('spark')+' Pattern</button>'+
           '</div>'+
           '<button class="btn btn-sm filters-toggle" data-act="toggle-filters">'+icon('filter')+' Filters'+(hasFilters(f)?' ('+countFilters(f)+')':'')+'</button>'+
+          '<button type="button" class="icon-btn help-btn" data-act="nav" data-to="help" title="How search works — open the guide" aria-label="Open the user guide" style="width:34px;height:34px">'+icon('help')+'</button>'+
           '<button type="button" id="tb-google" class="icon-btn gsearch-btn online-only" data-act="google-search" title="Search on Google" aria-label="Search on Google" hidden>'+googleMark()+'</button>'+
           '<button class="icon-btn'+(S.settings.compact?' on':'')+'" data-act="toggle-compact" title="Toggle compact view" aria-label="Toggle compact view" style="width:34px;height:34px">'+icon('density')+'</button>'+
           '<label class="sr-only" for="sort">Sort results</label>'+
@@ -4728,6 +4812,259 @@ async function renderStats(view){
   }catch(e){}
 }
 
+/* ---------- user guide ---------- */
+var GUIDE_SECTIONS=[
+  {id:'start', label:'Quick start'},
+  {id:'engines', label:'The two engines'},
+  {id:'basics', label:'Search basics'},
+  {id:'operators', label:'Operator reference'},
+  {id:'pattern', label:'Pattern syntax'},
+  {id:'filters', label:'Filters and sorting'},
+  {id:'ask', label:'Ask the library'},
+  {id:'reader', label:'Reader, notes, saved'},
+  {id:'library', label:'Library and storage'},
+  {id:'keys', label:'Keyboard shortcuts'},
+  {id:'privacy', label:'Privacy and accuracy'},
+  {id:'fix', label:'Troubleshooting'}
+];
+
+var GUIDE_OPS=[
+  {op:'زکاۃ ٹیکس', what:'Both words must appear. Space is an implicit AND.', ex:'زکاۃ ٹیکس', mode:'index'},
+  {op:'"کرسی پر نماز"', what:'Exact phrase — the words must be adjacent and in order.', ex:'"کرسی پر نماز"', mode:'pattern'},
+  {op:'"زکوٰۃ کا حکم"~5', what:'Proximity — the words appear within five positions of each other.', ex:'"زکوٰۃ کا حکم"~5', mode:'pattern'},
+  {op:'a OR b  ·  a | b', what:'Either side matches. Combine with brackets for precise logic.', ex:'(نماز OR روزہ) کا حکم', mode:'index'},
+  {op:'a AND b  ·  a & b', what:'Explicit intersection, same as writing the words with a space.', ex:'نکاح AND مہر', mode:'index'},
+  {op:'-word  ·  NOT word', what:'Exclude a word or a whole phrase from the results.', ex:'زکاۃ -ٹیکس', mode:'index'},
+  {op:'( … )', what:'Group and nest any expression. Brackets may be nested deeply.', ex:'(نماز OR روزہ) -سفر', mode:'index'},
+  {op:'+word', what:'Keep this word even when results are broadened automatically.', ex:'+زکاۃ صدقہ', mode:'index'},
+  {op:'~word', what:'Force synonym expansion for this word (it is already on by default).', ex:'~زکاۃ', mode:'index'},
+  {op:'word*', what:'Matches the word stem plus anything after it: زکو* finds زکوٰۃ, زکاۃ, زکوہ.', ex:'زکو*', mode:'pattern'},
+  {op:'te?t  ·  w\'d', what:'? matches exactly one character, \' matches one optional character.', ex:'کتاب?', mode:'pattern'},
+  {op:'[abc]  ·  {n,m}', what:'Character class and repetition count inside a single word.', ex:'[زس]کو*', mode:'pattern'},
+  {op:'a/b', what:'Alternative spellings of one word inside a single token.', ex:'کتا/کتے', mode:'pattern'},
+  {op:'title:word', what:'The word must appear in the title of the fatwa.', ex:'title:وتر', mode:'index'},
+  {op:'intext:word', what:'The word must appear in the answer text, not just the question.', ex:'intext:کرسی', mode:'index'},
+  {op:'inst:deoband  ·  site:darulifta.info', what:'Restrict to one institution or website. Names are matched loosely.', ex:'inst:deoband زکاۃ', mode:'index'},
+  {op:'lang:ur  ·  sect:deobandi  ·  fiqh:hanafi', what:'Restrict by language, school or legal school (madhhab).', ex:'lang:ur نکاح', mode:'index'},
+  {op:'cat:zakat  ·  topic:taharat', what:'Restrict by category path recorded in the source.', ex:'cat:زکاۃ', mode:'index'},
+  {op:'after:2015  ·  before:2020', what:'Publication year range. Open-ended on either side.', ex:'after:2015 نکاح', mode:'index'},
+  {op:'year:2016  ·  year:2010..2015', what:'One exact year, or an inclusive range.', ex:'year:2016', mode:'index'},
+  {op:'is:pdf  ·  is:image  ·  is:text', what:'Answer format: scanned PDF, image, or machine-readable text.', ex:'is:pdf زکاۃ', mode:'index'}
+];
+
+function guideTry(q, mode, label){
+  return '<button type="button" class="gop-try" data-act="try-query" data-q="'+esc(q)+'" data-mode="'+esc(mode||'index')+'" title="Run this example">'+icon('search')+' '+esc(label||'Try')+'</button>';
+}
+function guideRow(q, mode, text){
+  return '<div class="gex"><code dir="auto">'+esc(q)+'</code><span>'+esc(text)+'</span>'+guideTry(q,mode)+'</div>';
+}
+
+function renderHelp(view){
+  document.title='User guide — Fatwa Search';
+  var toc=GUIDE_SECTIONS.map(function(s,i){
+    return '<a class="toc-item" href="#/help?to='+s.id+'" data-guide="'+s.id+'"><span class="toc-n">'+(i+1)+'</span>'+esc(s.label)+'</a>';
+  }).join('');
+
+  var ops=GUIDE_OPS.map(function(o){
+    return '<div class="gop" data-op="'+esc(o.op)+'">'+
+      '<code class="gop-code" dir="auto">'+esc(o.op)+'</code>'+
+      '<div class="gop-what">'+esc(o.what)+'</div>'+
+      guideTry(o.ex, o.mode, 'Try')+
+    '</div>';
+  }).join('');
+
+  view.innerHTML=tabsHTML()+'<div class="wrap">'+
+    '<div class="page-head guide-head">'+
+      '<h1>User guide</h1>'+
+      '<p>Everything this app can do, with live examples — press <b>Try</b> on any example to run it immediately. Start with the two search engines, then use the operator reference as a lookup table.</p>'+
+    '</div>'+
+    '<div class="guide-grid">'+
+      '<nav class="guide-toc" aria-label="Guide contents">'+
+        '<div class="toc-title">On this page</div>'+toc+
+        '<a class="toc-help" href="#/ask">'+icon('spark')+' Ask the library</a>'+
+      '</nav>'+
+      '<div class="guide-body" id="guide-body">'+
+
+      '<section class="gsec" id="sec-start">'+
+        '<h2>1. Quick start</h2>'+
+        '<p>Fatwa Search runs completely in your browser. The first time you use it, one library has to be downloaded once; every search after that works offline.</p>'+
+        '<ol class="gnum">'+
+          '<li><b>Get a library.</b> Open <a href="#/library">Library</a> and add a dataset, for example <b>Darul Uloom Deoband</b> or <b>Banuri Town</b>. A first-time visitor gets the Banuri Town library offered automatically.</li>'+
+          '<li><b>Wait once.</b> The app builds a local search index. The progress bar shows the first build only; later visits load from cache in seconds.</li>'+
+          '<li><b>Search.</b> Type a question or keywords in the search box and press Enter. Open a result to read the full fatwa.</li>'+
+        '</ol>'+
+        '<div class="gnote">'+icon('info')+'<span>A fatwa answers one specific question and is not personal advice. Always check the original source for your own case.</span></div>'+
+      '</section>'+
+
+      '<section class="gsec" id="sec-engines">'+
+        '<h2>2. The two engines</h2>'+
+        '<p>Every query is understood by both engines, but they match text differently. Switch with the <b>Index / Pattern</b> control above the results, from the More menu, or by adding <code>?mode=pattern</code> to the address.</p>'+
+        '<div class="gtwo">'+
+          '<div class="gcard"><h3>'+icon('search')+' Index engine <span class="gtag">default · fastest</span></h3>'+
+            '<p>Matches complete words plus their spelling variants and Arabic/Urdu/English synonyms. <code>zakat</code> also finds <b>زکوٰۃ</b>, <b>زکاۃ</b> and <b>صدقہ</b>.</p>'+
+            '<p class="gmuted">Best for ordinary questions, ranking and recall. It reads titles and questions first and only scans full answers when a query is rare, which keeps it fast.</p>'+
+            guideRow('کرسی پر نماز','index','Index example')+
+          '</div>'+
+          '<div class="gcard"><h3>'+icon('spark')+' Pattern engine <span class="gtag">precise</span></h3>'+
+            '<p>Matches the literal shape you typed — phrases, partial words, wildcards and character classes — while still expanding synonyms for whole words.</p>'+
+            '<p class="gmuted">Best for exact phrases, broken spellings, prefixes and research into wording. It is the engine behind the star and question-mark operators.</p>'+
+            guideRow('"کرسی پر نماز"','pattern','Pattern example')+
+          '</div>'+
+        '</div>'+
+        '<h3 class="gh3">The suggestion card</h3>'+
+        '<p>When the index finds three results or fewer, a card appears above the results explaining why and offering the pattern engine with a ready-made rewrite: an exact phrase, a proximity search, a partial word or an any-word search. Press <b>Run pattern search</b> and the same query is re-run with the other engine. If the pattern engine finds nothing while the index had matches, the card offers a one-click return.</p>'+
+        '<div class="gex"><code>zzzqqq</code><span>An unknown word: the index finds nothing, the card suggests the pattern engine and a partial-word search.</span>'+guideTry('zzzqqq','index','Show card')+'</div>'+
+      '</section>'+
+
+      '<section class="gsec" id="sec-basics">'+
+        '<h2>3. Search basics</h2>'+
+        '<p>Type naturally, or use the operators below. Diacritics, alef/yeh/heh variants and extra spaces are normalised, so you do not have to type exact Arabic orthography.</p>'+
+        '<div class="glist">'+
+          guideRow('زکاۃ ٹیکس','index','Every word must appear.')+
+          guideRow('"کرسی پر نماز"','index','Exact phrase, adjacent and in order.')+
+          guideRow('زکاۃ -ٹیکس','index','Exclude a word, or a whole phrase written in quotes after the minus.')+
+          guideRow('(نماز OR روزہ) کا حکم','index','Either word, then the shared words.')+
+          guideRow('زکو*','pattern','Partial word — prefix matching.')+
+          guideRow('"زکوٰۃ کا حکم"~5','pattern','Words near each other, order preserved.')+
+        '</div>'+
+        '<div class="gnote">'+icon('info')+'<span>Common function words (a, the, کا, کی, میں, من, في …) never block an AND search, but they still count for ranking. Put a phrase in quotes if you need one of them to be required.</span></div>'+
+      '</section>'+
+
+      '<section class="gsec" id="sec-operators">'+
+        '<h2>4. Operator reference</h2>'+
+        '<p>All operators work in the search box of both engines. Field operators such as <code>inst:</code> and <code>lang:</code> apply to the whole query.</p>'+
+        '<datalist id="guide-ops-list"></datalist>'+
+        '<div class="gops">'+ops+'</div>'+
+        '<p class="gmuted">Operators can be combined freely, for example <code>inst:deoband (زکاۃ OR صدقہ) -ٹیکس after:2010</code>. Unbalanced quotes or brackets are reported instead of being ignored.</p>'+
+      '</section>'+
+
+      '<section class="gsec" id="sec-pattern">'+
+        '<h2>5. Pattern syntax in depth</h2>'+
+        '<p>The pattern engine compiles your query into a safe, bounded regular expression. Only the operators below are special — everything else is matched literally, so a stray bracket can never break the search.</p>'+
+        '<div class="gtab">'+
+          '<div class="gtab-row"><code>*</code><span>Any run of characters, including none. <b>زکو*</b> matches زکوٰۃ, زکاۃ and زکوہ.</span></div>'+
+          '<div class="gtab-row"><code>?</code><span>Exactly one character. Use the plain ASCII question mark: <b>te?t</b>, <b>کتاب?</b>.</span></div>'+
+          '<div class="gtab-row"><code>\'</code><span>One optional character, useful for dropped letters.</span></div>'+
+          '<div class="gtab-row"><code>[ … ]</code><span>One character from a set, with ranges: <b>[زس]کو*</b>, <b>[abc]</b>.</span></div>'+
+          '<div class="gtab-row"><code>{n,m}</code><span>Repeat the previous character between n and m times.</span></div>'+
+          '<div class="gtab-row"><code>a/b</code><span>Alternative spellings inside one word: <b>کتا/کتے</b>.</span></div>'+
+          '<div class="gtab-row"><code>"a b"</code><span>Exact adjacency. Add <b>~3</b> to allow up to three words between them.</span></div>'+
+          '<div class="gtab-row"><code>-x</code><span>Exclude. Works with patterns too: <b>-زکو*</b>.</span></div>'+
+        '</div>'+
+        '<h3 class="gh3">Worked examples</h3>'+
+        '<div class="glist">'+
+          guideRow('زکو*','pattern','Prefix: every word beginning with زکو.')+
+          guideRow('"نماز میں قعدہ"','pattern','The three words must be adjacent.')+
+          guideRow('"نماز میں"~4','pattern','The words within four positions.')+
+          guideRow('کتا/کتے','pattern','Two spellings of the same word.')+
+          guideRow('[زس]کو*','pattern','Character class plus prefix.')+
+          guideRow('title:زکو* OR intext:صدقہ','pattern','Field-scoped patterns combined with OR.')+
+        '</div>'+
+        '<div class="gnote warn">'+icon('alert')+'<span>Pattern search reads raw text, so very broad prefixes on a large library are slower than the index engine. If a pattern query feels slow, narrow it with a second word or a filter.</span></div>'+
+      '</section>'+
+
+      '<section class="gsec" id="sec-filters">'+
+        '<h2>6. Filters and sorting</h2>'+
+        '<p>The left column (a bottom sheet on phones) narrows results without changing your words.</p>'+
+        '<ul class="gbul">'+
+          '<li><b>Institution</b> — one or more Darul Iftas. Counts are live for the current query.</li>'+
+          '<li><b>Language</b> — Urdu, English, Arabic, French, Indonesian, Turkish.</li>'+
+          '<li><b>Sect</b> and <b>School of law</b> — Deobandi, Barelvi, Salafi, multi-madhab; Hanafi, Shafi\'i and others.</li>'+
+          '<li><b>Date</b> — a year range. <b>Format</b> — text, PDF or image answers.</li>'+
+        '</ul>'+
+        '<p>Every active filter also appears as a removable chip above the results. The same filters can be typed: <code>inst:</code>, <code>lang:</code>, <code>sect:</code>, <code>fiqh:</code>, <code>cat:</code>, <code>after:</code>, <code>before:</code>, <code>is:</code>.</p>'+
+        '<p>Sort by <b>Relevance</b>, <b>Newest</b> or <b>Oldest</b>. Results per page and the compact view live in Settings.</p>'+
+      '</section>'+
+
+      '<section class="gsec" id="sec-ask">'+
+        '<h2>7. Ask the library</h2>'+
+        '<p><a href="#/ask">Ask</a> turns a full question into a short answer built only from fatwas in your library, with numbered citations that link to the source record.</p>'+
+        '<ul class="gbul">'+
+          '<li><b>Offline extract</b> (default) needs no account and sends nothing. It selects and quotes the closest answer text.</li>'+
+          '<li><b>AI mode</b> writes a cited summary. It defaults to free Puter models with no API key; you can also use your own OpenAI, Gemini, Anthropic, Groq or local Ollama key.</li>'+
+          '<li>Ask follows the same language as your question, even when the matching fatwa is in another language.</li>'+
+        '</ul>'+
+        '<div class="gnote">'+icon('shield')+'<span>In AI mode your question and the retrieved excerpts are sent to the provider you chose. Offline mode never leaves the device.</span></div>'+
+      '</section>'+
+
+      '<section class="gsec" id="sec-reader">'+
+        '<h2>8. Reader, notes, saved</h2>'+
+        '<p>The reader shows the question and answer with the source, mufti, reference number, date and a link to the original website.</p>'+
+        '<ul class="gbul">'+
+          '<li><b>A− / A+</b> change text size; <b>Nastaliq</b> switches Urdu titles to a Nastaliq face.</li>'+
+          '<li><b>Highlight matches</b> keeps your search words marked inside the text.</li>'+
+          '<li><b>Personal note</b> is stored on this device only and appears with the record in <a href="#/saved">Saved</a>.</li>'+
+          '<li><b>Copy text</b>, <b>Copy citation</b> and <b>Download JSON</b> export the record; <b>Print</b> uses a clean print layout.</li>'+
+          '<li><b>Related fatwas</b> at the bottom are matched from the same title words.</li>'+
+        '</ul>'+
+      '</section>'+
+
+      '<section class="gsec" id="sec-library">'+
+        '<h2>9. Library and storage</h2>'+
+        '<p>Records live in this browser only. Nothing is uploaded, and removing a dataset deletes it from this device only.</p>'+
+        '<ul class="gbul">'+
+          '<li><b>Add</b> a published dataset, <b>save</b> its file to disk, or <b>remove</b> it from the browser.</li>'+
+          '<li><b>Import</b> your own <code>*_qa.jsonl</code>, <code>.json</code> or <code>.gz</code> — a single file, a whole folder, or a URL.</li>'+
+          '<li><b>Keep data on this device</b> asks the browser to protect the library from automatic cleanup.</li>'+
+          '<li><b>Export backup</b> in Settings saves settings, bookmarks and notes as one JSON file.</li>'+
+        '</ul>'+
+        '<div class="gnote">'+icon('alert')+'<span>Clearing browser site data deletes the library. Export a backup if you rely on notes or bookmarks.</span></div>'+
+      '</section>'+
+
+      '<section class="gsec" id="sec-keys">'+
+        '<h2>10. Keyboard shortcuts</h2>'+
+        '<div class="gtab">'+
+          '<div class="gtab-row"><code>/</code> <code>Ctrl K</code><span>Focus the search box</span></div>'+
+          '<div class="gtab-row"><code>Enter</code><span>Search</span></div>'+
+          '<div class="gtab-row"><code>↓</code> <code>↑</code><span>Move through suggestions</span></div>'+
+          '<div class="gtab-row"><code>Esc</code><span>Close suggestions, sheets and dialogs</span></div>'+
+          '<div class="gtab-row"><code>Alt ←</code> <code>Alt →</code><span>Previous or next results page</span></div>'+
+          '<div class="gtab-row"><code>?</code><span>Open this guide</span></div>'+
+          '<div class="gtab-row"><code>g</code> then <code>h</code> / <code>l</code> / <code>s</code><span>Go home, library or saved</span></div>'+
+          '<div class="gtab-row"><code>p</code><span>Print the open fatwa</span></div>'+
+        '</div>'+
+      '</section>'+
+
+      '<section class="gsec" id="sec-privacy">'+
+        '<h2>11. Privacy and accuracy</h2>'+
+        '<p>No analytics, no tracking cookies, no accounts. Search queries, saved records, notes and settings stay in this browser profile. The only outbound requests are the dataset downloads you start, the source links you open, Google only when you press the Google button, and Ask in AI mode.</p>'+
+        '<p>Records are machine-extracted from public Darul Ifta websites and may contain extraction errors. A fatwa is a scholarly opinion for one question, not a universal ruling. Verify the original text before acting, and ask a qualified mufti about your own situation.</p>'+
+      '</section>'+
+
+      '<section class="gsec" id="sec-fix">'+
+        '<h2>12. Troubleshooting</h2>'+
+        '<div class="gfix">'+
+          '<div class="gfix-row"><b>No results</b><span>Try the pattern engine from the suggestion card, remove one word, or clear filters. <code>inst:</code> and <code>lang:</code> filters are easy to forget.</span></div>'+
+          '<div class="gfix-row"><b>“Only close matches” notice</b><span>The words never appeared together, so the app broadened the search. Put <code>+</code> in front of words that must stay.</span></div>'+
+          '<div class="gfix-row"><b>First search is slow</b><span>The index is being built once. Later visits load it from cache; a progress bar shows the build.</span></div>'+
+          '<div class="gfix-row"><b>Import failed</b><span>Use <b>Save file</b> to download the dataset, then <b>Choose files</b>. Large libraries need free disk space in the browser.</span></div>'+
+          '<div class="gfix-row"><b>Offline</b><span>Downloaded libraries search offline. Google, source links and AI answers need a connection.</span></div>'+
+          '<div class="gfix-row"><b>Storage full</b><span>Remove a dataset you do not use, or export a backup first.</span></div>'+
+        '</div>'+
+        '<div class="gfoot-acts">'+
+          '<a class="btn" href="#/library">'+icon('library')+' Open library</a>'+
+          '<button class="btn" data-act="syntax-help">'+icon('keyboard')+' Operator sheet</button>'+
+          '<button class="btn" data-act="settings">'+icon('settings')+' Settings</button>'+
+          '<a class="btn" href="#/about">'+icon('info')+' About and licences</a>'+
+        '</div>'+
+      '</section>'+
+
+      '</div>'+
+    '</div>'+
+  '</div>';
+
+  $$('[data-guide]',view).forEach(function(a){
+    a.addEventListener('click',function(){ /* hashchange handles routing and scroll */ });
+  });
+  var to=(S.route.params&&S.route.params.get('to'))||'';
+  if(to){
+    setTimeout(function(){
+      var el=document.getElementById('sec-'+to);
+      if(el){ el.scrollIntoView({behavior:'smooth',block:'start'}); el.classList.add('flash'); setTimeout(function(){ el.classList.remove('flash'); },1400); }
+    },60);
+  }
+}
+
 /* ---------- about ---------- */
 function renderAbout(view){
   document.title='About — Fatwa Search';
@@ -4743,6 +5080,7 @@ function renderAbout(view){
     '<div class="panel"><h2>'+icon('alert')+' Important notice</h2><p class="sub" style="margin-top:8px">A fatwa is a scholarly opinion about a specific question. It is not a universal ruling and not personal, legal or medical advice. Records are machine-extracted and may contain errors; verify every answer at the original source and ask a qualified mufti about your own situation.</p></div>'+
     '<div class="panel"><h2>'+icon('file')+' Licenses</h2><p class="sub" style="margin-top:8px">App code: MIT. Compilation and metadata: CC BY-NC-SA 4.0. Fatwa texts remain © their respective institutions and are included for non-commercial education and research. This app is not affiliated with any institution.</p></div>'+
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 40px">'+
+      '<a class="btn btn-primary" href="#/help">'+icon('help')+' User guide</a>'+
       '<a class="btn" href="#/library">'+icon('library')+' Library</a>'+
       '<button class="btn" data-act="shortcuts">'+icon('keyboard')+' Keyboard shortcuts</button>'+
       '<button class="btn" data-act="settings">'+icon('settings')+' Settings</button>'+
@@ -4801,6 +5139,7 @@ function settingsDialog(){
       '<div class="setrow"><div class="t"><b>Data tools</b><span>Back up or restore settings, saved bookmarks and personal notes, or clear local data.</span></div>'+
         '<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn btn-sm" data-act="export-profile">'+icon('download')+' Export backup</button>'+
         '<button class="btn btn-sm" data-act="import-profile">'+icon('upload')+' Import backup</button>'+
+        '<button class="btn btn-sm" data-act="nav" data-to="help">'+icon('help')+' Open guide</button>'+
         '<button class="btn btn-sm" data-act="clear-history">Clear history</button>'+
         '<button class="btn btn-sm btn-danger" data-act="clear-all">Clear library</button></div></div>'+
     '</div>'+
@@ -4906,11 +5245,11 @@ function searchSyntaxDialog(){
     '<div class="dlg-foot"><button class="btn btn-primary" data-act="close-dialog">Done</button></div>');
 }
 function shortcutsDialog(){
-  var rows=[['/ or Ctrl+K','Focus the search box'],['Enter','Search'],['↓ / ↑','Move through suggestions'],['Esc','Close suggestions or dialog'],
-    ['Alt + ←','Previous results page'],['Alt + →','Next results page'],['?','Show this list'],['g then h','Go home'],['g then l','Go to library'],['g then s','Go to saved'],['p','Print the open fatwa']];
+  var rows=[['/ or Ctrl+K','Focus the search box'],['Enter','Search'],['↓ / ↑','Move through suggestions'],['Esc','Close suggestions, sheets or dialogs'],
+    ['Alt + ←','Previous results page'],['Alt + →','Next results page'],['?','Open the user guide'],['g then h','Go home'],['g then l','Go to library'],['g then s','Go to saved'],['p','Print the open fatwa']];
   openDialog(dialogHead('Keyboard shortcuts')+'<div class="dlg-body"><div class="klist">'+rows.map(function(r){
     return '<div class="krow"><span>'+esc(r[1])+'</span><span>'+r[0].split(' + ').map(function(k){return '<kbd>'+esc(k)+'</kbd>';}).join(' + ')+'</span></div>';
-  }).join('')+'</div></div>');
+  }).join('')+'</div><div class="dlg-foot" style="padding:14px 0 0;border:0"><a class="btn btn-primary" href="#/help">'+icon('help')+' Open the full guide</a></div></div>');
 }
 /* ---------- dataset catalogue ---------- */
 var RELEASE_BASE='https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/download/data-latest/';
@@ -6005,6 +6344,14 @@ document.addEventListener('click',async function(e){
         location.hash=searchURL(rq,S.filters,S.sort,1,'pattern');
         break;
       }
+      case 'try-query': {
+        var tq=el.dataset.q||'';
+        if(!tq) break;
+        var tm=el.dataset.mode==='pattern'?'pattern':'index';
+        S.searchMode=tm;
+        location.hash=searchURL(tq,emptyFilters(),'relevance',1,tm);
+        break;
+      }
       case 'syntax-help': e.preventDefault(); searchSyntaxDialog(); break;
       case 'google-search': {
         var gq=S.lastGoogle||buildGoogleFatwaQuery(S.query, S.filters);
@@ -6270,7 +6617,7 @@ document.addEventListener('keydown',function(e){
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){ e.preventDefault(); focusSearch(); return; }
   if(e.key==='Escape'&&typing){ e.target.blur(); return; }
   if(typing) return;
-  if(e.key==='?'){ e.preventDefault(); shortcutsDialog(); return; }
+  if(e.key==='?'){ e.preventDefault(); location.hash='#/help'; return; }
   if(S.route.name==='search'&&e.altKey&&e.key==='ArrowRight'){ e.preventDefault(); var r=S.results; if(r&&r.page*S.settings.pageSize<=(r.total)) location.hash=searchURL(S.query,S.filters,S.sort,r.page+1); return; }
   if(S.route.name==='search'&&e.altKey&&e.key==='ArrowLeft'){ e.preventDefault(); if(S.page>1) location.hash=searchURL(S.query,S.filters,S.sort,S.page-1); return; }
   if(e.key==='p'&&S.route.name==='reader'){ window.print(); return; }
