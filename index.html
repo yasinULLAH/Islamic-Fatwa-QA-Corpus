@@ -3379,13 +3379,13 @@ async function importDataset(entry,opts){
     }
   }catch(e){}
   var dsId=entry.id;
-  var job={entry:entry,cancelled:false,started:Date.now(),expect:entry.count||20000,bytes:0,netLoaded:0};
+  var job={entry:entry,cancelled:false,started:Date.now(),expect:entry.count||20000,bytes:0,netLoaded:0,count:0};
   var lastDock=0;
   job.tick=function(){
     var now=Date.now();
     if(now-lastDock<220) return;
     lastDock=now;
-    updateDock(job,0,job.total||0,0);
+    updateDock(job,job.count||0,job.total||0,job.bytes||0);
   };
   S.importJob=job;
   showDock(entry);
@@ -3413,7 +3413,7 @@ async function importDataset(entry,opts){
       if(doc.y) agg.years[doc.y]=(agg.years[doc.y]||0)+1;
       agg.formats[doc.p?'pdf':(doc.img?'img':'text')]++;
       (doc.c||[]).slice(0,1).forEach(function(k){ agg.cats[k]=(agg.cats[k]||0)+1; });
-      batch.push(doc); count++;
+      batch.push(doc); count++; job.count=count;
       if(batch.length>=400){ await putDocs(batch); batch=[]; }
       if(Date.now()-lastDock>220){ lastDock=Date.now(); updateDock(job,count,job.total||0,src.size?job.bytes:0); }
     };
