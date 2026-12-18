@@ -2267,20 +2267,21 @@ async function renderReader(view, uid){
 function cidxLabel(){ return S.query?'Results for “'+esc(S.query)+'”':'Library record'; }
 
 /* ---------- Ask: grounded question answering ---------- */
-var AI_DEFAULTS={ mode:'extract', provider:'puter', model:'gpt-6-luna', base:'', key:'', remember:true, lang:'' };
+var AI_DEFAULTS={ mode:'extract', provider:'puter', model:'gemma-4-31b-it', base:'', key:'', remember:true, lang:'' };
 var AI_PROVIDERS={
-  puter:{label:'Puter (free credit)', model:'gpt-6-luna', base:'',
-    note:'No API key needed: Puter.js uses your Puter account’s free monthly allowance. The first AI question opens a Puter sign-in window. If the allowance runs out, add your own key below or switch to offline mode.',
+  puter:{label:'Puter (free models)', model:'gemma-4-31b-it', base:'',
+    note:'No API key needed. The default Gemma 4 31B is $0 (free) and does not use your monthly credit; Puter asks you to sign in with a Puter account in a pop-up on the first AI question. Models marked “:free” are $0 too but are rate-limited by their provider — if one is busy, pick another free model from the list.',
     models:[
-      ['gpt-6-luna','OpenAI GPT-6 Luna — default · newest fast/cheap GPT-6 ($0.10/$0.50 per M)'],
-      ['openai/gpt-6-luna-pro','GPT-6 Luna Pro — same price, higher reasoning effort'],
-      ['deepseek/deepseek-v4.1-flash-1214','DeepSeek V4.1 Flash 1214 — cheap reasoning ($0.10/$0.40 per M)'],
-      ['qwen/qwen4-35b-a3b','Qwen4 35B-A3B — lowest cost ($0.03/$0.20 per M)'],
-      ['anthropic/claude-haiku-5-5','Claude Haiku 5.5 — fast, low-cost ($0.10/$0.50 per M)'],
-      ['google/gemini-4-hydrogen','Gemini 4 Hydrogen — strong multimodal ($1.50/$7.50 per M)'],
-      ['openai/gpt-6.2-sol','GPT-6.2 Sol — balanced ($2/$10 per M)'],
-      ['openai/gpt-6.2-astra','GPT-6.2 Astra — flagship ($8/$40 per M)'],
-      ['recursive/flint-v1.1:free','Flint v1.1 :free — $0 model (coding-focused, rate-limited)']
+      ['gemma-4-31b-it','Gemma 4 31B (Google) — default · $0 free · 256K ctx · 140+ languages · #3 open model'],
+      ['openrouter:nvidia/nemotron-3-ultra-550b-a55b:free','Nemotron 3 Ultra 550B (OpenRouter) — $0 :free · 1M ctx · strongest free reasoning (rate-limited)'],
+      ['openrouter:z-ai/glm-5.3:free','GLM 5.3 (OpenRouter) — $0 :free · 1M ctx · strong general model (rate-limited)'],
+      ['infron:deepseek/deepseek-v4.1-flash-1017:free','DeepSeek V4.1 Flash 1017 (Infron) — $0 :free · 1M ctx (rate-limited)'],
+      ['openrouter:nvidia/nemotron-3.5-lightning:free','Nemotron 3.5 Lightning (OpenRouter) — $0 :free · 1M ctx · fast (rate-limited)'],
+      ['gemma-4-26b-a4b-it','Gemma 4 26B A4B (Google) — $0 free · 256K ctx · lighter and faster'],
+      ['togetherai:prism-ml/ternary-bonsai-27b','Ternary Bonsai 27B (Together) — $0 free · compact Qwen-class model'],
+      ['openrouter:openrouter/free','OpenRouter Free Router — $0 · auto-picks an available free model'],
+      ['openrouter:qwen/qwen4-35b-a3b','Qwen4 35B-A3B (OpenRouter) — cheapest paid fallback (~$0.02/$0.15 per M)'],
+      ['gpt-6-luna','GPT-6 Luna (OpenAI) — paid fallback ($0.10/$0.50 per M)']
     ]},
   gemini:{label:'Google Gemini API', model:'gemini-2.0-flash', base:''},
   openai:{label:'OpenAI API', model:'gpt-4o-mini', base:'https://api.openai.com/v1'},
@@ -2513,7 +2514,7 @@ async function askLLM(q,docs,terms,cfg){
     var pu=await loadPuter();
     var presp=await pu.ai.chat(
       [{role:'system',content:p.sys},{role:'user',content:p.user}],
-      {model:cfg.model||AI_PROVIDERS.puter.model,temperature:0.2,max_tokens:1400}
+      {model:cfg.model||AI_PROVIDERS.puter.model,temperature:0.2,max_tokens:1400,normalize:true}
     );
     text=puterText(presp);
   } else if(cfg.provider==='gemini'){
@@ -2563,7 +2564,7 @@ function askErrText(err){
   if(!m){ try{ m=JSON.stringify(err)||'Unknown error'; }catch(e){ m='Unknown error'; } }
   var all=m+' '+code;
   if(/Could not load Puter\.js/i.test(m)) return m;
-  if(/insufficient[_\s]?funds/i.test(all)||/(^|\D)402(\D|$)/.test(code)) return 'Puter free monthly credit is used up for this account. Wait for the monthly reset, add your own API key, or switch to offline mode.';
+  if(/insufficient[_\s]?funds/i.test(all)||/(^|\D)402(\D|$)/.test(code)) return 'Puter account credit is used up. Pick a $0 free model in Answer engine, wait for the monthly reset, add your own API key, or switch to offline mode.';
   if(/upstream_rate_limited/i.test(all)) return 'The model provider is rate-limited right now. Try again or pick another model in Answer engine.';
   if(/too_many_requests|rate.?limit/i.test(all)||/(^|\D)429(\D|$)/.test(code)) return 'The provider rate-limited the request. Wait a moment, try another model, or switch to offline mode.';
   if(/popup|sign.?in|auth|permission|user.?cancel|denied/i.test(all)) return 'Puter sign-in was cancelled or blocked. Allow pop-ups for this page and sign in to Puter, or switch to offline mode.';
@@ -2610,7 +2611,7 @@ function askConfigHTML(){
     '<div class="cfg">'+
       '<div class="field wide"><label for="ai-mode">Mode</label><select id="ai-mode">'+
         '<option value="extract"'+(c.mode==='extract'?' selected':'')+'>Offline — extract the closest fatwa text (no key, sends nothing)</option>'+
-        '<option value="ai"'+(c.mode==='ai'?' selected':'')+'>AI — write a short cited answer (default: Puter free credit)</option>'+
+        '<option value="ai"'+(c.mode==='ai'?' selected':'')+'>AI — write a short cited answer (default: free $0 Puter model, no key)</option>'+
       '</select></div>'+
       '<div class="field"><label for="ai-provider">Provider</label><select id="ai-provider">'+opts+'</select></div>'+
       '<div class="field"><label for="ai-model">Model</label><input id="ai-model" list="ai-models" value="'+esc(c.model||'')+'" spellcheck="false" autocomplete="off" placeholder="'+esc(p.model||'model name')+'"></div>'+
@@ -2651,7 +2652,7 @@ function renderAsk(view){
   var langs=[['','Any language'],['en','English'],['ur','Urdu'],['ar','Arabic'],['fr','French'],['id','Indonesian'],['tr','Turkish']];
   var ex=ASK_EXAMPLES.map(function(x){ return '<button type="button" class="chip" data-act="ask-example" data-q="'+esc(x.q)+'">'+esc(x.label)+'</button>'; }).join('');
   view.innerHTML=tabsHTML()+'<div class="wrap"><div class="ask">'+
-    '<div class="ask-head"><h1>Ask the library</h1><p>Type a full question. The app finds the closest fatwas in your library and answers from their text, with citations. Offline mode invents nothing and needs no account. AI mode uses a free Puter account by default — no API key.</p></div>'+
+    '<div class="ask-head"><h1>Ask the library</h1><p>Type a full question. The app finds the closest fatwas in your library and answers from their text, with citations. Offline mode invents nothing and needs no account. AI mode defaults to $0 free Puter models — no API key.</p></div>'+
     '<form class="ask-card" id="ask-form" autocomplete="off">'+
       '<textarea class="ask-input" id="ask-q" rows="3" placeholder="e.g. Is it permissible to pray while sitting on a chair?" aria-label="Your question">'+esc(prefill)+'</textarea>'+
       '<div class="ask-bar">'+
