@@ -3101,13 +3101,24 @@ function showDock(entry){
 function updateDock(job,count,total,bytesRead){
   var bar=$('#dock-bar'); if(!bar) return;
   var elapsed=(Date.now()-job.started)/1000;
-  var pct=total?Math.min(100,bytesRead/total*100):Math.min(96,count/job.expect*100);
+  var netTotal=job.netTotal||0;
+  var pct, speed, left, right='';
+  if(netTotal){
+    var netLoaded=Math.min(netTotal,job.netLoaded||0);
+    pct=Math.min(99,netLoaded/netTotal*100);
+    speed=elapsed>0.6?netLoaded/elapsed:0;
+    left=count?(nf(count)+' records · '+bytes(bytesRead)):('Downloading '+bytes(netLoaded)+' of '+bytes(netTotal));
+    if(speed>0) right=bytes(speed)+'/s';
+    if(netLoaded<netTotal&&speed>0) right+=' · '+Math.max(1,Math.round((netTotal-netLoaded)/speed))+'s left';
+    else if(netLoaded>=netTotal&&count) right+=(right?' · ':'')+'saving';
+  } else {
+    pct=total?Math.min(100,bytesRead/total*100):Math.min(96,count/job.expect*100);
+    speed=elapsed>0.6?bytesRead/elapsed:0;
+    left=''+nf(count)+' records · '+bytes(bytesRead);
+    if(speed>0) right=bytes(speed)+'/s';
+    if(total&&speed>0&&bytesRead<total) right+=' · '+Math.max(1,Math.round((total-bytesRead)/speed))+'s left';
+  }
   bar.style.width=Math.max(2,pct)+'%';
-  var speed=elapsed>0.6?bytesRead/elapsed:0;
-  var left=''+nf(count)+' records · '+bytes(bytesRead);
-  var right='';
-  if(speed>0) right=bytes(speed)+'/s';
-  if(total&&speed>0&&bytesRead<total) right+=' · '+Math.max(1,Math.round((total-bytesRead)/speed))+'s left';
   var l=$('#dock-left'), r=$('#dock-right');
   if(l) l.textContent=left; if(r) r.textContent=right;
 }
@@ -3161,42 +3172,120 @@ function manifestEntry(manifest, folder, file){
   if(!manifest||!manifest.datasets||!file) return null;
   return manifest.datasets[folder+'/'+file] || manifest.datasets[file] || null;
 }
-function dataMirrorStream(parts){
-  var index=0, reader=null, ctrl=null;
+function dataPartPath(part, number, total){
+  var rel=String(part&&part.path||'').replace(/^\/+/,'').split('/').filter(Boolean).map(encodeURIComponent).join('/');
+  if(!rel) throw new Error('Dataset part '+number+'/'+total+' has no path in the manifest.');
+  return rel;
+}
+function dataMirrorStream(parts, job){
+  var PREFETCH=2;
+  var current=0, reader=null, closed=false, liveCtrl=null;
+  var prefetched=new Map(), controllers=new Map();
+  function tickNet(n){
+    if(!job) return;
+    job.netLoaded=(job.netLoaded||0)+n;
+    if(job.tick) job.tick();
+  }
+  function abortAll(){
+    if(liveCtrl){ try{ liveCtrl.abort(); }catch(e){} liveCtrl=null; }
+    controllers.forEach(function(c){ try{ c.abort(); }catch(e){} });
+    controllers.clear();
+  }
+  function startPrefetch(idx){
+    if(idx>=parts.length||idx<=current||prefetched.has(idx)) return;
+    var part=parts[idx], ctrl=new AbortController();
+    controllers.set(idx,ctrl);
+    var promise=(async function(){
+      try{
+        var rel=dataPartPath(part,idx+1,parts.length);
+        var res=await fetch(DATA_RAW_BASE+rel,{signal:ctrl.signal});
+        if(!res.ok) throw new Error('Dataset part '+(idx+1)+'/'+parts.length+' answered HTTP '+res.status+'.');
+        if(!res.body||!res.body.getReader) throw new Error('Streaming is not supported by this browser.');
+        var serverDecoded=/(^|,)\s*gzip\s*($|,)/i.test(res.headers.get('content-encoding')||'');
+        var rd=res.body.getReader(), chunks=[], total=0;
+        while(true){
+          var r=await rd.read();
+          if(r.done) break;
+          chunks.push(r.value); total+=r.value.length; tickNet(r.value.length);
+        }
+        return {chunks:chunks,size:total,decoded:serverDecoded};
+      }finally{ controllers.delete(idx); }
+    })();
+    promise.catch(function(){});
+    prefetched.set(idx,promise);
+  }
+  function schedulePrefetch(){
+    for(var k=1;k<=PREFETCH;k++) startPrefetch(current+k);
+  }
+  async function openCurrent(){
+    var idx=current, part=parts[idx], stream=null, serverDecoded=false;
+    if(prefetched.has(idx)){
+      var buffered=await prefetched.get(idx);
+      prefetched.delete(idx);
+      serverDecoded=!!buffered.decoded;
+      stream=new Blob(buffered.chunks).stream();
+    }else{
+      var rel=dataPartPath(part,idx+1,parts.length);
+      liveCtrl=new AbortController();
+      var res=await fetch(DATA_RAW_BASE+rel,{signal:liveCtrl.signal});
+      if(!res.ok) throw new Error('Dataset part '+(idx+1)+'/'+parts.length+' answered HTTP '+res.status+'.');
+      if(!res.body||!res.body.getReader) throw new Error('Streaming is not supported by this browser.');
+      serverDecoded=/(^|,)\s*gzip\s*($|,)/i.test(res.headers.get('content-encoding')||'');
+      stream=res.body;
+      if(job){
+        var counter=new TransformStream({
+          transform:function(chunk,c){ tickNet(chunk.length); c.enqueue(chunk); }
+        });
+        stream=stream.pipeThrough(counter);
+      }
+    }
+    if(part&&part.encoding==='gzip'&&!serverDecoded){
+      if(typeof DecompressionStream==='undefined') throw new Error('This browser cannot decompress the dataset. Update the browser or import the file manually.');
+      stream=stream.pipeThrough(new DecompressionStream('gzip'));
+    }
+    reader=stream.getReader();
+  }
+  schedulePrefetch();
   return new ReadableStream({
     async pull(controller){
       try{
         while(true){
+          if(closed){ controller.close(); return; }
           if(!reader){
-            if(index>=parts.length){ controller.close(); return; }
-            var part=parts[index++];
-            var rel=String(part&&part.path||'').replace(/^\/+/,'').split('/').map(encodeURIComponent).join('/');
-            if(!rel) throw new Error('Dataset part '+index+' has no path in the manifest.');
-            ctrl=new AbortController();
-            var res=await fetch(DATA_RAW_BASE+rel,{signal:ctrl.signal});
-            if(!res.ok) throw new Error('Dataset part '+index+'/'+parts.length+' answered HTTP '+res.status+'.');
-            if(!res.body||!res.body.getReader) throw new Error('Streaming is not supported by this browser.');
-            reader=res.body.getReader();
+            if(current>=parts.length){ closed=true; controller.close(); return; }
+            await openCurrent();
           }
           var r=await reader.read();
-          if(r.done){ reader=null; ctrl=null; continue; }
+          if(r.done){
+            reader=null; liveCtrl=null;
+            current++;
+            prefetched.delete(current-1);
+            schedulePrefetch();
+            continue;
+          }
           controller.enqueue(r.value);
           return;
         }
-      }catch(err){ controller.error(err); }
+      }catch(err){
+        closed=true;
+        try{ if(reader) reader.cancel(); }catch(e){}
+        abortAll();
+        try{ controller.error(err); }catch(e){}
+      }
     },
     cancel:function(reason){
+      closed=true;
       try{ if(reader) reader.cancel(reason); }catch(e){}
-      try{ if(ctrl) ctrl.abort(); }catch(e){}
+      abortAll();
     }
   });
 }
-async function resolveSource(entry){
-  if(entry.fileObj) return {kind:(/\.json$/i.test(entry.fileObj.name)&&!/\.jsonl$/i.test(entry.fileObj.name))?'json':'lines', stream:entry.fileObj.stream(), size:entry.fileObj.size};
+async function resolveSource(entry, job){
+  if(entry.fileObj) return {kind:(/\.json$/i.test(entry.fileObj.name)&&!/\.jsonl$/i.test(entry.fileObj.name))?'json':'lines', stream:entry.fileObj.stream(), size:entry.fileObj.size, compressedSize:0};
   if(entry.srcUrl){
     var rr=await fetch(entry.srcUrl);
     if(!rr.ok) throw new Error('The server answered '+rr.status+'.');
-    return {kind:/\.json$/i.test(entry.srcUrl)&&!/\.jsonl$/i.test(entry.srcUrl)?'json':'lines', stream:rr.body, size:+(rr.headers.get('content-length')||0), url:entry.srcUrl};
+    return {kind:/\.json$/i.test(entry.srcUrl)&&!/\.jsonl$/i.test(entry.srcUrl)?'json':'lines', stream:rr.body, size:+(rr.headers.get('content-length')||0), url:entry.srcUrl, compressedSize:0};
   }
   var folder=entry.id, file=entry.file;
   if(!file){
@@ -3205,18 +3294,23 @@ async function resolveSource(entry){
   }
   if(!file) throw new Error('No dataset file found in this folder yet.');
   var url=encodeURI(folder+'/'+file);
+  var publicPages=/(^|\.)github\.io$/i.test(location.hostname);
   var res=null, localFail='';
-  try{ res=await fetch(url); }catch(e){ localFail=e&&e.message||String(e); }
+  if(!publicPages){ try{ res=await fetch(url); }catch(e){ localFail=e&&e.message||String(e); } }
   if(res&&res.ok){
-    return {kind:/\.json$/i.test(file)&&!/\.jsonl$/i.test(file)?'json':'lines', stream:res.body, size:+(res.headers.get('content-length')||0), url:url};
+    return {kind:/\.json$/i.test(file)&&!/\.jsonl$/i.test(file)?'json':'lines', stream:res.body, size:+(res.headers.get('content-length')||0), url:url, compressedSize:0};
   }
-  var localReason=res?('HTTP '+res.status):(localFail||'network error');
+  var localReason=publicPages?'skipped on GitHub Pages':(res?('HTTP '+res.status):(localFail||'network error'));
   var mirrorReason='not found';
   try{
     var manifest=await loadDataManifest();
     var item=manifestEntry(manifest,folder,file);
     if(item&&Array.isArray(item.parts)&&item.parts.length){
-      return {kind:/\.json$/i.test(file)&&!/\.jsonl$/i.test(file)?'json':'lines', stream:dataMirrorStream(item.parts), size:+(item.size||0), url:DATA_RAW_BASE+'datasets/'+encodeURIComponent(folder)+'/'+encodeURIComponent(file)};
+      var comp=+(item.compressed_size||0);
+      if(!comp) item.parts.forEach(function(p){ comp+=+(p.size||0); });
+      if(job) job.netTotal=comp;
+      var mirrorStream=dataMirrorStream(item.parts,job);
+      return {kind:/\.json$/i.test(file)&&!/\.jsonl$/i.test(file)?'json':'lines', stream:mirrorStream, size:+(item.size||0), compressedSize:comp, url:DATA_RAW_BASE+'datasets/'+encodeURIComponent(folder)+'/'+encodeURIComponent(file)};
     }
     mirrorReason='dataset not listed in manifest';
   }catch(e){ mirrorReason=e&&e.message||String(e); }
@@ -3285,11 +3379,18 @@ async function importDataset(entry,opts){
     }
   }catch(e){}
   var dsId=entry.id;
-  var job={entry:entry,cancelled:false,started:Date.now(),expect:entry.count||20000,bytes:0};
+  var job={entry:entry,cancelled:false,started:Date.now(),expect:entry.count||20000,bytes:0,netLoaded:0};
+  var lastDock=0;
+  job.tick=function(){
+    var now=Date.now();
+    if(now-lastDock<220) return;
+    lastDock=now;
+    updateDock(job,0,job.total||0,0);
+  };
   S.importJob=job;
   showDock(entry);
   try{
-    var src=await resolveSource(entry);
+    var src=await resolveSource(entry,job);
     job.total=src.size||0;
     var existing=S.datasets.filter(function(d){return d.id===dsId;})[0];
     if(existing){
@@ -3299,7 +3400,6 @@ async function importDataset(entry,opts){
     }
     var agg={langs:{},sects:{},fiqhs:{},years:{},formats:{text:0,pdf:0,img:0},cats:{}};
     var seen=Object.create(null), count=0, skipped=0, batch=[];
-    var lastDock=0;
     var onLine=async function(line){
       if(job.cancelled) throw new Error('cancelled');
       var raw;
@@ -3931,10 +4031,13 @@ async function autoStartDefault(){
   var def=catById('jamia_uloom_islamia_banuri_town_karachi');
   if(!def) return;
   var available=false;
-  try{
-    var r=await fetch('jamia_uloom_islamia_banuri_town_karachi/banuri_qa.jsonl',{method:'HEAD',cache:'no-store'});
-    available=r.ok;
-  }catch(e){}
+  var publicPages=/(^|\.)github\.io$/i.test(location.hostname);
+  if(!publicPages){
+    try{
+      var r=await fetch('jamia_uloom_islamia_banuri_town_karachi/banuri_qa.jsonl',{method:'HEAD',cache:'no-store'});
+      available=r.ok;
+    }catch(e){}
+  }
   if(!available){
     try{
       var manifest=await loadDataManifest();
