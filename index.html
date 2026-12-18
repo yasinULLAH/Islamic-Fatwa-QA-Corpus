@@ -714,6 +714,32 @@ html[data-compact] .result-foot{margin-top:5px}
 .sheet-row .sub{margin-left:auto;font-size:12.5px;font-weight:500;color:var(--text-3)}
 html[data-offline] .online-only{display:none!important}
 .gmark{width:17px;height:17px;flex:none;display:inline-block;vertical-align:middle}
+/* Google fallback & smart pattern-search fallback */
+.engine-seg{height:34px;padding:2px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line-soft)}
+.engine-seg button{height:28px;padding:0 11px;border:0;border-radius:99px;background:none;color:var(--text-2);font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.engine-seg button .i{width:14px;height:14px}
+.engine-seg button.on{background:var(--surface);color:var(--text);box-shadow:var(--shadow-1)}
+.engine-seg button.on[data-mode="pattern"]{color:var(--accent)}
+.engine-note{display:flex;flex-direction:column;gap:6px;margin:8px 0 0;font-size:12.5px;color:var(--text-2);line-height:1.5}
+.engine-note span{display:flex;align-items:flex-start;gap:7px}
+.engine-note .i{width:15px;height:15px;flex:none;margin-top:2px;color:var(--accent)}
+.engine-note .en-warn{color:var(--danger)}
+.engine-note .en-warn .i{color:var(--danger)}
+.smart-card{margin:14px 0 6px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,var(--accent-soft),color-mix(in srgb,var(--surface) 90%,var(--accent-soft)));border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line-soft));animation:fade .22s ease both}
+.smart-card .sc-head{display:flex;gap:12px;align-items:flex-start}
+.smart-card .sc-ic{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.smart-card .sc-ic .i{width:18px;height:18px}
+.smart-card .sc-txt{min-width:0;flex:1}
+.smart-card .sc-txt b{display:block;font-size:14.5px;color:var(--text)}
+.smart-card .sc-txt span{display:block;font-size:12.5px;color:var(--text-2);margin-top:2px;line-height:1.5}
+.smart-card .sc-q{display:block;margin-top:11px;padding:9px 11px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font:500 12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--text);overflow-wrap:anywhere;unicode-bidi:plaintext}
+.smart-card .sc-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.adv-preview{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--bg-soft);border:1px solid var(--line-soft);font-size:12px;line-height:1.6;color:var(--text-2);display:flex;flex-direction:column;gap:4px}
+.adv-preview code{font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--text);overflow-wrap:anywhere;unicode-bidi:plaintext}
+.adv-preview .adv-int{color:var(--text-3)}
+.adv-preview .en-warn{color:var(--danger);font-weight:600}
+.kcode{font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:6px;padding:2px 7px;color:var(--text);white-space:pre-wrap;unicode-bidi:plaintext}
+@media (max-width:760px){ .engine-seg{display:none} }
 .gsearch-btn{width:34px;height:34px;border:1px solid transparent;transition:background var(--dur),border-color var(--dur),box-shadow var(--dur)}
 .gsearch-btn.emphasis{background:var(--surface);border-color:color-mix(in srgb,var(--link) 42%,var(--line));box-shadow:var(--shadow-1)}
 .gsearch-btn.emphasis:hover{background:var(--surface-2)}
@@ -1022,6 +1048,8 @@ var QUERY_STOP = (function(){
     'please tell explain give show need want know allowed permissible permissable okay ok '+
     'question answer fatwa fatawa ruling hukm '+
     'kya kia hai hain ka ki ke ko se mein main aur ya koi kisi kar karna sakta sakti sakte hu ho yeh wo ye '+
+    'کا کی کے کو میں نے سے ہے ہیں پر اور یا تو بھی نہیں کیا وہ یہ جو اگر مگر لیکن ایک کسی کچھ سب بہت ہی اب تک ساتھ لیے '+
+    'والا والی والے ہوا ہوئی تھا تھی تھے کر کرنا کرتے کرنے والوں کیلئے کےلیے '+
     'هل ما ماذا كيف لماذا متى اين أين في من على إلى الى عن هو هي هذا هذه ذلك التي الذي أو او يجوز حكم'
   ).split(/\s+/);
   words.forEach(function(w){ w=normalise(w); if(w) o[w]=1; });
@@ -1068,93 +1096,343 @@ function detectLang(title, question, answer){
   return 'ur';
 }
 
-/* ---------- Query language ---------- */
-var FIELD_MAP = {
-  inst:'inst', institution:'inst', site:'inst', collection:'inst',
+/* ---------- Query language (Google-style, shared by both engines) ----------
+   word1 word2      both words (implicit AND)
+   "exact phrase"   adjacent words in that order
+   "a b"~5          words within 5 positions (proximity)
+   a OR b, a | b    either side
+   a AND b, a & b   explicit intersection
+   -word, NOT word  exclusion
+   ( ... )          grouping, nestable
+   +word            must appear, even when results are broadened
+   ~word            force synonym expansion
+   word*  te?t      wildcards (* any run, ? exactly one, ' optional one)
+   [abc] {n,m}      character class and repetition
+   a/b              alternative spellings of one word
+   title:x          title only       intext:x   answer text only
+   inst:/site:      institution      lang: ur/ar/en
+   sect:/fiqh:      school of law    cat:/topic: category
+   after:2015 before:2020  year:2015  year:2010..2015
+   is:pdf  is:image  is:text                                              */
+var QUERY_FIELDS = {
+  inst:'inst', institution:'inst', site:'inst', collection:'inst', in:'inst', daftar:'inst',
   lang:'lang', language:'lang',
-  sect:'sect', fiqh:'fiqh', madhab:'fiqh',
-  after:'from', since:'from', before:'to', until:'to', upto:'to',
-  category:'cat', cat:'cat',
-  title:'title',
+  sect:'sect',
+  fiqh:'fiqh', madhab:'fiqh', madhhab:'fiqh',
+  after:'from', since:'from', from:'from',
+  before:'to', until:'to', upto:'to', to:'to',
+  year:'year', years:'year',
+  category:'cat', cat:'cat', topic:'cat',
+  title:'title', intitle:'title', subject:'title',
+  intext:'intext', answer:'intext', body:'intext',
   is:'is'
 };
 
-function readQueryTokens(raw){
-  var s = String(raw||'');
-  var tokens = [];
-  var i = 0;
-  while(i<s.length){
-    var ch = s[i];
-    if(/\s/.test(ch)){ i++; continue; }
-    var neg = false;
-    if(ch==='-'&&i+1<s.length && !/\s/.test(s[i+1])){ neg=true; i++; ch=s[i]; }
-    var buf = '', sawQuote = false;
-    while(i<s.length && !/\s/.test(s[i])){
-      if(s[i]==='"'||s[i]==='\u201C'){
-        var close = s[i]==='"' ? '"' : '\u201D';
-        var j = s.indexOf(close, i+1);
-        sawQuote = true;
-        if(j<0){ buf += s.slice(i+1); i = s.length; break; }
-        buf += s.slice(i+1, j);
-        i = j + 1;
-        continue;
+function qIsSpace(c){ return c===' '||c==='\t'||c==='\n'||c==='\r'||c==='\u00A0'||c==='\u200B'; }
+
+/* Fold one character and escape it for a RegExp. */
+function qRxChar(ch){
+  var f = foldChar(ch);
+  if(!f) return '';
+  return f.replace(/[.*+?^${}()|[\]\\\/\-]/g, '\\$&');
+}
+
+/* Compile one operator token into a RegExp source over normalised index text.
+   Only the operators below are honoured; every other character is escaped, so
+   user input can never form an unbounded or catastrophic pattern. */
+function qTokenSource(raw){
+  var text = String(raw||'').trim();
+  if(!text) return '';
+  var alts = text.split('/'), out = [];
+  for(var i=0;i<alts.length;i++){
+    var part = alts[i].trim(), src = '';
+    if(!part) continue;
+    for(var j=0;j<part.length;j++){
+      var ch = part[j];
+      if(ch==='*'){ src += '[^ \\u0001]{0,}?'; continue; }
+      if(ch==='?'){ src += '[^ \\u0001]'; continue; }
+      if(ch==='\'' || ch==='\u2019'){ src += '[^ \\u0001]?'; continue; }
+      if(ch==='['){
+        var close = part.indexOf(']', j+1);
+        if(close>j+1){
+          var inner = part.slice(j+1, close), cls = '';
+          for(var k=0;k<inner.length;k++){
+            var ic = inner[k];
+            if(ic==='-' || ic==='^'){ cls += ic; continue; }
+            cls += qRxChar(ic);
+          }
+          if(cls){ src += '['+cls+']'; j = close; continue; }
+        }
       }
-      buf += s[i]; i++;
+      if(ch==='{'){
+        var cb = part.indexOf('}', j+1);
+        if(cb>j+1 && /^\d+(,\d*)?$/.test(part.slice(j+1, cb))){ src += '{'+part.slice(j+1, cb)+'}'; j = cb; continue; }
+      }
+      src += qRxChar(ch);
     }
-    if(buf.trim()) tokens.push({ text: buf.trim(), neg: neg, quoted: sawQuote });
+    if(src) out.push(src);
   }
-  return tokens;
+  if(!out.length) return '';
+  return out.length===1 ? out[0] : '(?:'+out.join('|')+')';
+}
+
+/* First and last meaningful characters of a token, used for word boundaries. */
+function qBoundChars(raw){
+  var s = String(raw||''), first = '', last = '';
+  var i = 0;
+  while(i<s.length && /[*?']/.test(s[i])) i++;
+  if(i<s.length && !/[\[\{]/.test(s[i])) first = s[i];
+  var j = s.length-1;
+  while(j>=0 && /[*?']/.test(s[j])) j--;
+  if(j>=0 && !/[\]\}]/.test(s[j])) last = s[j];
+  return { first:first, last:last };
+}
+
+/* Build the pattern-search RegExp for one parsed leaf. */
+function leafRegex(leaf){
+  if(!leaf) return null;
+  var raw = String(leaf.raw || leaf.t || '');
+  var src = '';
+  if(leaf.k==='phrase'){
+    var words = String(leaf.t||'').split(' ').filter(Boolean);
+    if(!words.length) return null;
+    var gap = leaf.slop>0 ? '(?:[ ]+[^ \\u0001]+){0,'+Math.min(10, leaf.slop)+'}[ ]+' : '[ ]+';
+    src = qTokenSource(words[0]);
+    for(var wi=1;wi<words.length;wi++) src += gap + qTokenSource(words[wi]);
+  } else if(/[*?\[]/.test(raw)) {
+    src = qTokenSource(raw);
+  } else {
+    var forms = conceptForms(leaf.t).slice(0,6), alts = [], seen = {};
+    for(var fi=0;fi<forms.length;fi++){
+      var fs = qTokenSource(forms[fi]);
+      if(fs && !seen[fs]){ seen[fs]=1; alts.push(fs); }
+    }
+    src = alts.length>1 ? '(?:'+alts.join('|')+')' : (alts[0] || qTokenSource(raw));
+  }
+  if(!src) return null;
+  var b = qBoundChars(leaf.raw || leaf.t);
+  var pre = (b.first && /[a-z0-9]/i.test(b.first)) ? '(?<![a-z0-9])' : '';
+  var post = (b.last && /[a-z0-9]/i.test(b.last)) ? '(?![a-z0-9])' : '';
+  try { return new RegExp(pre + src + post, 'g'); } catch(e){ return null; }
 }
 
 function parseQuery(raw){
-  var text = String(raw||'').trim();
+  var text = String(raw==null ? '' : raw);
   var filters = { inst:[], lang:[], sect:[], fiqh:[], cat:[], from:0, to:0, format:'' };
-  var clauses = [];
-  if(!text){ return { clauses: clauses, filters: filters, empty: true }; }
-  /* Top-level OR splits. An empty alternative is ignored. */
-  var alternatives = text.split(/\s+OR\s+|\s*\|\s*/i).map(function(x){return x.trim();}).filter(Boolean);
-  if(!alternatives.length) alternatives = [text];
-  alternatives.forEach(function(alt){
-    var clause = { terms:[], phrases:[], not:[], title:[] };
-    var rawTerms = [];
-    readQueryTokens(alt).forEach(function(tok){
-      var m = tok.text.match(/^([A-Za-z]+):(.*)$/);
-      if(m && FIELD_MAP[m[1].toLowerCase()]){
-        var key = FIELD_MAP[m[1].toLowerCase()];
-        var val = m[2].replace(/^["\u201C]|["\u201D]$/g,'').trim();
-        if(!val) return;
-        if(key==='from'){ filters.from = Math.max(filters.from, yearOf(val)); return; }
-        if(key==='to'){ filters.to = filters.to ? Math.min(filters.to, yearOf(val)) : yearOf(val); return; }
-        if(key==='is'){
-          var v = val.toLowerCase();
-          if(v==='pdf') filters.format = 'pdf';
-          else if(v==='image'||v==='img') filters.format = 'img';
-          else if(v==='text') filters.format = 'text';
-          return;
-        }
-        if(key==='title'){ clause.title.push(normalise(val)); return; }
-        filters[key].push(normalise(val));
-        return;
-      }
-      var term = normalise(tok.text);
-      if(!term) return;
-      if(term.length<2 && !/^[0-9]+$/.test(term)) return;
-      rawTerms.push(term);
-      if(tok.neg){ clause.not.push(term); return; }
-      if(tok.quoted || term.indexOf(' ')>=0){
-        if(term.indexOf(' ')>=0) clause.phrases.push(term);
-        else clause.terms.push(term);
-      } else if(!QUERY_STOP[term]){
-        clause.terms.push(term);
-      }
-    });
-    /* A query made only of stop words should still do something. */
-    if(!clause.terms.length && !clause.phrases.length && !clause.not.length && !clause.title.length && rawTerms.length){
-      clause.terms.push(rawTerms[0]);
+  var error = '';
+  var i = 0, n = text.length, depth = 0;
+
+  function skip(){ while(i<n && qIsSpace(text[i])) i++; }
+  function wordRun(){ var j=i; while(j<n && /[A-Za-z]/.test(text[j])) j++; return text.slice(i,j); }
+  function endsToken(len){
+    var j = i+len;
+    return j>=n || qIsSpace(text[j]) || '()|&'.indexOf(text[j])>=0;
+  }
+  function pushFilter(key, value){
+    var v = normalise(value);
+    if(!v) return;
+    if(key==='from'){ filters.from = Math.max(filters.from, yearOf(v)); return; }
+    if(key==='to'){ filters.to = filters.to ? Math.min(filters.to, yearOf(v)) : yearOf(v); return; }
+    if(key==='is'){
+      var s = v.toLowerCase();
+      if(s==='pdf') filters.format = 'pdf';
+      else if(s==='image'||s==='img'||s==='scan') filters.format = 'img';
+      else if(s==='text') filters.format = 'text';
+      return;
     }
-    if(clause.terms.length || clause.phrases.length || clause.not.length || clause.title.length) clauses.push(clause);
-  });
-  return { clauses: clauses, filters: filters, empty: !clauses.length };
+    if(filters[key]) filters[key].push(v);
+  }
+
+  function makeNode(rawValue, quoted, field){
+    var v = String(rawValue==null?'':rawValue).trim();
+    if(!v) return null;
+    var slop = 0;
+    if(quoted){
+      var sm = v.match(/^([\s\S]*?)~(\d{1,2})$/);
+      if(sm){ v = sm[1].trim(); slop = parseInt(sm[2],10) || 0; }
+    }
+    var required = false;
+    if(v.length>1 && v.charAt(0)==='+'){ required = true; v = v.slice(1); }
+    if(v.length>1 && (v.charAt(0)==='~' || v.charAt(0)==='\u06DE')) v = v.slice(1);
+    var norm = normalise(v);
+    if(!norm) return null;
+    var wild = /[*?\[]/.test(v);
+    if(norm.length<2 && !/^[0-9]+$/.test(norm) && !wild) return null;
+    if(quoted && norm.indexOf(' ')>-1){
+      return { k:'phrase', t:norm, raw:v, slop:slop, field:field||'', required:required,
+               sig: norm.length>2 || /[^\x00-\x7F]/.test(norm) };
+    }
+    return { k:'term', t:norm, raw:v, field:field||'', required:required,
+             sig: !QUERY_STOP[norm] && (norm.length>2 || /[^\x00-\x7F]/.test(norm)) };
+  }
+
+  function applyFieldNode(key, node){
+    if(!node) return null;
+    if(key==='inst'||key==='lang'||key==='sect'||key==='fiqh'||key==='cat'){
+      (function walk(nd){
+        if(!nd) return;
+        if(nd.k==='and'||nd.k==='or'){ nd.c.forEach(walk); return; }
+        if(nd.k==='not'){ walk(nd.c[0]); return; }
+        pushFilter(key, nd.t);
+      })(node);
+      return null;
+    }
+    if(key==='title'||key==='intext'){
+      (function walk(nd){
+        if(!nd) return;
+        if(nd.k==='and'||nd.k==='or'){ nd.c.forEach(walk); return; }
+        if(nd.k==='not'){ walk(nd.c[0]); return; }
+        nd.field = key;
+      })(node);
+    }
+    return node;
+  }
+
+  function applyField(key, value, quoted){
+    var v = String(value==null?'':value).trim();
+    if(key==='from'||key==='to'){
+      var rm = v.match(/^(\d{4})\s*(?:\.\.|–|—|to|-)\s*(\d{4})$/i);
+      if(rm){ filters.from = parseInt(rm[1],10); filters.to = parseInt(rm[2],10); return null; }
+      pushFilter(key, v);
+      return null;
+    }
+    if(key==='year'){
+      var ym = v.match(/^(\d{4})\s*(?:\.\.|–|—|to|-)\s*(\d{4})$/i);
+      if(ym){ filters.from = parseInt(ym[1],10); filters.to = parseInt(ym[2],10); return null; }
+      var y = yearOf(v);
+      if(y){ filters.from = y; filters.to = y; }
+      return null;
+    }
+    if(key==='inst'||key==='lang'||key==='sect'||key==='fiqh'||key==='cat'||key==='is'){
+      pushFilter(key, v);
+      return null;
+    }
+    return makeNode(v, quoted, key==='title'||key==='intext' ? key : '');
+  }
+
+  function readAtom(){
+    var buf = '', quoted = false;
+    while(i<n){
+      var c = text[i];
+      if(qIsSpace(c) || c==='(' || c===')' || c==='|' || c==='&') break;
+      if(c==='"' || c==='\u201C'){
+        var close = c==='"' ? '"' : '\u201D';
+        var j = text.indexOf(close, i+1);
+        if(j<0){ error = error || 'Unclosed quotation mark — add a closing quote.'; j = n; }
+        buf += text.slice(i+1, j);
+        i = j+1; quoted = true;
+        continue;
+      }
+      buf += c; i++;
+    }
+    return { text:buf, quoted:quoted };
+  }
+
+  function parsePrimary(){
+    skip();
+    if(i>=n) return null;
+    if(text[i]==='('){
+      i++;
+      if(depth<24) depth++;
+      var inner = parseOr();
+      skip();
+      if(text[i]===')'){ i++; depth--; }
+      else error = error || 'Unbalanced parentheses — close every "(" with a ")".';
+      return inner;
+    }
+    var atom = readAtom();
+    if(!atom || !atom.text) return null;
+    var raw = atom.text;
+    var fm = /^([A-Za-z][A-Za-z_]{1,14}):([\s\S]*)$/.exec(raw);
+    if(fm && QUERY_FIELDS[fm[1].toLowerCase()]){
+      var key = QUERY_FIELDS[fm[1].toLowerCase()];
+      var value = fm[2].trim();
+      if(!value && text[i]==='('){
+        i++;
+        var group = parseOr();
+        skip();
+        if(text[i]===')') i++; else error = error || 'Unbalanced parentheses.';
+        return applyFieldNode(key, group);
+      }
+      return applyField(key, value, atom.quoted);
+    }
+    return makeNode(raw, atom.quoted, '');
+  }
+
+  function parseUnary(){
+    skip();
+    var neg = false;
+    for(;;){
+      if(i<n && text[i]==='-' && i+1<n && !qIsSpace(text[i+1]) && text[i+1]!==')' && text[i+1]!=='('){ neg=!neg; i++; continue; }
+      var w = wordRun();
+      if(w && /^NOT$/i.test(w) && endsToken(w.length)){ i += w.length; neg = !neg; skip(); continue; }
+      break;
+    }
+    var node = parsePrimary();
+    if(!node) return null;
+    return neg ? { k:'not', c:[node] } : node;
+  }
+
+  function parseAnd(){
+    var parts = [], skipped = [];
+    for(;;){
+      skip();
+      if(i>=n || text[i]===')') break;
+      var w = wordRun();
+      if(w && /^OR$/i.test(w) && endsToken(w.length)) break;
+      if(text[i]==='|') break;
+      if(w && /^AND$/i.test(w) && endsToken(w.length)){ i += w.length; continue; }
+      if(text[i]==='&'){ i++; continue; }
+      var before = i;
+      var node = parseUnary();
+      if(!node){ if(i===before) i++; continue; }
+      /* Function words ("the", "کا", "men") must not block an AND query, but
+         they still count when a query is made only of them. */
+      if(node.k==='term' && !node.sig && !node.required){ skipped.push(node); continue; }
+      parts.push(node);
+    }
+    if(!parts.length && skipped.length) parts.push(skipped[0]);
+    if(!parts.length) return null;
+    return parts.length===1 ? parts[0] : { k:'and', c:parts };
+  }
+
+  function parseOr(){
+    var left = parseAnd();
+    for(;;){
+      skip();
+      if(i>=n) break;
+      var w = wordRun();
+      if(w && /^OR$/i.test(w) && endsToken(w.length)){ i += w.length; }
+      else if(text[i]==='|'){ i++; while(i<n && text[i]==='|') i++; }
+      else break;
+      var right = parseAnd();
+      if(!right) break;
+      left = left ? { k:'or', c:[left, right] } : right;
+    }
+    return left;
+  }
+
+  var ast = parseOr();
+  skip();
+  if(i<n && text[i]===')') error = error || 'Unbalanced parentheses — remove the extra ")".';
+  var leaves = [], terms = [], phrases = [], nots = [];
+  (function walk(nd, neg){
+    if(!nd) return;
+    if(nd.k==='and'||nd.k==='or'){ for(var q=0;q<nd.c.length;q++) walk(nd.c[q], neg); return; }
+    if(nd.k==='not'){ walk(nd.c[0], true); return; }
+    if(nd.k==='term'||nd.k==='phrase'){
+      if(neg){ nots.push(nd.t); return; }
+      leaves.push(nd);
+      if(nd.k==='term') terms.push(nd.t); else phrases.push(nd.t);
+    }
+  })(ast, false);
+  var hasFilters = !!(filters.inst.length||filters.lang.length||filters.sect.length||filters.fiqh.length||filters.cat.length||filters.from||filters.to||filters.format);
+  var clauses = ast ? [{ terms:terms.slice(0,12), phrases:phrases.slice(0,4), not:nots, title:[], ast:ast }] : [];
+  return {
+    ast: ast, clauses: clauses, filters: filters, error: error,
+    leaves: leaves, terms: terms, phrases: phrases, nots: nots,
+    empty: !ast && !hasFilters
+  };
 }
 
 /* Levenshtein distance of at most 1 (fast reject). */
@@ -1187,6 +1465,9 @@ var R={
   titleIdx:null, qIdx:null, aIdx:null, avgdl:1,
   vocab:[], vocabDf:[], pending:null, builtAt:0
 };
+
+/* Cached result payloads, keyed by engine + query + filters + page. */
+var RESULT_CACHE = new Map();
 
 function post(type, data, transfer){
   var m = { type: type };
@@ -1322,6 +1603,43 @@ function scanField(idx, term, counts, cap){
   return hits;
 }
 
+/* Prefix match: token must start with the prefix ("zakat*"). */
+function scanFieldPrefix(idx, prefix, counts, cap){
+  if(!idx || !prefix) return 0;
+  var hits=0, total=cap||HIT_CAP, len=prefix.length;
+  for(var ci=0; ci<idx.chunks.length; ci++){
+    var ch=idx.chunks[ci], s=ch.s, base=ch.base, p=-1;
+    while((p = s.indexOf(prefix, p+1)) >= 0){
+      if(p>0){
+        var lc=s.charCodeAt(p-1);
+        if(lc!==32 && lc!==1) continue;
+      }
+      var di = docAt(idx.starts, base+p);
+      if(di >= 0 && counts[di] < 65535) counts[di]++;
+      if(++hits >= total) return hits;
+    }
+  }
+  return hits;
+}
+
+/* Pattern match over the normalised blob — one pass per field. */
+function scanFieldRegex(idx, re, counts, cap){
+  if(!idx || !re) return 0;
+  var hits=0, total=cap||HIT_CAP;
+  for(var ci=0; ci<idx.chunks.length; ci++){
+    var ch=idx.chunks[ci], s=ch.s, base=ch.base;
+    re.lastIndex=0;
+    var m;
+    while((m = re.exec(s)) !== null){
+      var di = docAt(idx.starts, base+m.index);
+      if(di >= 0 && counts[di] < 65535) counts[di]++;
+      if(++hits >= total) return hits;
+      if(m[0].length===0) re.lastIndex++;
+    }
+  }
+  return hits;
+}
+
 var STOP = {};
 ('اس کے کی کا کو میں نے سے ہے ہیں ہو تھا تھی تھے اور یا پر وہ یہ تو بھی نہیں کیا کیوں کب کہاں جو اگر مگر لیکن ایک کسی کچھ سب بہت ہی اب تک ساتھ لیے دیا گیا گئی ہوا ہوئی کر کرنا کرتے کرنے والے والا والی '+
 'a an the is are am was were be been being do does did can could may might must shall should will would have has had having '+
@@ -1332,6 +1650,7 @@ var STOP = {};
 async function buildIndex(includeAnswers){
   if(R.building) return;
   R.building = true; R.ready = false; R.includeAnswers = includeAnswers !== false;
+  RESULT_CACHE.clear();
   var t0 = Date.now();
   post('progress', { phase:'read', done:0, total:0, firstTime:false, message:'Loading cached search index…' });
   try{
@@ -1510,98 +1829,147 @@ function passFilters(i, f){
   if(f.format==='text' && (R.flags[i]&3)) return false;
   return true;
 }
-function runClause(clause, includeA){
-  var N=R.docCount;
-  var scores=new Float32Array(N), cov=new Uint8Array(N), blocked=new Uint8Array(N);
-  var sigHave=new Uint8Array(N), sigTotal=0;
-  var terms=[], seen={};
-  clause.terms.forEach(function(t){ if(t && !seen[t]){ seen[t]=1; terms.push(t); } });
-  terms=terms.slice(0,12);
-  var phrases=clause.phrases.filter(function(p){ return p && p.length>1; }).slice(0,4);
-  var titleTerms=(clause.title||[]).filter(Boolean).slice(0,6);
-  var i, t;
+/* ---------- AST evaluation (shared by index and pattern engines) ---------- */
 
-  /* Each query word is one concept. Its inflections and cross-lingual
-     equivalents are scanned together and count once towards coverage. */
-  for(var ti=0; ti<terms.length; ti++){
-    t=terms[ti];
-    var significant=!STOP[t] && (t.length>2 || /[^\x00-\x7F]/.test(t));
-    if(significant) sigTotal++;
-    var forms=conceptForms(t);
-    var tT=new Uint16Array(N), tQ=new Uint16Array(N), tA=includeA? new Uint16Array(N):null;
-    for(var fi=0; fi<forms.length; fi++){
-      scanField(R.titleIdx,forms[fi],tT,50000);
-      scanField(R.qIdx,forms[fi],tQ);
-      if(tA) scanField(R.aIdx,forms[fi],tA);
+function countMask(mask){
+  var c=0;
+  for(var i=0;i<mask.length;i++){ if(mask[i]) c++; }
+  return c;
+}
+
+/* Index leaf: whole-word token match with cross-lingual synonyms and
+   inflections. A trailing * becomes a fast prefix scan; other wildcard
+   shapes use the pattern scanner. */
+function evalLeafIndex(leaf, opts, memo){
+  var key='i|'+(leaf.field||'')+'|'+leaf.k+'|'+leaf.t+'|'+(leaf.raw||'')+'|'+(opts.answers?'1':'0');
+  if(memo[key]) return memo[key];
+  var N=R.docCount, i;
+  var useT=leaf.field!=='intext';
+  var useQ=leaf.field!=='title' && leaf.field!=='intext';
+  var useA=(leaf.field!=='title') && (!!opts.answers || leaf.field==='intext');
+  var tT=new Uint16Array(N), tQ=new Uint16Array(N), tA=useA?new Uint16Array(N):null;
+  var boost=leaf.k==='phrase'?1.6:1;
+
+  if(leaf.k==='phrase'){
+    if(useT) scanField(R.titleIdx, leaf.t, tT, 50000);
+    if(useQ) scanField(R.qIdx, leaf.t, tQ);
+    if(tA) scanField(R.aIdx, leaf.t, tA);
+  } else {
+    var raw=String(leaf.raw||leaf.t);
+    var prefixOnly=/^[^*?\[]+\*$/.test(raw);
+    if(prefixOnly){
+      var pfx=normalise(raw.slice(0,-1));
+      if(pfx){
+        if(useT) scanFieldPrefix(R.titleIdx, pfx, tT, 50000);
+        if(useQ) scanFieldPrefix(R.qIdx, pfx, tQ);
+        if(tA) scanFieldPrefix(R.aIdx, pfx, tA);
+      }
+    } else if(/[*?\[]/.test(raw)){
+      var re=leafRegex(leaf);
+      if(re){
+        if(useT) scanFieldRegex(R.titleIdx, re, tT, 50000);
+        if(useQ) scanFieldRegex(R.qIdx, re, tQ);
+        if(tA) scanFieldRegex(R.aIdx, re, tA);
+      }
+    } else {
+      var forms=conceptForms(leaf.t);
+      for(var fi=0; fi<forms.length; fi++){
+        if(useT) scanField(R.titleIdx, forms[fi], tT, 50000);
+        if(useQ) scanField(R.qIdx, forms[fi], tQ);
+        if(tA) scanField(R.aIdx, forms[fi], tA);
+      }
     }
-    var df=0;
-    for(i=0;i<N;i++){ if(tT[i]||tQ[i]||(tA&&tA[i])) df++; }
-    if(!df) continue;
-    if(significant){ for(i=0;i<N;i++){ if(tT[i]||tQ[i]||(tA&&tA[i])) sigHave[i]++; } }
+  }
+
+  var score=new Float32Array(N), mask=new Uint8Array(N), df=0;
+  for(i=0;i<N;i++){ if(tT[i]||tQ[i]||(tA&&tA[i])) df++; }
+  if(df){
     var idf=Math.log(1+(N-df+0.5)/(df+0.5));
     for(i=0;i<N;i++){
       var tfw=W_TITLE*tT[i]+W_QUESTION*tQ[i]+(tA?tA[i]:0);
       if(!tfw) continue;
-      scores[i]+=idf*tfw*(K1+1)/(tfw+K1*(1-B+B*R.dl[i]/R.avgdl));
-      cov[i]++;
+      mask[i]=1;
+      score[i]=idf*tfw*(K1+1)/(tfw+K1*(1-B+B*R.dl[i]/R.avgdl))*boost;
     }
   }
-
-  for(var pi=0; pi<phrases.length; pi++){
-    var ph=phrases[pi];
-    var pT=new Uint16Array(N), pQ=new Uint16Array(N), pA=includeA? new Uint16Array(N):null;
-    scanField(R.titleIdx,ph,pT,50000);
-    scanField(R.qIdx,ph,pQ);
-    if(pA) scanField(R.aIdx,ph,pA);
-    var pdf=0;
-    for(i=0;i<N;i++){ if(pT[i]||pQ[i]||(pA&&pA[i])) pdf++; }
-    if(!pdf){ for(i=0;i<N;i++) blocked[i]=1; continue; }
-    var pidf=Math.log(1+(N-pdf+0.5)/(pdf+0.5));
-    for(i=0;i<N;i++){
-      var ptf=W_TITLE*pT[i]+W_QUESTION*pQ[i]+(pA?pA[i]:0);
-      if(!ptf){ blocked[i]=1; continue; }
-      scores[i]+=pidf*ptf*(K1+1)/(ptf+K1*(1-B+B*R.dl[i]/R.avgdl))*1.6;
-      cov[i]++;
-    }
-  }
-
-  if(titleTerms.length){
-    for(var wi=0; wi<titleTerms.length; wi++){
-      var wc=new Uint16Array(N), wforms=conceptForms(titleTerms[wi]);
-      for(var wf=0; wf<wforms.length; wf++) scanField(R.titleIdx,wforms[wf],wc,50000);
-      var wdf=0;
-      for(i=0;i<N;i++){ if(wc[i]) wdf++; }
-      var widf=wdf?Math.log(1+(N-wdf+0.5)/(wdf+0.5)):1;
-      for(i=0;i<N;i++){
-        if(!wc[i]){ blocked[i]=1; continue; }
-        var wtf=W_TITLE*wc[i];
-        scores[i]+=widf*wtf*(K1+1)/(wtf+K1*(1-B+B*R.dl[i]/R.avgdl));
-        cov[i]++;
-      }
-    }
-  }
-
-  var positiveCount=terms.length+phrases.length+titleTerms.length;
-  if(positiveCount===0 && clause.not && clause.not.length){
-    for(i=0;i<N;i++){ scores[i]=1; cov[i]=1; }
-    positiveCount=1;
-  }
-
-  if(clause.not && clause.not.length){
-    for(var ni=0; ni<clause.not.length; ni++){
-      var nt=clause.not[ni];
-      var nc=new Uint16Array(N), nforms=conceptForms(nt);
-      for(var nf=0; nf<nforms.length; nf++){
-        scanField(R.titleIdx,nforms[nf],nc,50000); scanField(R.qIdx,nforms[nf],nc);
-        if(includeA) scanField(R.aIdx,nforms[nf],nc);
-      }
-      for(i=0;i<N;i++){ if(nc[i]) blocked[i]=1; }
-    }
-  }
-  for(i=0;i<N;i++){ if(blocked[i]) scores[i]=0; }
-  return { scores:scores, cov:cov, blocked:blocked, count:Math.max(1,positiveCount), sigHave:sigHave, sigTotal:sigTotal };
+  var res={ mask:mask, score:score, df:df, sig:!!leaf.sig };
+  memo[key]=res;
+  return res;
 }
 
+/* Pattern leaf: literal/shape match over the normalised text. This is the
+   engine used when the index cannot find an answer. */
+function evalLeafPattern(leaf, opts, memo){
+  var key='p|'+(leaf.field||'')+'|'+leaf.k+'|'+leaf.t+'|'+(leaf.raw||'')+'|'+(leaf.slop||0)+'|'+(opts.answers?'1':'0');
+  if(memo[key]) return memo[key];
+  var N=R.docCount, i;
+  var useT=leaf.field!=='intext';
+  var useQ=leaf.field!=='title' && leaf.field!=='intext';
+  var useA=(leaf.field!=='title') && (!!opts.answers || leaf.field==='intext');
+  var tT=new Uint16Array(N), tQ=new Uint16Array(N), tA=useA?new Uint16Array(N):null;
+  var re=leafRegex(leaf);
+  if(re){
+    if(useT) scanFieldRegex(R.titleIdx, re, tT, 50000);
+    if(useQ) scanFieldRegex(R.qIdx, re, tQ);
+    if(tA) scanFieldRegex(R.aIdx, re, tA);
+  }
+  var score=new Float32Array(N), mask=new Uint8Array(N), hits=0;
+  var boost=leaf.k==='phrase'?1.35:1;
+  for(i=0;i<N;i++){
+    var tfw=W_TITLE*tT[i]+W_QUESTION*tQ[i]+(tA?tA[i]:0);
+    if(!tfw) continue;
+    mask[i]=1; hits++;
+    var norm=1+Math.log(1+R.dl[i]/R.avgdl);
+    score[i]=(tfw/norm)*3*boost;
+  }
+  var res={ mask:mask, score:score, df:hits, sig:!!leaf.sig };
+  memo[key]=res;
+  return res;
+}
+
+function evalNode(node, opts, memo){
+  var N=R.docCount, i, k;
+  if(!node) return { mask:new Uint8Array(N), score:new Float32Array(N) };
+  if(node.k==='not'){
+    var child=evalNode(node.c[0], opts, memo);
+    var inv=new Uint8Array(N);
+    for(i=0;i<N;i++) inv[i]=child.mask[i]?0:1;
+    return { mask:inv, score:new Float32Array(N) };
+  }
+  if(node.k==='and'||node.k==='or'){
+    var kids=[];
+    for(k=0;k<node.c.length;k++) kids.push(evalNode(node.c[k], opts, memo));
+    var mask=new Uint8Array(N), score=new Float32Array(N), kn=kids.length;
+    if(node.k==='and'){
+      for(i=0;i<N;i++){
+        var ok=1, sum=0;
+        for(k=0;k<kn;k++){ if(!kids[k].mask[i]){ ok=0; break; } sum+=kids[k].score[i]; }
+        if(ok){ mask[i]=1; score[i]=sum; }
+      }
+    } else {
+      for(i=0;i<N;i++){
+        var any=0, total=0;
+        for(k=0;k<kn;k++){ if(kids[k].mask[i]){ any=1; total+=kids[k].score[i]; } }
+        if(any){ mask[i]=1; score[i]=total; }
+      }
+    }
+    return { mask:mask, score:score };
+  }
+  if(node.k==='term'||node.k==='phrase'){
+    return opts.pattern ? evalLeafPattern(node, opts, memo) : evalLeafIndex(node, opts, memo);
+  }
+  return { mask:new Uint8Array(N), score:new Float32Array(N) };
+}
+
+/* Positive children as an OR, negatives kept as exclusions. Used when a
+   strict AND finds nothing: Google does the same broadening. */
+function relaxAst(ast){
+  if(!ast || ast.k!=='and') return ast;
+  var pos=[], neg=[];
+  ast.c.forEach(function(c){ if(c.k==='not') neg.push(c); else pos.push(c); });
+  if(pos.length<2) return ast;
+  return { k:'and', c:[{ k:'or', c:pos }].concat(neg) };
+}
 function selectTop(arr, K, cmp){
   if(K<=0) return [];
   var h=[];
@@ -1639,7 +2007,7 @@ function correctTerm(t){
   return best;
 }
 
-function handleSearch(p){
+function runSearch(p, mode){
   var t0=Date.now();
   if(!R.ready){ R.pending=p; post('notready',{reqId:p.reqId}); return; }
   try{
@@ -1664,28 +2032,37 @@ function handleSearch(p){
     var pf=parseFilters(filters);
     var N=R.docCount, i;
     var includeA=!!R.includeAnswers && p.searchAnswers!==false;
-    var best=new Float32Array(N), covAll=new Uint8Array(N);
-    var termCount=1, sigHave=null, sigNeed=0;
+    var pattern=mode==='pattern';
+    var out=null, relaxed=false;
 
-    if(parsed.clauses.length){
-      for(var ci=0; ci<parsed.clauses.length; ci++){
-        var res=runClause(parsed.clauses[ci], includeA);
-        termCount=Math.max(termCount,res.count);
-        if(parsed.clauses.length===1){
-          sigHave=res.sigHave;
-          sigNeed=res.sigTotal? (p.requireAll? res.sigTotal : Math.max(1,Math.ceil(res.sigTotal*0.5))) : 0;
-        }
-        for(i=0;i<N;i++){
-          if(res.scores[i]>best[i]) best[i]=res.scores[i];
-          if(res.cov[i]>covAll[i]) covAll[i]=res.cov[i];
-        }
-      }
-    } else {
-      for(i=0;i<N;i++) covAll[i]=1;
+    var cacheKey=mode+'|'+(p.q||'')+'|'+JSON.stringify(filters)+'|'+(p.sort||'')+'|'+(p.page||1)+'|'+(p.perPage||10)+'|'+(p.searchAnswers!==false)+'|'+R.docCount+'|'+R.builtAt;
+    var cached=RESULT_CACHE.get(cacheKey);
+    if(cached){
+      var hit={ reqId:p.reqId };
+      for(var ck in cached) hit[ck]=cached[ck];
+      hit.took=Date.now()-t0;
+      hit.cached=true;
+      post('results', hit);
+      return;
     }
 
-    var joined='';
-    if(parsed.clauses.length===1) joined=(parsed.clauses[0].terms||[]).join(' ');
+    if(parsed.ast){
+      /* Tier 1: titles and questions only (fast). Tier 2 adds answers when
+         the query is rare. Tier 3 broadens a strict AND that matched nothing. */
+      out=evalNode(parsed.ast, {pattern:pattern, answers:false}, Object.create(null));
+      var found=countMask(out.mask);
+      if(includeA && found<40){
+        out=evalNode(parsed.ast, {pattern:pattern, answers:true}, Object.create(null));
+        found=countMask(out.mask);
+      }
+      if(!found && parsed.ast.k==='and' && parsed.ast.c.length>1){
+        var relaxedAst=relaxAst(parsed.ast);
+        if(relaxedAst!==parsed.ast){
+          out=evalNode(relaxedAst, {pattern:pattern, answers:includeA}, Object.create(null));
+          relaxed=countMask(out.mask)>0;
+        }
+      }
+    }
 
     var instCount=new Int32Array(Math.max(1,R.instNames.length));
     var langCount=new Int32Array(Math.max(1,R.langNames.length));
@@ -1695,14 +2072,11 @@ function handleSearch(p){
     var cand=[];
 
     for(i=0;i<N;i++){
-      if(sigNeed && sigHave && sigHave[i]<sigNeed) continue;
       if(!passFilters(i,pf)) continue;
-      var s=best[i];
-      if(parsed.clauses.length){
-        if(s<=0) continue;
-        s*=0.4+0.6*Math.min(1,covAll[i]/termCount);
-        if(joined.length>2 && R.titles[i].indexOf(joined)>=0) s*=1.7;
-        best[i]=s;
+      var s=0;
+      if(out){
+        if(!out.mask[i]) continue;
+        s=out.score[i];
       }
       cand.push(i);
       instCount[R.inst[i]]++; langCount[R.lang[i]]++; sectCount[R.sect[i]]++; fiqhCount[R.fiqh[i]]++;
@@ -1710,11 +2084,12 @@ function handleSearch(p){
       if(y){ yearHist[y]=(yearHist[y]||0)+1; if(y<minY) minY=y; if(y>maxY) maxY=y; }
     }
 
+    var scoreOf=out ? out.score : null;
     var sort=p.sort||'relevance';
     var cmp;
-    if(sort==='newest') cmp=function(a,b){ return (R.year[b]-R.year[a]) || (best[b]-best[a]); };
-    else if(sort==='oldest') cmp=function(a,b){ return (R.year[a]-R.year[b]) || (best[b]-best[a]); };
-    else cmp=function(a,b){ return (best[b]-best[a]) || (R.year[b]-R.year[a]); };
+    if(sort==='newest') cmp=function(a,b){ return (R.year[b]-R.year[a]) || ((scoreOf?scoreOf[b]:0)-(scoreOf?scoreOf[a]:0)); };
+    else if(sort==='oldest') cmp=function(a,b){ return (R.year[a]-R.year[b]) || ((scoreOf?scoreOf[b]:0)-(scoreOf?scoreOf[a]:0)); };
+    else cmp=function(a,b){ return ((scoreOf?scoreOf[b]:0)-(scoreOf?scoreOf[a]:0)) || (R.year[b]-R.year[a]); };
 
     var size=Math.min(100,Math.max(5,parseInt(p.perPage,10)||10));
     var maxPage=Math.max(1,Math.ceil(cand.length/size));
@@ -1728,14 +2103,17 @@ function handleSearch(p){
 
     /* Did you mean? */
     var corrected=null;
-    if(parsed.clauses.length && cand.length<=2){
+    if(!pattern && parsed.leaves.length && cand.length<=2){
       var pieces=[], changed=false;
-      parsed.clauses[0].terms.forEach(function(t){
-        var c=inVocab(t)?null:correctTerm(t);
-        if(c && c!==t){ changed=true; pieces.push(c); }
-        else pieces.push(t);
+      parsed.leaves.forEach(function(lf){
+        if(lf.k==='term'){
+          var sug=inVocab(lf.t)?null:correctTerm(lf.t);
+          if(sug && sug!==lf.t){ changed=true; pieces.push(sug); }
+          else pieces.push(lf.raw||lf.t);
+        } else {
+          pieces.push('"'+lf.t+'"');
+        }
       });
-      parsed.clauses[0].phrases.forEach(function(t){ pieces.push('"'+t+'"'); });
       if(changed && pieces.length) corrected=pieces.join(' ');
     }
 
@@ -1745,23 +2123,23 @@ function handleSearch(p){
     topN.forEach(function(di){
       R.titles[di].split(' ').forEach(function(w){
         if(w.length<3 || STOP[w] || rel[w]) return;
-        if(best[di]<=0) return;
         rel[w]=1;
       });
     });
     related=Object.keys(rel).slice(0,8);
 
     function facet(names, counts){
-      var out=[];
-      for(var j=0;j<names.length;j++){ if(counts[j]) out.push({name:names[j]||'Unknown', count:counts[j]}); }
-      out.sort(function(a,b){ return b.count-a.count; });
-      return out.slice(0,14);
+      var outF=[];
+      for(var j=0;j<names.length;j++){ if(counts[j]) outF.push({name:names[j]||'Unknown', count:counts[j]}); }
+      outF.sort(function(a,b){ return b.count-a.count; });
+      return outF.slice(0,14);
     }
 
-    post('results',{
-      reqId:p.reqId, total:cand.length, page:page, perPage:size, ids:ids,
-      took:Date.now()-t0, corrected:corrected, related:related,
-      partial:!includeA,
+    var payload={
+      total:cand.length, page:page, perPage:size, ids:ids,
+      corrected:corrected, related:related,
+      partial:!includeA, mode:pattern?'pattern':'index', relaxed:relaxed,
+      parseError:parsed.error||'',
       facets:{
         inst:facet(R.instNames,instCount),
         lang:facet(R.langNames,langCount),
@@ -1769,12 +2147,18 @@ function handleSearch(p){
         fiqh:facet(R.fiqhNames,fiqhCount),
         years:{min:minY===9999?0:minY, max:maxY, hist:yearHist}
       }
-    });
+    };
+    if(RESULT_CACHE.size>=24) RESULT_CACHE.clear();
+    RESULT_CACHE.set(cacheKey, payload);
+    var reply={ reqId:p.reqId, took:Date.now()-t0 };
+    for(var pk in payload) reply[pk]=payload[pk];
+    post('results', reply);
   }catch(err){
     post('error',{ message:'Search failed: '+(err&&err.message||err) });
   }
 }
 
+function handleSearch(p){ runSearch(p, 'index'); }
 function handleSuggest(p){
   var q=normalise(p.q||'');
   var items=[];
@@ -1846,7 +2230,7 @@ self.onmessage=function(e){
   var d=e.data||{};
   if(d.type==='init') buildIndex(d.includeAnswers!==false);
   else if(d.type==='rebuild') buildIndex(d.includeAnswers!==false);
-  else if(d.type==='search') handleSearch(d);
+  else if(d.type==='search') runSearch(d, d.mode==='pattern' ? 'pattern' : 'index');
   else if(d.type==='suggest') handleSuggest(d);
   else if(d.type==='similar') handleSimilar(d);
   else if(d.type==='random'){
@@ -2062,7 +2446,7 @@ var S={
   results:null, resultsQuery:'', searchSeq:0, searching:false, prevIds:[],
   currentDoc:null, filterOpen:false, importJob:null, storage:null, workerDead:false,
   savedTab:'saved', savedQuery:'', savedDocsCache:[], libQuery:'', libLang:'',
-  askSeq:0, askAbort:null, readerHighlight:true
+  askSeq:0, askAbort:null, readerHighlight:true, searchMode:'index', lastGoogle:null, lastIndexTotal:0
 };
 function emptyFilters(){ return {inst:[],lang:[],sect:[],fiqh:[],cat:[],from:'',to:'',format:'',ds:[]}; }
 function hasFilters(f){ return !!(f.inst.length||f.lang.length||f.sect.length||f.fiqh.length||(f.cat&&f.cat.length)||f.from||f.to||f.format||f.ds.length); }
@@ -2131,7 +2515,7 @@ function callWorker(msg,timeoutMs){
     if(timeoutMs) setTimeout(function(){ if(pending.has(id)){ pending.delete(id); res({type:'error',message:'timeout'}); } }, timeoutMs);
   });
 }
-function workerSearch(payload){ return callWorker(Object.assign({type:'search'},payload), 20000); }
+function workerSearch(payload){ return callWorker(Object.assign({type:'search'},payload), payload && payload.mode==='pattern' ? 45000 : 20000); }
 function workerSuggest(q){ return callWorker({type:'suggest',q:q}, 4000); }
 function workerSimilar(docUid,limit){ return callWorker({type:'similar',uid:docUid,limit:limit||5}, 8000); }
 
@@ -2161,11 +2545,13 @@ function filtersFromParams(params){
   f.from=params.get('from')||''; f.to=params.get('to')||''; f.format=params.get('format')||'';
   return f;
 }
-function searchURL(q,f,sort,page){
+function searchURL(q,f,sort,page,mode){
   var params=new URLSearchParams();
   filtersToParams(f||emptyFilters(),params);
   if(sort&&sort!=='relevance') params.set('sort',sort);
   if(page&&page>1) params.set('page',String(page));
+  var m=mode||(S&&S.searchMode)||'index';
+  if(m==='pattern') params.set('mode','pattern');
   var qs=params.toString();
   return '#/search/'+encodeURIComponent(q||'')+(qs?'?'+qs:'');
 }
@@ -2194,6 +2580,7 @@ function renderRoute(){
   if(r.name==='home') renderHome(view);
   else if(r.name==='search'){
     S.query=r.q||''; S.filters=filtersFromParams(r.params); S.sort=r.params.get('sort')||'relevance';
+    S.searchMode=r.params.get('mode')==='pattern'?'pattern':'index';
     S.page=clamp(parseInt(r.params.get('page'),10)||1,1,100000);
     renderResults(view);
   }
@@ -2234,8 +2621,14 @@ function openMoreSheet(){
     '<div class="dlg-body">'+
       '<div class="setrow" style="padding-top:2px"><div class="t"><b>Theme</b></div>'+
         '<div class="seg">'+['light','dark','system'].map(function(m){ return '<button type="button" data-act="theme" data-mode="'+m+'" data-theme-btn="'+m+'" class="'+(s.theme===m?'on':'')+'">'+esc(m[0].toUpperCase()+m.slice(1))+'</button>'; }).join('')+'</div></div>'+
+      '<div class="setrow"><div class="t"><b>Search engine</b><span>'+(S.searchMode==='pattern'?'Pattern: phrases, partial words and wildcards':'Index: whole words and synonyms (fastest)')+'</span></div>'+
+        '<div class="seg">'+
+          '<button type="button" data-act="engine" data-mode="index" class="'+(S.searchMode!=='pattern'?'on':'')+'">Index</button>'+
+          '<button type="button" data-act="engine" data-mode="pattern" class="'+(S.searchMode==='pattern'?'on':'')+'">Pattern</button>'+
+        '</div></div>'+
       '<div class="sheet-list">'+
         '<button type="button" class="sheet-row" data-act="advanced">'+icon('sliders')+'<span>Advanced search</span></button>'+
+        '<button type="button" class="sheet-row" data-act="syntax-help">'+icon('keyboard')+'<span>Search operators</span><span class="sub">* OR " " -x</span></button>'+
         '<button type="button" class="sheet-row" data-act="random">'+icon('spark')+'<span>Surprise me (Random fatwa)</span></button>'+
         '<a class="sheet-row" href="#/stats" data-act="nav" data-to="stats">'+icon('stats')+'<span>Library statistics</span><span class="sub">'+nf(S.docs)+' records</span></a>'+
         '<button type="button" class="sheet-row" data-act="settings">'+icon('settings')+'<span>Settings &amp; data backup</span></button>'+
@@ -2710,7 +3103,7 @@ function buildGoogleFatwaQuery(rawQuery, uiFilters){
 
   /* Extract original-script phrases, words, title, exclusions while dropping app-only operators. */
   var phrases=[], rawWords=[], notWords=[], titleWords=[], seenNorm={};
-  var opRe=/^-?(?:inst|institution|site|collection|lang|language|sect|fiqh|madhab|after|since|before|until|upto|category|cat|title|is):(?:"[^"]*"|“[^”]*”|\S+)$/i;
+  var opRe=/^-?(?:inst|institution|site|collection|in|daftar|lang|language|sect|fiqh|madhab|madhhab|after|since|from|before|until|upto|to|year|years|category|cat|topic|title|intitle|subject|intext|answer|body|is):(?:"[^"]*"|"[^"]*"|\S+)$/i;
   var stripped=raw.replace(/"([^"]+)"|“([^”]+)”/g,function(m,a,b){
     var ph=gCleanWord(a||b||'');
     if(ph && !opRe.test(m)) phrases.push(ph);
@@ -2873,6 +3266,10 @@ function renderResults(view){
       '<div class="results-toolbar">'+
         '<div class="res-meta" id="res-meta">Searching…</div>'+
         '<div class="toolbar-right">'+
+          '<div class="seg engine-seg" role="radiogroup" aria-label="Search engine">'+
+            '<button type="button" role="radio" aria-checked="'+(S.searchMode!=='pattern')+'" data-act="engine" data-mode="index" class="'+(S.searchMode!=='pattern'?'on':'')+'" title="Index search — whole words, synonyms, fastest">'+icon('search')+' Index</button>'+
+            '<button type="button" role="radio" aria-checked="'+(S.searchMode==='pattern')+'" data-act="engine" data-mode="pattern" class="'+(S.searchMode==='pattern'?'on':'')+'" title="Pattern search — phrases, wildcards and partial words">'+icon('spark')+' Pattern</button>'+
+          '</div>'+
           '<button class="btn btn-sm filters-toggle" data-act="toggle-filters">'+icon('filter')+' Filters'+(hasFilters(f)?' ('+countFilters(f)+')':'')+'</button>'+
           '<button type="button" id="tb-google" class="icon-btn gsearch-btn online-only" data-act="google-search" title="Search on Google" aria-label="Search on Google" hidden>'+googleMark()+'</button>'+
           '<button class="icon-btn'+(S.settings.compact?' on':'')+'" data-act="toggle-compact" title="Toggle compact view" aria-label="Toggle compact view" style="width:34px;height:34px">'+icon('density')+'</button>'+
@@ -2884,9 +3281,11 @@ function renderResults(view){
           '</select>'+
         '</div>'+
       '</div>'+
+      '<div id="engine-note" class="engine-note" hidden></div>'+
       '<div class="applied" id="applied">'+appliedHTML()+'</div>'+
       '<div id="ask-banner" hidden></div>'+
       '<div class="dym" id="dym" hidden></div>'+
+      '<div id="smart-fallback" hidden></div>'+
       '<div id="result-list" class="result-list"></div>'+
       '<div id="google-fallback" class="online-only" hidden></div>'+
       '<div id="no-results" hidden></div>'+
@@ -2921,7 +3320,7 @@ function appliedHTML(){
   if(f.from) out.push('<button class="chip on" data-act="remove-filter" data-kind="from">After '+esc(f.from)+'<span class="x">×</span></button>');
   if(f.to) out.push('<button class="chip on" data-act="remove-filter" data-kind="to">Before '+esc(f.to)+'<span class="x">×</span></button>');
   if(f.format) out.push('<button class="chip on" data-act="remove-filter" data-kind="format">'+esc(formatLabel(f.format))+'<span class="x">×</span></button>');
-  var ops=String(S.query||'').match(/(?:^|\s)-?(?:inst|institution|site|lang|language|sect|fiqh|cat|category|title|after|since|before|until|upto|is):(?:"[^"]*"|\S+)/gi)||[];
+  var ops=String(S.query||'').match(/(?:^|\s)-?(?:inst|institution|site|collection|in|daftar|lang|language|sect|fiqh|madhab|madhhab|cat|category|topic|title|intitle|subject|intext|answer|body|after|since|from|before|until|upto|to|year|years|is):(?:"[^"]*"|\S+)/gi)||[];
   ops.forEach(function(op){
     var tok=op.trim();
     if(!tok) return;
@@ -3004,7 +3403,7 @@ async function executeSearch(){
   var list=$('#result-list');
   if(list && !list.children.length) list.innerHTML=skeletonHTML();
   var res=await workerSearch({
-    q:S.query, filters:S.filters, sort:S.sort, page:S.page,
+    q:S.query, filters:S.filters, sort:S.sort, page:S.page, mode:S.searchMode,
     perPage:S.settings.pageSize, searchAnswers:S.settings.answers!==false
   });
   if(seq!==S.searchSeq) return;
@@ -3018,10 +3417,13 @@ async function executeSearch(){
     return;
   }
   S.results=res; S.facets=res.facets;
+  if(S.searchMode!=='pattern') S.lastIndexTotal=res.total;
   S.filters.ds=(S.filters.ds||[]);
   renderFacets();
   renderResMeta(res);
+  renderEngineNote(res);
   renderDym(res);
+  renderSmartFallback(res);
   renderRelated(res);
   var docs=await idbGetMany('docs',res.ids);
   if(seq!==S.searchSeq) return;
@@ -3058,9 +3460,10 @@ function skeletonHTML(){
 }
 function renderResMeta(res){
   var el=$('#res-meta'); if(!el) return;
-  var took=(res.took/1000).toFixed(res.took<100?2:1);
+  var took=res.took<1000?(Math.max(1,Math.round(res.took))+' ms'):((res.took/1000).toFixed(res.took<10000?1:0)+' s');
   var scope=S.settings.answers!==false?'questions and answers':'questions';
-  el.innerHTML='About <b>'+nf(res.total)+'</b> '+(res.total===1?'result':'results')+' ('+took+' seconds) · searching '+esc(scope)+' · '+nf(S.docs)+' documents';
+  var engine=res.mode==='pattern'?' · pattern engine':'';
+  el.innerHTML='About <b>'+nf(res.total)+'</b> '+(res.total===1?'result':'results')+' ('+took+') · searching '+esc(scope)+' · '+nf(S.docs)+' documents'+esc(engine);
   var ab=$('#ask-banner');
   if(ab){
     if(S.query && S.query.trim().length>=3 && res.total>0 && S.page===1){
@@ -3070,6 +3473,81 @@ function renderResMeta(res){
     } else { ab.hidden=true; ab.innerHTML=''; }
   }
   updateGoogleSearchUI(res);
+}
+/* Engine banner: parse warnings and the "broadened" notice. */
+function renderEngineNote(res){
+  var el=$('#engine-note'); if(!el) return;
+  var html='';
+  if(res.parseError){
+    html+='<span class="en-warn">'+icon('alert')+' '+esc(res.parseError)+'</span>';
+  }
+  if(res.relaxed){
+    html+='<span>'+icon('info')+' No record contained every word, so closely related records are shown. Use <kbd>+word</kbd> to force a word.</span>';
+  }
+  if(S.searchMode==='pattern'){
+    html+='<span>'+icon('spark')+' Pattern engine — matches phrases, partial words, wildcards and synonyms anywhere in the text.</span>';
+  }
+  el.innerHTML=html;
+  el.hidden=!html;
+}
+/* When one engine finds little or nothing, offer the other one. */
+function renderSmartFallback(res){
+  var el=$('#smart-fallback'); if(!el) return;
+  var q=String(S.query||'').trim();
+  if(!q || S.page!==1){ el.hidden=true; el.innerHTML=''; return; }
+
+  if(res.mode==='pattern'){
+    if(res.total>0 || !S.lastIndexTotal || hasFilters(S.filters)){ el.hidden=true; el.innerHTML=''; return; }
+    el.hidden=false; el.className='smart-card';
+    el.innerHTML=
+      '<div class="sc-head"><span class="sc-ic">'+icon('search')+'</span><div class="sc-txt">'+
+        '<b>Pattern search found nothing — the index found '+plural(S.lastIndexTotal,'record')+'</b>'+
+        '<span>Pattern matching is literal. Switch back to the index to use complete words and synonyms.</span>'+
+      '</div></div>'+
+      '<div class="sc-acts">'+
+        '<button type="button" class="btn btn-sm btn-primary" data-act="engine" data-mode="index">'+icon('search')+' Back to index search</button>'+
+        '<button type="button" class="btn btn-sm" data-act="syntax-help">'+icon('keyboard')+' Operators</button>'+
+      '</div>';
+    return;
+  }
+
+  if(res.total>3 || hasFilters(S.filters)){ el.hidden=true; el.innerHTML=''; return; }
+
+  var parsed=parseQuery(q);
+  var words=q.split(/\s+/).filter(Boolean);
+  var suggestions=[];
+  if(words.length>1){
+    suggestions.push({q:'"'+q+'"', label:'Exact phrase'});
+    suggestions.push({q:'"'+q+'"~5', label:'Words within 5'});
+  }
+  var lastWord=words[words.length-1]||'';
+  if(lastWord.length>2){
+    var stem=lastWord.replace(/[*?\[]+$/,'');
+    suggestions.push({q:words.slice(0,-1).concat(stem+'*').join(' '), label:'Partial “'+stem+'*”'});
+  }
+  if(parsed.leaves.length>1){
+    var anyWords=parsed.leaves.map(function(l){ return l.raw||l.t; }).filter(Boolean).slice(0,4);
+    if(anyWords.length>1) suggestions.push({q:'('+anyWords.join(' OR ')+')', label:'Any word'});
+  }
+  var preview=parsed.leaves.map(function(l){ return l.raw||l.t; }).join(' ') || q;
+  var why=res.total===0
+    ? 'The index searches complete words and their Arabic/Urdu/English synonyms. It found nothing for this wording.'
+    : 'The index found only '+plural(res.total,'close record')+'. A wider pattern can reach partial words and different spacing.';
+  el.hidden=false;
+  el.className='smart-card';
+  el.innerHTML=
+    '<div class="sc-head"><span class="sc-ic">'+icon('spark')+'</span><div class="sc-txt">'+
+      '<b>'+(res.total===0?'Try the intelligent pattern search':'Widen this with pattern search')+'</b>'+
+      '<span>'+esc(why)+'</span>'+
+    '</div></div>'+
+    '<code class="sc-q" dir="auto">'+esc(preview)+'</code>'+
+    '<div class="sc-acts">'+
+      '<button type="button" class="btn btn-sm btn-primary" data-act="engine" data-mode="pattern">'+icon('spark')+' Run pattern search</button>'+
+      suggestions.slice(0,3).map(function(s){
+        return '<button type="button" class="btn btn-sm sc-sug" data-act="run-query" data-q="'+esc(s.q)+'">'+esc(s.label)+'</button>';
+      }).join('')+
+      '<button type="button" class="btn btn-sm" data-act="syntax-help">'+icon('keyboard')+' Operators</button>'+
+    '</div>';
 }
 function renderDym(res){
   var el=$('#dym'); if(!el) return;
@@ -3097,10 +3575,12 @@ function noResultsHTML(){
   });
   var missingCTA=missingCat?'<div class="cta-card"><div class="grow"><b>“'+esc(missingCat.short||missingCat.name)+'” is not installed yet</b><span>'+nf(missingCat.count)+' records ('+bytes(missingCat.bytes)+') are available to download into this browser.</span></div><button type="button" class="btn btn-primary" data-act="ds-add" data-id="'+esc(missingCat.id)+'">'+icon('download')+' Add to library</button></div>':'';
   return '<div class="nores"><h2>No results'+(q?' for “'+esc(q)+'”':'')+'</h2>'+missingCTA+
-    '<p>Try fewer or more general words, or turn off a filter. Search works across Urdu, Arabic and English, and ignores diacritics.</p>'+
+    '<p>Try fewer or more general words, switch to the pattern engine, or turn off a filter. Search works across Urdu, Arabic and English, and ignores diacritics.</p>'+
     '<div class="tip"><b>Search tips</b><ul>'+
       '<li>Use quotes for an exact phrase: <kbd>“زکوٰۃ کا حکم”</kbd></li>'+
+      '<li>Match a partial word with a star: <kbd>زکو*</kbd></li>'+
       '<li>Exclude a word with a minus: <kbd>-tax</kbd></li>'+
+      '<li>Group alternatives: <kbd>(نماز OR روزہ) کا حکم</kbd></li>'+
       '<li>Filter by source, title or category: <kbd>inst:deoband</kbd>, <kbd>title:zakat</kbd>, <kbd>cat:prayer</kbd>, <kbd>lang:ur</kbd></li>'+
       '<li>Limit by year or format: <kbd>after:2015</kbd>, <kbd>before:2020</kbd>, <kbd>is:pdf</kbd></li>'+
       (hasFilters(S.filters)?'<li><button class="btn btn-sm" data-act="clear-filters">Clear all filters</button></li>':'')+
@@ -3108,8 +3588,12 @@ function noResultsHTML(){
 }
 function queryContext(){
   var parsed=parseQuery(S.query||'');
-  var clause=parsed.clauses[0]||{terms:[],phrases:[],title:[]};
-  return { terms:(clause.terms||[]).concat(clause.title||[]), phrases:clause.phrases||[] };
+  var terms=[], phrases=[];
+  (parsed.leaves||[]).forEach(function(l){
+    if(l.k==='phrase') phrases.push(l.t);
+    else if(l.field!=='intext') terms.push(l.t);
+  });
+  return { terms:terms, phrases:phrases };
 }
 
 /* ---------- snippet + highlight ---------- */
@@ -4325,17 +4809,101 @@ function settingsDialog(){
 function advancedDialog(){
   openDialog(dialogHead('Advanced search')+
     '<form id="adv-form"><div class="dlg-body">'+
-      '<div class="field"><label for="adv-all">All of these words</label><input id="adv-all" name="all" placeholder="e.g. زکوٰۃ ٹیکس"></div>'+
+      '<div class="field"><label for="adv-all">All of these words <span style="font-weight:400;color:var(--text-3)">(implicit AND)</span></label><input id="adv-all" name="all" placeholder="e.g. زکوٰۃ ٹیکس"></div>'+
       '<div class="field"><label for="adv-phrase">This exact phrase</label><input id="adv-phrase" name="phrase" placeholder="e.g. نکاح کی شرائط"></div>'+
-      '<div class="frow"><div class="field"><label for="adv-any">Any of these words</label><input id="adv-any" name="any" placeholder="زکوٰۃ، صدقہ"></div>'+
+      '<div class="frow"><div class="field"><label for="adv-any">Any of these words <span style="font-weight:400;color:var(--text-3)">(OR)</span></label><input id="adv-any" name="any" placeholder="زکوٰۃ، صدقہ"></div>'+
         '<div class="field"><label for="adv-none">None of these words</label><input id="adv-none" name="none" placeholder="tax, bank"></div></div>'+
-      '<div class="frow"><div class="field"><label for="adv-inst">Institution</label><input id="adv-inst" name="inst" placeholder="e.g. Deoband"></div>'+
-        '<div class="field"><label for="adv-lang">Language</label><select id="adv-lang" name="lang"><option value="">Any</option><option value="ur">Urdu</option><option value="en">English</option></select></div></div>'+
+      '<div class="frow"><div class="field"><label for="adv-prox">Near this phrase <span style="font-weight:400;color:var(--text-3)">(within N words)</span></label><input id="adv-prox" name="prox" placeholder="e.g. کرسی نماز"></div>'+
+        '<div class="field"><label for="adv-within">Words apart</label><input id="adv-within" name="within" type="number" min="1" max="10" value="5"></div></div>'+
+      '<div class="frow"><div class="field"><label for="adv-title">Words in the title</label><input id="adv-title" name="title" placeholder="e.g. زکوٰۃ"></div>'+
+        '<div class="field"><label for="adv-intitle-only">Title only</label><select id="adv-intitle-only" name="titleonly"><option value="">No — title and text</option><option value="1">Yes — title must contain it</option></select></div></div>'+
+      '<div class="frow"><div class="field"><label for="adv-inst">Institution / site</label><input id="adv-inst" name="inst" placeholder="e.g. Deoband"></div>'+
+        '<div class="field"><label for="adv-lang">Language</label><select id="adv-lang" name="lang"><option value="">Any</option><option value="ur">Urdu</option><option value="en">English</option><option value="ar">Arabic</option><option value="fr">French</option><option value="id">Indonesian</option><option value="tr">Turkish</option></select></div></div>'+
+      '<div class="frow"><div class="field"><label for="adv-fiqh">School of law</label><select id="adv-fiqh" name="fiqh"><option value="">Any</option><option value="Hanafi">Hanafi</option><option value="Shafi\'i">Shafi\'i</option><option value="Maliki">Maliki</option><option value="Hanbali">Hanbali</option><option value="Multi">Multi-madhab</option></select></div>'+
+        '<div class="field"><label for="adv-format">Format</label><select id="adv-format" name="format"><option value="">Any</option><option value="text">Text answer</option><option value="pdf">PDF answer</option><option value="img">Image answer</option></select></div></div>'+
       '<div class="frow"><div class="field"><label for="adv-from">Year from</label><input id="adv-from" name="from" type="number" min="1900" max="2100" placeholder="1990"></div>'+
         '<div class="field"><label for="adv-to">Year to</label><input id="adv-to" name="to" type="number" min="1900" max="2100" placeholder="2026"></div></div>'+
-      '<div class="field"><label for="adv-format">Format</label><select id="adv-format" name="format"><option value="">Any</option><option value="text">Text answer</option><option value="pdf">PDF answer</option><option value="img">Image answer</option></select></div>'+
-      '<p class="legend" style="margin-top:4px">Tip: you can type operators straight into the search box: <b>"exact phrase"</b>, <b>-word</b>, <b>inst:deoband</b>, <b>lang:ur</b>, <b>after:2010</b>, <b>is:pdf</b>.</p>'+
+      '<div class="field"><label for="adv-engine">Engine</label><select id="adv-engine" name="engine">'+
+        '<option value="index"'+((S.searchMode!=='pattern')?' selected':'')+'>Index — whole words, synonyms, fastest</option>'+
+        '<option value="pattern"'+((S.searchMode==='pattern')?' selected':'')+'>Pattern — phrases, partial words, wildcards</option>'+
+      '</select></div>'+
+      '<div class="adv-preview" id="adv-preview" aria-live="polite"></div>'+
+      '<p class="legend" style="margin-top:6px">Operators work directly in the search box: <b>"exact phrase"</b>, <b>"a b"~5</b>, <b>a OR b</b>, <b>-word</b>, <b>+must</b>, <b>(group)</b>, <b>word*</b>, <b>te?t</b>, <b>title:x</b>, <b>intext:x</b>, <b>inst:deoband</b>, <b>lang:ur</b>, <b>after:2010</b>, <b>year:2010..2015</b>, <b>is:pdf</b>. <button type="button" class="btn btn-sm" data-act="syntax-help" style="height:26px;padding:0 10px">Full syntax</button></p>'+
     '</div><div class="dlg-foot"><button type="button" class="btn" data-act="close-dialog">Cancel</button><button type="submit" class="btn btn-primary">'+icon('search')+' Search</button></div></form>');
+  var form=$('#adv-form');
+  if(form) form.addEventListener('input',updateAdvPreview);
+  updateAdvPreview();
+}
+/* Live preview of the query the dialog will run. */
+function advBuildQuery(){
+  var form=$('#adv-form'); if(!form) return '';
+  var fd=new FormData(form);
+  var parts=[];
+  var all=(fd.get('all')||'').trim(), phrase=(fd.get('phrase')||'').trim();
+  var any=(fd.get('any')||'').trim(), none=(fd.get('none')||'').trim();
+  var prox=(fd.get('prox')||'').trim(), within=parseInt(fd.get('within'),10)||5;
+  var title=(fd.get('title')||'').trim(), titleOnly=fd.get('titleonly')==='1';
+  if(all) parts.push(all);
+  if(phrase) parts.push('"'+phrase+'"');
+  if(prox) parts.push('"'+prox+'"~'+clamp(within,1,10));
+  if(any){
+    var alts=any.split(/[,\u060C]/).map(function(x){return x.trim();}).filter(Boolean);
+    if(alts.length>1) parts.push('('+alts.join(' OR ')+')');
+    else if(alts.length) parts.push(alts[0]);
+  }
+  if(none){
+    none.split(/[,\u060C]/).forEach(function(w){ w=w.trim(); if(w) parts.push('-'+w); });
+  }
+  if(title) parts.push(titleOnly ? 'title:('+title+')' : 'title:'+title);
+  return parts.join(' ').replace(/\s+/g,' ').trim();
+}
+function updateAdvPreview(){
+  var el=$('#adv-preview'); if(!el) return;
+  var q=advBuildQuery();
+  var parsed=parseQuery(q);
+  var preview='';
+  if(parsed.error) preview+='<span class="en-warn">'+esc(parsed.error)+'</span>';
+  preview+='<b>Query</b> <code>'+esc(q||'—')+'</code>';
+  var internal=(parsed.leaves||[]).map(function(l){ return (l.field?l.field+':':'')+(l.raw||l.t); }).join(' ');
+  if(internal) preview+='<span class="adv-int">Matched as: '+esc(internal)+'</span>';
+  el.innerHTML=preview;
+}
+function searchSyntaxDialog(){
+  var rows=[
+    ['word1 word2','Both words must appear (implicit AND)'],
+    ['"exact phrase"','Words adjacent and in that order'],
+    ['"a b"~5','Words within five positions of each other'],
+    ['a OR b  ·  a | b','Either side matches'],
+    ['a AND b  ·  a & b','Explicit intersection'],
+    ['-word  ·  NOT word','Exclude a word or phrase'],
+    ['( ... )','Group and nest any expression'],
+    ['+word','Keep this word even when results are broadened'],
+    ['~word','Force synonym expansion'],
+    ['word*','Any run of characters after the stem'],
+    ['te?t  ·  w\'d','One character / one optional character'],
+    ['[abc] {n,m}','Character class and repetition'],
+    ['a/b','Alternative spellings of one word'],
+    ['title:x  ·  intext:x','Title only / answer text only'],
+    ['inst:x  ·  site:x','Institution or website'],
+    ['lang:ur  ·  sect:deobandi','Language and school filters'],
+    ['cat:zakat  ·  fiqh:hanafi','Category and school of law'],
+    ['after:2015  ·  before:2020','Publication year range'],
+    ['year:2010..2015','Exact year or range'],
+    ['is:pdf  ·  is:image  ·  is:text','Answer format']
+  ];
+  openDialog(dialogHead('Search operators')+
+    '<div class="dlg-body">'+
+      '<p class="legend" style="margin-bottom:12px">Both engines understand these operators. <b>Index</b> matches whole words and their Arabic/Urdu/English synonyms; <b>Pattern</b> matches phrases, partial words and wildcards.</p>'+
+      '<div class="klist">'+rows.map(function(r){
+        return '<div class="krow"><span>'+esc(r[1])+'</span><code class="kcode" dir="auto">'+esc(r[0])+'</code></div>';
+      }).join('')+'</div>'+
+      '<div class="chips" style="margin-top:14px">'+
+        '<button type="button" class="chip" data-act="run-query" data-q="\u0632\u06a9\u0648*">'+esc('زکو*')+'</button>'+
+        '<button type="button" class="chip" data-act="run-query" data-q="(\u0646\u0645\u0627\u0632 OR \u0631\u0648\u0632\u06c1)">'+esc('(نماز OR روزہ)')+'</button>'+
+        '<button type="button" class="chip" data-act="run-query" data-q="\"\u0646\u0645\u0627\u0632 \u0645\u06cc\u06ba \u0642\u0639\u062f\u06c1\"~5">'+esc('"نماز میں قعدہ"~5')+'</button>'+
+      '</div>'+
+    '</div>'+
+    '<div class="dlg-foot"><button class="btn btn-primary" data-act="close-dialog">Done</button></div>');
 }
 function shortcutsDialog(){
   var rows=[['/ or Ctrl+K','Focus the search box'],['Enter','Search'],['↓ / ↑','Move through suggestions'],['Esc','Close suggestions or dialog'],
@@ -5420,6 +5988,24 @@ document.addEventListener('click',async function(e){
       }
       case 'ask-from-search':
         location.hash='#/ask?q='+encodeURIComponent(S.query||''); break;
+      case 'engine': {
+        var em=el.dataset.mode==='pattern'?'pattern':'index';
+        if(S.searchMode!==em){
+          S.searchMode=em;
+          toast(em==='pattern'?'Pattern engine — literal shapes, wildcards and phrases.':'Index engine — whole words and synonyms.');
+        }
+        $$('[data-act="engine"]').forEach(function(b){ b.classList.toggle('on', b.dataset.mode===em); b.setAttribute('aria-checked', String(b.dataset.mode===em)); });
+        closeDialog();
+        if(S.route.name==='search') location.hash=searchURL(S.query,S.filters,S.sort,1,em);
+        break;
+      }
+      case 'run-query': {
+        var rq=el.dataset.q||'';
+        if(!rq) break;
+        location.hash=searchURL(rq,S.filters,S.sort,1,'pattern');
+        break;
+      }
+      case 'syntax-help': e.preventDefault(); searchSyntaxDialog(); break;
       case 'google-search': {
         var gq=S.lastGoogle||buildGoogleFatwaQuery(S.query, S.filters);
         if(gq&&gq.url) window.open(gq.url,'_blank','noopener,noreferrer');
@@ -5661,20 +6247,17 @@ document.addEventListener('submit',function(e){
   if(e.target.id!=='adv-form') return;
   e.preventDefault();
   var fd=new FormData(e.target);
-  var parts=[];
-  var all=(fd.get('all')||'').trim(), phrase=(fd.get('phrase')||'').trim(), any=(fd.get('any')||'').trim(), none=(fd.get('none')||'').trim();
-  if(all) parts.push(all);
-  if(phrase) parts.push('"'+phrase+'"');
-  if(any){ var alts=any.split(/[,\u060C]/).map(function(x){return x.trim();}).filter(Boolean); if(alts.length>1) parts.push(alts.join(' OR ')); else if(alts.length) parts.push(alts[0]); }
-  if(none) none.split(/[,\u060C]/).forEach(function(w){ w=w.trim(); if(w) parts.push('-'+w); });
+  var q=advBuildQuery();
   var f=emptyFilters();
   if(fd.get('inst')) f.inst=[String(fd.get('inst'))];
   if(fd.get('lang')) f.lang=[String(fd.get('lang'))];
+  if(fd.get('fiqh')) f.fiqh=[String(fd.get('fiqh'))];
   if(fd.get('from')) f.from=String(fd.get('from'));
   if(fd.get('to')) f.to=String(fd.get('to'));
   if(fd.get('format')) f.format=String(fd.get('format'));
+  var mode=fd.get('engine')==='pattern'?'pattern':'index';
   closeDialog();
-  location.hash=searchURL(parts.join(' '),f,'relevance',1);
+  location.hash=searchURL(q,f,'relevance',1,mode);
 });
 
 /* ---------- keyboard ---------- */
