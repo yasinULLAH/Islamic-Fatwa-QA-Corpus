@@ -2482,13 +2482,13 @@ function aiError(j,res){
 }
 var PUTER_SRC='https://js.puter.com/v2/';
 function loadPuter(){
-  if(window.puter&&window.puter.ai) return Promise.resolve(window.puter);
+  if(window.puter&&window.puter.ai){ try{ window.puter.quiet=true; }catch(e){} return Promise.resolve(window.puter); }
   if(window.__puterLoad) return window.__puterLoad;
   window.__puterLoad=new Promise(function(resolve,reject){
     var s=document.createElement('script');
     s.src=PUTER_SRC; s.async=true;
     s.onload=function(){
-      if(window.puter&&window.puter.ai) resolve(window.puter);
+      if(window.puter&&window.puter.ai){ try{ window.puter.quiet=true; }catch(e){} resolve(window.puter); }
       else { window.__puterLoad=null; reject(new Error('Puter.js loaded but its AI API is unavailable.')); }
     };
     s.onerror=function(){ window.__puterLoad=null; reject(new Error('Could not load Puter.js. Check your internet connection and serve the app over http(s), not file://.')); };
