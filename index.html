@@ -87,13 +87,14 @@ html[data-theme="dark"]{
   --shadow-3:0 16px 40px rgba(0,0,0,.65);
   --ring:0 0 0 3px rgba(45,212,167,.28);
 }
-*,*::before,*::after{box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
 body{
   margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
   font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  min-height:100vh;display:flex;flex-direction:column;overflow-x:clip;
+  min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-x:clip;
 }
+a,button,label,summary,select,input{touch-action:manipulation}
 body.no-scroll{overflow:hidden}
 h1,h2,h3,h4,p,figure,blockquote{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -287,6 +288,7 @@ mark{background:var(--mark);color:var(--mark-text);border-radius:3px;padding:0 1
 .select{height:34px;border:1px solid var(--line);border-radius:99px;background:var(--surface);padding:0 30px 0 12px;font-size:13px;font-weight:600;cursor:pointer;
   appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%2380868b' stroke-width='1.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
 .applied{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.applied:empty{display:none}
 .result-list{display:flex;flex-direction:column}
 .result{padding:18px 0;border-bottom:1px solid var(--line-soft);animation:fade .22s ease both;min-width:0}
 .result:first-child{padding-top:6px}
@@ -479,36 +481,61 @@ mark{background:var(--mark);color:var(--mark-text);border-radius:3px;padding:0 1
 @media (max-width:1000px){
   .home-grid{grid-template-columns:1fr}
   .search-body{grid-template-columns:1fr;gap:0}
-  .filters{position:static;display:none;margin-bottom:18px;border:1px solid var(--line-soft);border-radius:14px;padding:12px 16px;background:var(--surface)}
+  .filters{
+    position:fixed;left:0;right:0;bottom:0;top:auto;z-index:130;
+    display:none;max-height:84vh;max-height:84dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    margin:0;border:0;border-top:1px solid var(--line-soft);border-radius:22px 22px 0 0;
+    padding:8px 18px calc(18px + env(safe-area-inset-bottom));
+    background:var(--surface);box-shadow:var(--shadow-3);
+    animation:sheetUp .22s cubic-bezier(.2,.8,.2,1) both;
+  }
   .filters.open{display:block}
+  .filters-handle{display:block}
+  .filters-apply{display:flex}
   .filters-toggle{display:inline-flex}
-  .filters-head h2{font-size:12px}
+  .filters-head h2{font-size:13px}
 }
 @media (max-width:760px){
-  .wrap,.wrap-narrow{width:calc(100% - 28px)}
-  .appbar-in{height:60px;gap:8px}
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  .wrap,.wrap-narrow{width:calc(100% - 24px)}
+  .appbar-in{height:58px;gap:8px}
   .brand-name{display:none}
-  .appbar .icon-btn[data-desktop]{display:none}
-  .hero{padding-top:26px}
-  .hero-logo svg{width:44px;height:44px;border-radius:12px}
+  .appbar .icon-btn[data-desktop],.appbar-tools .sep,.appbar-tools [data-mobile-hide]{display:none}
+  .search-head{display:none}
+  .search-body{padding:14px 0 32px}
+  .page-head{padding:18px 0 8px}
+  .hero{padding-top:22px}
+  .hero-logo svg{width:46px;height:46px;border-radius:13px}
   .searchbox.xl{height:52px}
+  .sb-kbd{display:none!important}
   .result h3{font-size:17.5px}
-  .result .src .path{max-width:calc(100vw - 120px)}
-  .tabs{margin-inline:-14px;padding-inline:14px}
+  .result .src .path{max-width:calc(100vw - 110px)}
+  .result-foot .acts{opacity:1}
+  .tabs{margin-inline:-12px;padding-inline:12px}
   .tab{padding:0 12px;font-size:13.5px}
-  .dlg{width:100%;max-width:100%;border-radius:18px 18px 0 0;margin:auto 0 0;max-height:92vh}
+  .dlg{width:100%;max-width:100%;border-radius:22px 22px 0 0;margin:auto 0 0;max-height:92dvh;animation:sheetUp .22s cubic-bezier(.2,.8,.2,1) both}
   .dlg::backdrop{background:rgba(0,0,0,.55)}
+  .dlg-head::before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:36px;height:4px;border-radius:99px;background:var(--line)}
+  .dlg-head{padding-top:22px}
+  .dlg-foot{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
   .frow{grid-template-columns:1fr}
   .bar-row{grid-template-columns:minmax(90px,1fr) minmax(0,2fr) 54px}
-  .reader-card{padding:18px}
+  .reader{padding:10px 0 36px}
+  .reader-card{padding:18px;border-radius:16px}
   .qa .body{font-size:calc(var(--reader-size,17px) - 1px)}
   .ds{grid-template-columns:1fr}
   .ds-actions{justify-content:flex-start}
   .footer-in{padding:14px 0;gap:8px 14px}
+  .bottom-nav{display:flex}
+  .toasts{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .dock{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .offline{bottom:calc(64px + env(safe-area-inset-bottom))}
+  .fab-top{bottom:calc(80px + env(safe-area-inset-bottom));right:14px}
+  .home-tools{top:0}
 }
 @media print{
-  .appbar,.tabs,.footer,.dock,.setup-banner,.toasts,.reader-top,.reader-actions,.reader-nav,.reader-note,.skip{display:none!important}
-  body{background:#fff;color:#000}
+  .appbar,.tabs,.footer,.dock,.setup-banner,.toasts,.reader-top,.reader-tools,.reader-actions,.reader-nav,.reader-note,.reader-notes,.reader-related,.skip,.bottom-nav,.fab-top,.read-progress,.sheet-backdrop{display:none!important}
+  body{background:#fff;color:#000;padding-bottom:0}
   .reader-card{border:0;box-shadow:none;padding:0}
   .qa .body{font-size:12pt;line-height:1.7}
   a{text-decoration:none;color:#000}
@@ -565,14 +592,118 @@ mark{background:var(--mark);color:var(--mark-text);border-radius:3px;padding:0 1
 .ask-load .i{width:18px;height:18px;color:var(--accent);animation:spin 1.4s linear infinite}
 @media(max-width:640px){ .ask-bar .select{flex:1} .ask-bar .btn-primary{flex:1;justify-content:center} }
 
+/* ===================== Native Mobile App UI & Enhancements ===================== */
+@keyframes sheetUp{from{opacity:.6;transform:translateY(28px)}to{opacity:1;transform:none}}
+.sheet-backdrop{position:fixed;inset:0;z-index:125;background:rgba(10,14,12,.48);backdrop-filter:blur(3px);animation:fade .16s ease both}
+.filters-handle{display:none;width:36px;height:4px;border-radius:99px;background:var(--line);margin:4px auto 12px}
+.filters-apply{display:none;position:sticky;bottom:0;margin:14px -18px -18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line-soft);gap:8px;justify-content:space-between;align-items:center}
+.bottom-nav{
+  display:none;position:fixed;left:0;right:0;bottom:0;z-index:100;
+  background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:saturate(180%) blur(18px);
+  border-top:1px solid var(--line-soft);padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  align-items:stretch;justify-content:space-around;
+}
+.bn-item{
+  flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  border:0;background:none;color:var(--text-2);text-decoration:none;cursor:pointer;padding:2px 0;
+  font-size:11px;font-weight:600;letter-spacing:.01em;transition:color var(--dur),transform 100ms;
+}
+.bn-item:hover{text-decoration:none;color:var(--text)}
+.bn-item:active{transform:scale(.92)}
+.bn-ic{position:relative;width:54px;height:30px;border-radius:99px;display:grid;place-items:center;transition:background var(--dur)}
+.bn-ic .i{width:20px;height:20px}
+.bn-item.on{color:var(--accent)}
+.bn-item.on .bn-ic{background:var(--accent-soft)}
+.bn-badge{
+  position:absolute;top:1px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;
+  background:var(--accent);color:var(--accent-ink);font-size:10px;font-weight:800;display:grid;place-items:center;line-height:1;
+}
+.read-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:170;pointer-events:none;background:transparent}
+.read-progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width 80ms linear}
+.fab-top{
+  position:fixed;right:22px;bottom:24px;z-index:85;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line-soft);background:var(--surface);color:var(--text);box-shadow:var(--shadow-2);
+  display:grid;place-items:center;cursor:pointer;transition:transform var(--dur),background var(--dur),opacity var(--dur);
+}
+.fab-top:hover{background:var(--surface-2);transform:translateY(-2px)}
+.fab-top:active{transform:scale(.94)}
+.sb-kbd{flex:none;margin-right:4px;opacity:.7;pointer-events:none}
+.searchbox:focus-within .sb-kbd{display:none}
+
+/* Compact results & Live Nastaliq */
+html[data-nastaliq] .result h3.urdu,html[data-nastaliq] .reader h1.urdu,html[data-nastaliq] .ans-src .t a.urdu{font-family:var(--font-ur);line-height:2.05}
+html[data-compact] .result{padding:11px 0}
+html[data-compact] .result h3{font-size:16.5px;margin:1px 0 3px}
+html[data-compact] .snippet{-webkit-line-clamp:2;font-size:13.5px;line-height:1.55}
+html[data-compact] .result-foot{margin-top:5px}
+
+/* Search Ask Banner & Uninstalled CTA */
+.ask-banner{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 6px;padding:12px 15px;
+  background:linear-gradient(135deg,var(--accent-soft),color-mix(in srgb,var(--surface) 92%,var(--accent-soft)));
+  border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line-soft));border-radius:14px;
+}
+.ask-banner .ab-ic{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.ask-banner .ab-ic .i{width:18px;height:18px}
+.ask-banner .ab-txt{min-width:0;flex:1;font-size:13.5px}
+.ask-banner .ab-txt b{display:block;font-size:14px;color:var(--text)}
+.ask-banner .ab-txt span{color:var(--text-2);font-size:12.5px}
+.cta-card{margin-top:16px;padding:16px 18px;border-radius:14px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cta-card .grow{flex:1;min-width:200px}
+.cta-card b{display:block;font-size:14.5px;color:var(--text)}
+.cta-card span{font-size:13px;color:var(--text-2)}
+
+/* Reader Tools, Notes & Related */
+.reader-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:14px}
+.reader-tools .chip{height:30px;padding:0 11px;font-size:12.5px}
+.qa.a-block .body{font-size:calc(var(--reader-size,17px) + 1px)}
+.reader-notes{margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--bg-soft);border:1px solid var(--line-soft)}
+.reader-notes h3{font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px;margin-bottom:8px;color:var(--text-2)}
+.reader-notes h3 .i{width:16px;height:16px;color:var(--accent)}
+.reader-notes textarea{width:100%;min-height:74px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px 12px;font-size:14px;resize:vertical;line-height:1.55}
+.reader-notes textarea:focus{outline:0;border-color:var(--accent);box-shadow:var(--ring)}
+.reader-notes-acts{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.reader-related{margin-top:24px}
+.reader-related h2{font-size:15px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.reader-related h2 .i{width:18px;height:18px;color:var(--accent)}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.rel-card{display:flex;flex-direction:column;gap:5px;padding:13px 15px;border-radius:14px;background:var(--surface);border:1px solid var(--line-soft);text-decoration:none;color:var(--text);transition:border-color var(--dur),box-shadow var(--dur)}
+.rel-card:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line));box-shadow:var(--shadow-1);text-decoration:none}
+.rel-card .rt{font-size:14.5px;font-weight:600;color:var(--link);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rel-card .rt.urdu{direction:rtl;text-align:right;font-family:var(--font-ar);font-size:15.5px;line-height:1.85}
+.rel-card .rm{font-size:11.5px;color:var(--text-3);margin-top:auto}
+
+/* Library & Saved Controls */
+.lib-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.lib-search{flex:1;min-width:200px;position:relative;display:flex;align-items:center}
+.lib-search .i{position:absolute;left:12px;width:16px;height:16px;color:var(--text-3);pointer-events:none}
+.lib-search input{width:100%;height:38px;border:1px solid var(--line);border-radius:99px;background:var(--bg);padding:0 14px 0 36px;font-size:14px}
+.lib-search input:focus{outline:0;border-color:var(--accent);box-shadow:var(--ring)}
+.saved-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 10px}
+.note-excerpt{margin-top:8px;padding:9px 12px;border-radius:10px;background:var(--accent-soft);color:var(--text);font-size:13px;line-height:1.5;display:flex;gap:8px;align-items:flex-start}
+.note-excerpt .i{width:15px;height:15px;color:var(--accent);flex:none;margin-top:2px}
+.home-recent{margin:22px 0 6px}
+.bar-row.clickable{cursor:pointer;padding:4px 6px;margin:-4px -6px;border-radius:8px;transition:background var(--dur)}
+.bar-row.clickable:hover{background:var(--surface-2)}
+.bar-row.clickable:hover .lbl{color:var(--accent)}
+.sheet-list{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.sheet-row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;border:0;background:transparent;color:var(--text);font-size:15px;font-weight:600;cursor:pointer;text-align:left;text-decoration:none;width:100%}
+.sheet-row:hover{background:var(--surface-2);text-decoration:none}
+.sheet-row .i{width:20px;height:20px;color:var(--accent)}
+.sheet-row .sub{margin-left:auto;font-size:12.5px;font-weight:500;color:var(--text-3)}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div id="offline" class="offline" hidden><span class="dot"></span>You are offline. Your downloaded library still works.</div>
+<div id="read-progress" class="read-progress" hidden><i></i></div>
 <header id="appbar" class="appbar" hidden></header>
 <main id="main"><div class="wrap"><div id="setup-banner" class="setup-banner" hidden role="status" aria-live="polite"></div></div><div id="view" class="view"></div></main>
 <footer id="footer" class="footer"></footer>
+<div id="sheet-backdrop" class="sheet-backdrop" hidden></div>
+<button id="fab-top" class="fab-top" data-act="scroll-top" title="Back to top" aria-label="Back to top" hidden></button>
+<nav id="bottom-nav" class="bottom-nav" aria-label="Primary navigation"></nav>
 <div id="dock" class="dock" hidden></div>
 <div id="toasts" class="toasts" role="region" aria-label="Notifications" aria-live="polite"></div>
 <dialog id="dlg" class="dlg"></dialog>
@@ -960,10 +1091,10 @@ function parseQuery(raw){
       }
     });
     /* A query made only of stop words should still do something. */
-    if(!clause.terms.length && !clause.phrases.length && !clause.not.length && rawTerms.length){
+    if(!clause.terms.length && !clause.phrases.length && !clause.not.length && !clause.title.length && rawTerms.length){
       clause.terms.push(rawTerms[0]);
     }
-    if(clause.terms.length || clause.phrases.length || clause.not.length) clauses.push(clause);
+    if(clause.terms.length || clause.phrases.length || clause.not.length || clause.title.length) clauses.push(clause);
   });
   return { clauses: clauses, filters: filters, empty: !clauses.length };
 }
@@ -993,7 +1124,7 @@ var DB_NAME='fatwa-library', DB_VER=2;
 var K1=1.2, B=0.75, W_TITLE=6, W_QUESTION=2.5, W_ANSWER=1, HIT_CAP=250000;
 var R={
   ready:false, building:false, includeAnswers:true, docCount:0,
-  uid:[], ds:[], inst:[], lang:[], sect:[], fiqh:[], year:[], flags:[], dl:[], titles:[],
+  uid:[], ds:[], inst:[], lang:[], sect:[], fiqh:[], year:[], flags:[], dl:[], titles:[], cats:[],
   instNames:[], langNames:[], sectNames:[], fiqhNames:[], dsIds:[], dsNames:[],
   titleIdx:null, qIdx:null, aIdx:null, avgdl:1,
   vocab:[], vocabDf:[], pending:null, builtAt:0
@@ -1055,6 +1186,10 @@ function saveIndexSnapshot(db, key, snap){
     snap.k = key;
     st.put(snap);
   }catch(e){}
+}
+function clearIndexSnapshot(db){
+  if(!db.objectStoreNames.contains('indexCache')) return;
+  try{ db.transaction('indexCache','readwrite').objectStore('indexCache').clear(); }catch(e){}
 }
 function getDocsByDataset(db, dsId){
   return new Promise(function(res, rej){
@@ -1152,23 +1287,24 @@ async function buildIndex(includeAnswers){
     if(!datasets.length){
       R.uid=[]; R.ds=new Int32Array(0); R.inst=new Int32Array(0); R.lang=new Int32Array(0);
       R.sect=new Int32Array(0); R.fiqh=new Int32Array(0); R.year=new Uint16Array(0);
-      R.flags=new Uint8Array(0); R.dl=new Uint16Array(0); R.titles=[];
+      R.flags=new Uint8Array(0); R.dl=new Uint16Array(0); R.titles=[]; R.cats=[];
       R.instNames=[]; R.langNames=[]; R.sectNames=[]; R.fiqhNames=[];
       R.dsIds=[]; R.dsNames=[];
       R.titleIdx={chunks:[],starts:Uint32Array.from([0])}; R.qIdx={chunks:[],starts:Uint32Array.from([0])}; R.aIdx={chunks:[],starts:Uint32Array.from([0])};
       R.docCount=0; R.avgdl=1; R.vocab=[]; R.vocabDf=[];
+      clearIndexSnapshot(db);
       R.ready=true; R.building=false; R.builtAt=Date.now();
       post('ready',{ docs:0, took:Date.now()-t0, datasets:[], includeAnswers:R.includeAnswers });
       if(R.pending){ var p0=R.pending; R.pending=null; handleSearch(p0); }
       return;
     }
 
-    var cacheKey = 'idx3|' + (R.includeAnswers ? '1' : '0') + '|' + datasets.map(function(d){ return d.id + '@' + (d.count||0) + '@' + (d.importedAt||0); }).join(',');
+    var cacheKey = 'idx4|' + (R.includeAnswers ? '1' : '0') + '|' + datasets.map(function(d){ return d.id + '@' + (d.count||0) + '@' + (d.importedAt||0); }).join(',');
     var cached = await getIndexSnapshot(db, cacheKey);
     if(cached && cached.docCount >= 0){
       R.uid=cached.uid; R.ds=cached.ds; R.inst=cached.inst; R.lang=cached.lang;
       R.sect=cached.sect; R.fiqh=cached.fiqh; R.year=cached.year;
-      R.flags=cached.flags; R.dl=cached.dl; R.titles=cached.titles;
+      R.flags=cached.flags; R.dl=cached.dl; R.titles=cached.titles; R.cats=cached.cats||[];
       R.instNames=cached.instNames; R.langNames=cached.langNames; R.sectNames=cached.sectNames; R.fiqhNames=cached.fiqhNames;
       R.dsIds=cached.dsIds; R.dsNames=cached.dsNames;
       R.titleIdx=cached.titleIdx; R.qIdx=cached.qIdx; R.aIdx=cached.aIdx;
@@ -1182,7 +1318,7 @@ async function buildIndex(includeAnswers){
 
     post('progress', { phase:'index', done:0, total:totalDocs, firstTime:true, message:'Building search index (first time only — future loads will be very fast)' });
 
-    var uid=[], dsArr=[], instArr=[], langArr=[], sectArr=[], fiqhArr=[], yearArr=[], flagArr=[], dlArr=[], titles=[];
+    var uid=[], dsArr=[], instArr=[], langArr=[], sectArr=[], fiqhArr=[], yearArr=[], flagArr=[], dlArr=[], titles=[], catsArr=[];
     var instMap=new Map(), langMap=new Map(), sectMap=new Map(), fiqhMap=new Map();
     var instNames=[], langNames=[], sectNames=[], fiqhNames=[];
     var tb=makeField(), qb=makeField(), ab=makeField();
@@ -1211,6 +1347,7 @@ async function buildIndex(includeAnswers){
         yearArr.push(v.y||0);
         flagArr.push((v.p?1:0)|(v.img?2:0));
         titles.push(nt);
+        catsArr.push(normalise((v.c||[]).join(' ')));
         var dl = nt.length + nq.length + na.length;
         dlArr.push(dl > 65535 ? 65535 : dl);
         totalLen += dl;
@@ -1229,7 +1366,7 @@ async function buildIndex(includeAnswers){
 
     R.uid=uid; R.ds=Int32Array.from(dsArr); R.inst=Int32Array.from(instArr); R.lang=Int32Array.from(langArr);
     R.sect=Int32Array.from(sectArr); R.fiqh=Int32Array.from(fiqhArr); R.year=Uint16Array.from(yearArr);
-    R.flags=Uint8Array.from(flagArr); R.dl=Uint16Array.from(dlArr); R.titles=titles;
+    R.flags=Uint8Array.from(flagArr); R.dl=Uint16Array.from(dlArr); R.titles=titles; R.cats=catsArr;
     R.instNames=instNames; R.langNames=langNames; R.sectNames=sectNames; R.fiqhNames=fiqhNames;
     R.dsIds=dsIds; R.dsNames=dsNames;
     R.titleIdx=fieldFinish(tb); R.qIdx=fieldFinish(qb); R.aIdx=fieldFinish(ab);
@@ -1248,7 +1385,7 @@ async function buildIndex(includeAnswers){
     setTimeout(function(){
       saveIndexSnapshot(db, cacheKey, {
         uid:R.uid, ds:R.ds, inst:R.inst, lang:R.lang, sect:R.sect, fiqh:R.fiqh, year:R.year,
-        flags:R.flags, dl:R.dl, titles:R.titles, instNames:R.instNames, langNames:R.langNames,
+        flags:R.flags, dl:R.dl, titles:R.titles, cats:R.cats, instNames:R.instNames, langNames:R.langNames,
         sectNames:R.sectNames, fiqhNames:R.fiqhNames, dsIds:R.dsIds, dsNames:R.dsNames,
         titleIdx:R.titleIdx, qIdx:R.qIdx, aIdx:R.aIdx, docCount:R.docCount, avgdl:R.avgdl,
         vocab:R.vocab, vocabDf:R.vocabDf
@@ -1288,6 +1425,7 @@ function parseFilters(f){
   if(f.sect && f.sect.length) pass.sect = namesToIndexes(f.sect, R.sectNames);
   if(f.fiqh && f.fiqh.length) pass.fiqh = namesToIndexes(f.fiqh, R.fiqhNames);
   if(f.ds && f.ds.length) pass.ds = new Set(f.ds.map(function(x){ return R.dsIds.indexOf(x); }).filter(function(i){return i>=0;}));
+  if(f.cat && f.cat.length) pass.cat = f.cat.map(normalise).filter(Boolean);
   pass.from = f.from? parseInt(f.from,10)||0 : 0;
   pass.to = f.to? parseInt(f.to,10)||0 : 0;
   pass.format = f.format||'';
@@ -1300,8 +1438,15 @@ function passFilters(i, f){
   if(f.sect && !f.sect.has(R.sect[i])) return false;
   if(f.fiqh && !f.fiqh.has(R.fiqh[i])) return false;
   if(f.ds && !f.ds.has(R.ds[i])) return false;
-  if(f.from && R.year[i] && R.year[i] < f.from) return false;
-  if(f.to && R.year[i] && R.year[i] > f.to) return false;
+  if(f.cat && f.cat.length){
+    var dc=R.cats[i]||'';
+    if(!dc) return false;
+    var catHit=false;
+    for(var ci=0;ci<f.cat.length;ci++){ if(dc.indexOf(f.cat[ci])>=0){ catHit=true; break; } }
+    if(!catHit) return false;
+  }
+  if(f.from && (!R.year[i] || R.year[i] < f.from)) return false;
+  if(f.to && (!R.year[i] || R.year[i] > f.to)) return false;
   if(f.format==='pdf' && !(R.flags[i]&1)) return false;
   if(f.format==='img' && !(R.flags[i]&2)) return false;
   if(f.format==='text' && (R.flags[i]&3)) return false;
@@ -1315,12 +1460,15 @@ function runClause(clause, includeA){
   clause.terms.forEach(function(t){ if(t && !seen[t]){ seen[t]=1; terms.push(t); } });
   terms=terms.slice(0,12);
   var phrases=clause.phrases.filter(function(p){ return p && p.length>1; }).slice(0,4);
+  var titleTerms=(clause.title||[]).filter(Boolean).slice(0,6);
   var i, t;
 
   /* Each query word is one concept. Its inflections and cross-lingual
      equivalents are scanned together and count once towards coverage. */
   for(var ti=0; ti<terms.length; ti++){
     t=terms[ti];
+    var significant=!STOP[t] && (t.length>2 || /[^\x00-\x7F]/.test(t));
+    if(significant) sigTotal++;
     var forms=conceptForms(t);
     var tT=new Uint16Array(N), tQ=new Uint16Array(N), tA=includeA? new Uint16Array(N):null;
     for(var fi=0; fi<forms.length; fi++){
@@ -1331,8 +1479,7 @@ function runClause(clause, includeA){
     var df=0;
     for(i=0;i<N;i++){ if(tT[i]||tQ[i]||(tA&&tA[i])) df++; }
     if(!df) continue;
-    var significant=!STOP[t] && (t.length>2 || /[^\x00-\x7F]/.test(t));
-    if(significant){ sigTotal++; for(i=0;i<N;i++){ if(tT[i]||tQ[i]||(tA&&tA[i])) sigHave[i]++; } }
+    if(significant){ for(i=0;i<N;i++){ if(tT[i]||tQ[i]||(tA&&tA[i])) sigHave[i]++; } }
     var idf=Math.log(1+(N-df+0.5)/(df+0.5));
     for(i=0;i<N;i++){
       var tfw=W_TITLE*tT[i]+W_QUESTION*tQ[i]+(tA?tA[i]:0);
@@ -1360,12 +1507,26 @@ function runClause(clause, includeA){
     }
   }
 
-  if(clause.title && clause.title.length){
-    for(var wi=0; wi<clause.title.length; wi++){
-      var wc=new Uint16Array(N), wforms=conceptForms(clause.title[wi]);
+  if(titleTerms.length){
+    for(var wi=0; wi<titleTerms.length; wi++){
+      var wc=new Uint16Array(N), wforms=conceptForms(titleTerms[wi]);
       for(var wf=0; wf<wforms.length; wf++) scanField(R.titleIdx,wforms[wf],wc,50000);
-      for(i=0;i<N;i++){ if(!wc[i]) blocked[i]=1; }
+      var wdf=0;
+      for(i=0;i<N;i++){ if(wc[i]) wdf++; }
+      var widf=wdf?Math.log(1+(N-wdf+0.5)/(wdf+0.5)):1;
+      for(i=0;i<N;i++){
+        if(!wc[i]){ blocked[i]=1; continue; }
+        var wtf=W_TITLE*wc[i];
+        scores[i]+=widf*wtf*(K1+1)/(wtf+K1*(1-B+B*R.dl[i]/R.avgdl));
+        cov[i]++;
+      }
     }
+  }
+
+  var positiveCount=terms.length+phrases.length+titleTerms.length;
+  if(positiveCount===0 && clause.not && clause.not.length){
+    for(i=0;i<N;i++){ scores[i]=1; cov[i]=1; }
+    positiveCount=1;
   }
 
   if(clause.not && clause.not.length){
@@ -1380,7 +1541,7 @@ function runClause(clause, includeA){
     }
   }
   for(i=0;i<N;i++){ if(blocked[i]) scores[i]=0; }
-  return { scores:scores, cov:cov, blocked:blocked, count:terms.length+phrases.length, sigHave:sigHave, sigTotal:sigTotal };
+  return { scores:scores, cov:cov, blocked:blocked, count:Math.max(1,positiveCount), sigHave:sigHave, sigTotal:sigTotal };
 }
 
 function selectTop(arr, K, cmp){
@@ -1431,6 +1592,7 @@ function handleSearch(p){
       lang:(ui.lang||[]).concat(parsed.filters.lang||[]),
       sect:(ui.sect||[]).concat(parsed.filters.sect||[]),
       fiqh:(ui.fiqh||[]).concat(parsed.filters.fiqh||[]),
+      cat:(ui.cat||[]).concat(parsed.filters.cat||[]),
       ds:ui.ds||[],
       from:Math.max(parsed.filters.from||0, parseInt(ui.from,10)||0),
       to:0,
@@ -1438,10 +1600,13 @@ function handleSearch(p){
     };
     var toA=parseInt(ui.to,10)||0, toB=parsed.filters.to||0;
     filters.to = toA&&toB ? Math.min(toA,toB) : (toA||toB);
+    if(filters.from && filters.to && filters.from > filters.to){
+      var tmpY=filters.from; filters.from=filters.to; filters.to=tmpY;
+    }
     var pf=parseFilters(filters);
     var N=R.docCount, i;
     var includeA=!!R.includeAnswers && p.searchAnswers!==false;
-    var best=new Float32Array(N), covAll=new Uint8Array(N), blockedAll=new Uint8Array(N);
+    var best=new Float32Array(N), covAll=new Uint8Array(N);
     var termCount=1, sigHave=null, sigNeed=0;
 
     if(parsed.clauses.length){
@@ -1472,7 +1637,6 @@ function handleSearch(p){
     var cand=[];
 
     for(i=0;i<N;i++){
-      if(blockedAll[i]) continue;
       if(sigNeed && sigHave && sigHave[i]<sigNeed) continue;
       if(!passFilters(i,pf)) continue;
       var s=best[i];
@@ -1494,8 +1658,9 @@ function handleSearch(p){
     else if(sort==='oldest') cmp=function(a,b){ return (R.year[a]-R.year[b]) || (best[b]-best[a]); };
     else cmp=function(a,b){ return (best[b]-best[a]) || (R.year[b]-R.year[a]); };
 
-    var page=Math.max(1,parseInt(p.page,10)||1);
     var size=Math.min(100,Math.max(5,parseInt(p.perPage,10)||10));
+    var maxPage=Math.max(1,Math.ceil(cand.length/size));
+    var page=Math.min(maxPage,Math.max(1,parseInt(p.page,10)||1));
     var ids=[];
     if(cand.length){
       var top=selectTop(cand, Math.min(cand.length, page*size), cmp);
@@ -1505,12 +1670,15 @@ function handleSearch(p){
 
     /* Did you mean? */
     var corrected=null;
-    if(parsed.clauses.length){
-      var pieces=[];
-      parsed.clauses[0].terms.forEach(function(t){ var c=inVocab(t)?null:correctTerm(t); pieces.push(c||t); });
+    if(parsed.clauses.length && cand.length<=2){
+      var pieces=[], changed=false;
+      parsed.clauses[0].terms.forEach(function(t){
+        var c=inVocab(t)?null:correctTerm(t);
+        if(c && c!==t){ changed=true; pieces.push(c); }
+        else pieces.push(t);
+      });
       parsed.clauses[0].phrases.forEach(function(t){ pieces.push('"'+t+'"'); });
-      var guess=pieces.join(' ');
-      if(guess && guess!==parsed.clauses[0].terms.join(' ')) corrected=guess;
+      if(changed && pieces.length) corrected=pieces.join(' ');
     }
 
     /* Related searches from the titles of the best hits. */
@@ -1571,12 +1739,58 @@ function handleSuggest(p){
   post('suggestions',{reqId:p.reqId, items:items});
 }
 
+function handleSimilar(p){
+  if(!R.ready || !p.uid){ post('similar',{reqId:p.reqId, ids:[]}); return; }
+  var di=R.uid.indexOf(p.uid);
+  if(di<0){ post('similar',{reqId:p.reqId, ids:[]}); return; }
+  var N=R.docCount, lim=Math.min(10, Math.max(1, parseInt(p.limit,10)||5));
+  var raw=(R.titles[di]||'').split(' ').filter(function(w){ return w.length>2 && !STOP[w]; });
+  var seen={}, uniq=[];
+  for(var u=0;u<raw.length;u++){ if(!seen[raw[u]]){ seen[raw[u]]=1; uniq.push(raw[u]); } }
+  uniq.sort(function(a,b){
+    var ia=vocabFind(a), ib=vocabFind(b);
+    var da=ia>=0?R.vocabDf[ia]:999999, db=ib>=0?R.vocabDf[ib]:999999;
+    return da-db || b.length-a.length;
+  });
+  var terms=uniq.slice(0,5);
+  if(!terms.length){ post('similar',{reqId:p.reqId, ids:[]}); return; }
+  var scores=new Float32Array(N);
+  var myLang=R.lang[di], myCat=R.cats[di]||'';
+  for(var ti=0;ti<terms.length;ti++){
+    var t=terms[ti], tT=new Uint16Array(N), tQ=new Uint16Array(N);
+    scanField(R.titleIdx,t,tT,30000);
+    scanField(R.qIdx,t,tQ,40000);
+    var df=0, i;
+    for(i=0;i<N;i++){ if(tT[i]||tQ[i]) df++; }
+    if(!df) continue;
+    var idf=Math.log(1+(N-df+0.5)/(df+0.5));
+    for(i=0;i<N;i++){
+      if(i===di) continue;
+      var tfw=W_TITLE*tT[i]+W_QUESTION*tQ[i];
+      if(!tfw) continue;
+      scores[i]+=idf*tfw*(K1+1)/(tfw+K1*(1-B+B*R.dl[i]/R.avgdl));
+    }
+  }
+  var cand=[];
+  for(var j=0;j<N;j++){
+    if(j===di || scores[j]<=0) continue;
+    var sc=scores[j];
+    if(R.lang[j]===myLang) sc*=1.25;
+    if(myCat && R.cats[j] && R.cats[j]===myCat) sc*=1.2;
+    scores[j]=sc;
+    cand.push(j);
+  }
+  var top=selectTop(cand, Math.min(cand.length, lim), function(a,b){ return scores[b]-scores[a]; });
+  post('similar',{reqId:p.reqId, ids:top.map(function(idx){ return R.uid[idx]; })});
+}
+
 self.onmessage=function(e){
   var d=e.data||{};
   if(d.type==='init') buildIndex(d.includeAnswers!==false);
   else if(d.type==='rebuild') buildIndex(d.includeAnswers!==false);
   else if(d.type==='search') handleSearch(d);
   else if(d.type==='suggest') handleSuggest(d);
+  else if(d.type==='similar') handleSimilar(d);
   else if(d.type==='random'){
     if(!R.ready){ post('random',{uid:null}); return; }
     for(var k=0;k<80;k++){
@@ -1654,7 +1868,16 @@ var ICONS={
   file:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/>',
   loader:'<path d="M12 3a9 9 0 1 0 9 9"/>',
   sliders:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h10M18 18h2"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="16" cy="18" r="2"/>',
-  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/>',
+  up:'<path d="m18 15-6-6-6 6"/>',
+  menu:'<circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/>',
+  note:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+  history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  minus:'<path d="M5 12h14"/>',
+  density:'<path d="M4 6h16M4 10h16M4 14h16M4 18h16"/>',
+  stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>'
 };
 function icon(name,cls){ return '<svg class="i '+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[name]||ICONS.info)+'</svg>'; }
 
@@ -1759,20 +1982,39 @@ async function countDocs(dsId){
   var db=await dbOpen();
   return idbReq(db.transaction('docs','readonly').objectStore('docs').index('ds').count(IDBKeyRange.only(dsId)));
 }
+async function clearIndexCache(){
+  try{
+    var db=await dbOpen();
+    if(!db.objectStoreNames.contains('indexCache')) return;
+    await new Promise(function(res){
+      var tx=db.transaction('indexCache','readwrite');
+      tx.objectStore('indexCache').clear();
+      tx.oncomplete=res; tx.onerror=res;
+    });
+  }catch(e){}
+}
 
 /* ---------- state ---------- */
 var DEFAULTS={ theme:'system', pageSize:10, answers:true, autocomplete:true, history:true, autoDefault:true, readerSize:17, nastaliq:false, compact:false };
 var S={
-  settings:Object.assign({},DEFAULTS), datasets:[], saved:[], history:[],
+  settings:Object.assign({},DEFAULTS), datasets:[], saved:[], history:[], notes:{}, recentDocs:[], askHistory:[],
   ready:false, indexReady:false, docs:0, indexProgress:null, indexing:false,
   route:{name:'home'}, query:'', filters:emptyFilters(), sort:'relevance', page:1,
   results:null, resultsQuery:'', searchSeq:0, searching:false, prevIds:[],
-  currentDoc:null, filterOpen:false, importJob:null, storage:null, workerDead:false
+  currentDoc:null, filterOpen:false, importJob:null, storage:null, workerDead:false,
+  savedTab:'saved', savedQuery:'', savedDocsCache:[], libQuery:'', libLang:'',
+  askSeq:0, askAbort:null, readerHighlight:true
 };
-function emptyFilters(){ return {inst:[],lang:[],sect:[],fiqh:[],from:'',to:'',format:'',ds:[]}; }
-function hasFilters(f){ return !!(f.inst.length||f.lang.length||f.sect.length||f.fiqh.length||f.from||f.to||f.format||f.ds.length); }
+function emptyFilters(){ return {inst:[],lang:[],sect:[],fiqh:[],cat:[],from:'',to:'',format:'',ds:[]}; }
+function hasFilters(f){ return !!(f.inst.length||f.lang.length||f.sect.length||f.fiqh.length||(f.cat&&f.cat.length)||f.from||f.to||f.format||f.ds.length); }
 
 function saveSetting(key,value){ S.settings[key]=value; idbPut('kv',{k:'settings',v:S.settings}).catch(function(){}); }
+function applyDisplayPrefs(){
+  var root=document.documentElement;
+  root.toggleAttribute('data-nastaliq', !!S.settings.nastaliq);
+  root.toggleAttribute('data-compact', !!S.settings.compact);
+  root.style.setProperty('--reader-size', (S.settings.readerSize||17)+'px');
+}
 function setTheme(mode){
   S.settings.theme=mode;
   var dark = mode==='dark' || (mode==='system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -1780,7 +2022,7 @@ function setTheme(mode){
   var meta=$('meta[name="theme-color"]'); if(meta) meta.setAttribute('content',dark?'#131314':'#0b6b4f');
   saveSetting('theme',mode);
   try{ localStorage.setItem('fs-theme',mode); }catch(e){}
-  var tb=$('[data-act="theme"]'); if(tb) tb.innerHTML=icon(dark?'sun':'moon');
+  $$('[data-act="theme"]:not([data-mode])').forEach(function(tb){ tb.innerHTML=icon(dark?'sun':'moon'); });
   $$('[data-theme-btn]').forEach(function(b){ b.classList.toggle('on',b.dataset.themeBtn===mode); });
 }
 
@@ -1792,10 +2034,12 @@ function startWorker(){
     var core=document.getElementById('core-src').textContent;
     var body=document.getElementById('worker-src').textContent;
     var blob=new Blob([core+'\n'+body],{type:'text/javascript'});
-    worker=new Worker(URL.createObjectURL(blob));
+    var blobUrl=URL.createObjectURL(blob);
+    worker=new Worker(blobUrl);
+    setTimeout(function(){ try{ URL.revokeObjectURL(blobUrl); }catch(e){} }, 3000);
     worker.onmessage=function(e){
       var m=e.data||{};
-      if(m.type==='results'||m.type==='notready'){
+      if(m.type==='results'||m.type==='notready'||m.type==='similar'){
         var fn=pending.get(m.reqId);
         if(fn){ pending.delete(m.reqId); fn(m); }
         return;
@@ -1830,6 +2074,7 @@ function callWorker(msg,timeoutMs){
 }
 function workerSearch(payload){ return callWorker(Object.assign({type:'search'},payload), 20000); }
 function workerSuggest(q){ return callWorker({type:'suggest',q:q}, 4000); }
+function workerSimilar(docUid,limit){ return callWorker({type:'similar',uid:docUid,limit:limit||5}, 8000); }
 
 /* ---------- routing ---------- */
 function parseHash(){
@@ -1845,7 +2090,7 @@ function parseHash(){
   return {name:'home',params:params};
 }
 function filtersToParams(f,params){
-  ['inst','lang','sect','fiqh','ds'].forEach(function(k){ f[k].forEach(function(v){ params.append(k,v); }); });
+  ['inst','lang','sect','fiqh','cat','ds'].forEach(function(k){ (f[k]||[]).forEach(function(v){ params.append(k,v); }); });
   if(f.from) params.set('from',f.from);
   if(f.to) params.set('to',f.to);
   if(f.format) params.set('format',f.format);
@@ -1853,7 +2098,7 @@ function filtersToParams(f,params){
 }
 function filtersFromParams(params){
   var f=emptyFilters();
-  ['inst','lang','sect','fiqh','ds'].forEach(function(k){ f[k]=params.getAll(k); });
+  ['inst','lang','sect','fiqh','cat','ds'].forEach(function(k){ f[k]=params.getAll(k); });
   f.from=params.get('from')||''; f.to=params.get('to')||''; f.format=params.get('format')||'';
   return f;
 }
@@ -1869,10 +2114,23 @@ function navigate(hash,replace){
   if(replace) history.replaceState(null,'',hash); else location.hash=hash;
   if(replace) renderRoute();
 }
+function setFilterDrawer(open){
+  S.filterOpen=!!open;
+  var fp=$('#filters'), bd=$('#sheet-backdrop');
+  if(fp) fp.classList.toggle('open', S.filterOpen);
+  var mobile=window.innerWidth<=1000;
+  if(bd) bd.hidden=!(S.filterOpen && mobile);
+  document.body.classList.toggle('no-scroll', S.filterOpen && mobile);
+}
 function renderRoute(){
   var r=parseHash(); S.route=r;
+  setFilterDrawer(false);
   document.body.classList.remove('no-scroll');
+  var rp=$('#read-progress');
+  if(rp){ rp.hidden=r.name!=='reader'; if(rp.firstChild) rp.firstChild.style.width='0%'; }
+  applyDisplayPrefs();
   renderAppbar(r);
+  renderBottomNav(r);
   var view=$('#view');
   if(r.name==='home') renderHome(view);
   else if(r.name==='search'){
@@ -1891,6 +2149,44 @@ function renderRoute(){
   window.scrollTo({top:0,behavior:'auto'});
 }
 
+/* ---------- bottom nav & more sheet (mobile native) ---------- */
+function renderBottomNav(r){
+  var nav=$('#bottom-nav'); if(!nav) return;
+  r=r||S.route||{name:'home'};
+  var savedN=S.saved.length;
+  var dsN=S.datasets.length;
+  var items=[
+    {id:'home', href:'#/', label:'Search', ic:'search', on:r.name==='home'||r.name==='search'||r.name==='reader'},
+    {id:'ask', href:'#/ask', label:'Ask', ic:'spark', on:r.name==='ask'},
+    {id:'saved', href:'#/saved', label:'Saved', ic:'bookmark', on:r.name==='saved', badge:savedN>0?(savedN>99?'99+':String(savedN)):''},
+    {id:'library', href:'#/library', label:'Library', ic:'library', on:r.name==='library', badge:dsN>0?String(dsN):''},
+    {id:'more', act:'more-sheet', label:'More', ic:'menu', on:r.name==='stats'||r.name==='about'}
+  ];
+  nav.innerHTML=items.map(function(it){
+    var badge=it.badge?'<span class="bn-badge">'+esc(it.badge)+'</span>':'';
+    var inner='<span class="bn-ic">'+icon(it.ic,it.on&&it.ic==='bookmark'?'fill':'')+badge+'</span><span>'+esc(it.label)+'</span>';
+    if(it.act) return '<button type="button" class="bn-item'+(it.on?' on':'')+'" data-act="'+it.act+'" aria-label="'+esc(it.label)+'">'+inner+'</button>';
+    return '<a class="bn-item'+(it.on?' on':'')+'" href="'+it.href+'" aria-current="'+(it.on?'page':'false')+'">'+inner+'</a>';
+  }).join('');
+}
+function openMoreSheet(){
+  var s=S.settings;
+  openDialog(dialogHead('Menu')+
+    '<div class="dlg-body">'+
+      '<div class="setrow" style="padding-top:2px"><div class="t"><b>Theme</b></div>'+
+        '<div class="seg">'+['light','dark','system'].map(function(m){ return '<button type="button" data-act="theme" data-mode="'+m+'" data-theme-btn="'+m+'" class="'+(s.theme===m?'on':'')+'">'+esc(m[0].toUpperCase()+m.slice(1))+'</button>'; }).join('')+'</div></div>'+
+      '<div class="sheet-list">'+
+        '<button type="button" class="sheet-row" data-act="advanced">'+icon('sliders')+'<span>Advanced search</span></button>'+
+        '<button type="button" class="sheet-row" data-act="random">'+icon('spark')+'<span>Surprise me (Random fatwa)</span></button>'+
+        '<a class="sheet-row" href="#/stats" data-act="nav" data-to="stats">'+icon('stats')+'<span>Library statistics</span><span class="sub">'+nf(S.docs)+' records</span></a>'+
+        '<button type="button" class="sheet-row" data-act="settings">'+icon('settings')+'<span>Settings &amp; data backup</span></button>'+
+        '<a class="sheet-row" href="#/about" data-act="nav" data-to="about">'+icon('info')+'<span>About &amp; privacy</span></a>'+
+        '<button type="button" class="sheet-row" data-act="shortcuts">'+icon('keyboard')+'<span>Keyboard shortcuts</span></button>'+
+        (deferredInstallPrompt?'<button type="button" class="sheet-row" data-act="install-app">'+icon('download')+'<span>Install Fatwa Search app</span></button>':'')+
+      '</div>'+
+    '</div>');
+}
+
 /* ---------- app bar ---------- */
 function brandHTML(big){
   return '<a class="brand" href="#/" aria-label="Fatwa Search home">'+
@@ -1902,8 +2198,9 @@ function searchboxHTML(opts){
   return '<form class="searchbox '+(opts.hero?'xl':'slim')+'" data-searchbox role="search" autocomplete="off">'+
     icon('search','sb-icon')+
     '<input type="text" name="q" value="'+esc(opts.value||'')+'" placeholder="'+esc(opts.placeholder||'Search the library')+'" aria-label="Search fatawa" spellcheck="false" enterkeyhint="search" autocapitalize="off">'+
+    (opts.value?'':'<kbd class="sb-kbd" aria-hidden="true">/</kbd>')+
     '<button type="button" class="sb-btn" data-act="voice" title="Voice search" aria-label="Voice search" hidden>'+icon('mic')+'</button>'+
-    '<button type="button" class="sb-btn" data-act="clear-input" title="Clear" aria-label="Clear search" hidden>'+icon('x')+'</button>'+
+    '<button type="button" class="sb-btn" data-act="clear-input" title="Clear" aria-label="Clear search"'+(opts.value?'':' hidden')+'>'+icon('x')+'</button>'+
     '<button type="submit" class="sb-btn sb-go" aria-label="Search">'+icon('search')+'</button>'+
     '<div class="suggest" role="listbox" hidden></div></form>';
 }
@@ -1915,12 +2212,13 @@ function renderAppbar(r){
       '<div class="appbar-search">'+searchboxHTML({placeholder:'Search the library'})+'</div>'+
       '<div class="appbar-tools">'+
         '<button class="icon-btn" data-act="install-app" title="Install app" aria-label="Install app" hidden>'+icon('download')+'</button>'+
-        '<button class="icon-btn" data-act="nav" data-to="ask" title="Ask the library" aria-label="Ask the library">'+icon('spark')+'</button>'+
+        '<button class="icon-btn" data-act="nav" data-to="ask" title="Ask the library" aria-label="Ask the library" data-mobile-hide>'+icon('spark')+'</button>'+
+        '<button class="icon-btn" data-act="nav" data-to="saved" title="Saved &amp; Notes" aria-label="Saved &amp; Notes" data-desktop>'+icon('bookmark')+'</button>'+
         '<button class="icon-btn" data-act="nav" data-to="library" title="Library" aria-label="Library" data-desktop>'+icon('library')+'</button>'+
         '<button class="icon-btn" data-act="nav" data-to="stats" title="Statistics" aria-label="Statistics" data-desktop>'+icon('stats')+'</button>'+
         '<span class="sep" aria-hidden="true"></span>'+
-        '<button class="icon-btn" data-act="theme" title="Toggle theme" aria-label="Toggle theme" data-desktop>'+icon('moon')+'</button>'+
-        '<button class="icon-btn" data-act="settings" title="Settings" aria-label="Settings">'+icon('settings')+'</button>'+
+        '<button class="icon-btn" data-act="theme" title="Toggle theme" aria-label="Toggle theme">'+icon('moon')+'</button>'+
+        '<button class="icon-btn" data-act="settings" title="Settings" aria-label="Settings" data-desktop>'+icon('settings')+'</button>'+
       '</div></div>';
     wireSearchboxes(bar);
   }
@@ -1929,8 +2227,8 @@ function renderAppbar(r){
   if(show){
     $$('.icon-btn[data-to]',bar).forEach(function(b){ b.classList.toggle('on',b.dataset.to===r.name); });
     $$('.appbar-search .searchbox',bar).forEach(function(f){ f.classList.add('slim'); });
-    var inp=$('.appbar-search input',bar);
-    if(inp && r.name!=='search'){ inp.value=''; }
+    var inp=$('.appbar-search input',bar), cb=$('.appbar-search [data-act="clear-input"]',bar);
+    if(inp && r.name!=='search'){ inp.value=''; if(cb) cb.hidden=true; }
     var themeBtn=bar.querySelector('[data-act="theme"]');
     if(themeBtn) themeBtn.innerHTML=icon(document.documentElement.getAttribute('data-theme')==='dark'?'sun':'moon');
   }
@@ -2044,8 +2342,11 @@ function renderSuggest(st){
 function startVoice(input,form){
   var Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!Rec) return toast('Voice search is not available in this browser.','error');
-  var rec=new Rec(); rec.lang='ur-PK'; rec.interimResults=false; rec.maxAlternatives=1;
-  toast('Listening… speak your question');
+  var langMap={ur:'ur-PK',ar:'ar-SA',en:'en-US',fr:'fr-FR',id:'id-ID',tr:'tr-TR',hi:'hi-IN'};
+  var activeLang=(S.filters&&S.filters.lang&&S.filters.lang[0])||'';
+  var recLang=langMap[activeLang]||(isUrdu(input.value)?'ur-PK':(navigator.language||'en-US'));
+  var rec=new Rec(); rec.lang=recLang; rec.interimResults=false; rec.maxAlternatives=1;
+  toast('Listening ('+recLang+')… speak your question');
   rec.onresult=function(e){ var t=e.results[0][0].transcript||''; if(!t) return; input.value=t; input.dispatchEvent(new Event('input')); };
   rec.onerror=function(){ toast('Voice search did not work. Check microphone permission.','error'); };
   rec.onend=function(){};
@@ -2065,11 +2366,13 @@ function renderHome(view){
   var langs={};
   S.datasets.forEach(function(d){ (d.langs||[]).forEach(function(l){ langs[l]=(langs[l]||0)+d.count; }); });
   var recent=(S.history||[]).slice(0,7);
+  var isDark=document.documentElement.getAttribute('data-theme')==='dark';
   var html='<section class="hero"><div class="wrap hero-in">'+
     '<div class="home-tools">'+
       '<button class="icon-btn" data-act="install-app" title="Install app" aria-label="Install app" hidden>'+icon('download')+'</button>'+
-      '<button class="icon-btn" data-act="nav" data-to="library" title="Library" aria-label="Library">'+icon('library')+'</button>'+
-      '<button class="icon-btn" data-act="theme" title="Change theme" aria-label="Change theme">'+icon(S.settings.theme==='dark'?'sun':'moon')+'</button>'+
+      '<button class="icon-btn" data-act="nav" data-to="saved" title="Saved &amp; Notes" aria-label="Saved &amp; Notes" data-desktop>'+icon('bookmark')+'</button>'+
+      '<button class="icon-btn" data-act="nav" data-to="library" title="Library" aria-label="Library" data-desktop>'+icon('library')+'</button>'+
+      '<button class="icon-btn" data-act="theme" title="Change theme" aria-label="Change theme">'+icon(isDark?'sun':'moon')+'</button>'+
       '<button class="icon-btn" data-act="settings" title="Settings" aria-label="Settings">'+icon('settings')+'</button>'+
     '</div>'+
     '<div class="hero-logo">'+
@@ -2096,6 +2399,7 @@ function renderHome(view){
     '</div>'+
   '</div></section>'+
   '<div class="wrap">'+
+    '<div id="home-recent" class="home-recent" hidden></div>'+
     '<div class="home-grid">'+
       '<section class="card onboard" id="home-status">'+
         '<h2>'+icon('library')+' Your library</h2>'+homeStatusHTML()+
@@ -2118,6 +2422,20 @@ function renderHome(view){
   '</div>';
   view.innerHTML=html;
   updateStorageLabel();
+  hydrateHomeRecent();
+}
+async function hydrateHomeRecent(){
+  var el=$('#home-recent'); if(!el || !S.recentDocs || !S.recentDocs.length) return;
+  try{
+    var docs=(await idbGetMany('docs', S.recentDocs.slice(0,4))).filter(Boolean);
+    if(!docs.length || S.route.name!=='home') return;
+    el.hidden=false;
+    el.innerHTML='<div class="section-head" style="margin-top:8px"><h2>Continue reading</h2><a href="#/saved" data-act="saved-tab-nav" data-tab="recent">View all '+icon('right')+'</a></div>'+
+      '<div class="rel-grid">'+docs.map(function(d){
+        var t=d.t||(d.q?d.q.slice(0,100):'Untitled record'), u=isUrdu(t);
+        return '<a class="rel-card" href="#/fatwa/'+encodeURIComponent(d.uid)+'"><span class="rt'+(u?' urdu':'')+'" dir="'+(u?'rtl':'auto')+'">'+esc(t)+'</span><span class="rm">'+esc(d.i||'Source')+(d.y?' · '+d.y:'')+'</span></a>';
+      }).join('')+'</div>';
+  }catch(e){}
 }
 function homeStatusHTML(){
   if(S.indexing){
@@ -2167,7 +2485,7 @@ async function updateStorageLabel(){
 
 /* ---------- results ---------- */
 function renderResults(view){
-  var r=S.route, f=S.filters;
+  var f=S.filters;
   S.facets=null;
   document.title=S.query?('“'+S.query+'” — Fatwa Search'):'Fatwa Search';
   var inp=$('.appbar-search input');
@@ -2179,12 +2497,13 @@ function renderResults(view){
   view.innerHTML=
   tabsHTML()+
   '<div class="wrap search-body">'+
-    '<aside class="filters'+(S.filterOpen?' open':'')+'" id="filters">'+filtersHTML()+'</aside>'+
+    '<aside class="filters'+(S.filterOpen?' open':'')+'" id="filters" aria-label="Search filters">'+filtersHTML()+'</aside>'+
     '<div class="results-main" id="results-main">'+
       '<div class="results-toolbar">'+
         '<div class="res-meta" id="res-meta">Searching…</div>'+
         '<div class="toolbar-right">'+
           '<button class="btn btn-sm filters-toggle" data-act="toggle-filters">'+icon('filter')+' Filters'+(hasFilters(f)?' ('+countFilters(f)+')':'')+'</button>'+
+          '<button class="icon-btn'+(S.settings.compact?' on':'')+'" data-act="toggle-compact" title="Toggle compact view" aria-label="Toggle compact view" style="width:34px;height:34px">'+icon('density')+'</button>'+
           '<label class="sr-only" for="sort">Sort results</label>'+
           '<select class="select" id="sort">'+
             '<option value="relevance"'+(S.sort==='relevance'?' selected':'')+'>Relevance</option>'+
@@ -2194,6 +2513,7 @@ function renderResults(view){
         '</div>'+
       '</div>'+
       '<div class="applied" id="applied">'+appliedHTML()+'</div>'+
+      '<div id="ask-banner" hidden></div>'+
       '<div class="dym" id="dym" hidden></div>'+
       '<div id="result-list" class="result-list"></div>'+
       '<div id="no-results" hidden></div>'+
@@ -2208,26 +2528,27 @@ function renderResults(view){
 }
 function tabsHTML(){
   return '<div class="wrap search-head"><div class="tabs" role="tablist">'+
-    resultsTab('ask','Ask')+resultsTab('search','All')+resultsTab('saved','Saved')+resultsTab('library','Library')+resultsTab('stats','Statistics')+resultsTab('about','About')+
+    resultsTab('ask','Ask')+resultsTab('search','All')+resultsTab('saved','Saved',S.saved.length)+resultsTab('library','Library',S.datasets.length)+resultsTab('stats','Statistics')+resultsTab('about','About')+
   '</div></div>';
 }
-function resultsTab(name,label){
+function resultsTab(name,label,count){
   var on=S.route.name===name;
-  return '<a class="tab'+(on?' on':'')+'" role="tab" aria-selected="'+on+'" href="#/'+(name==='search'?('search/'+encodeURIComponent(S.query||'')):name)+'">'+label+'</a>';
+  var badge=count?'<span class="count">'+nf(count)+'</span>':'';
+  return '<a class="tab'+(on?' on':'')+'" role="tab" aria-selected="'+on+'" href="#/'+(name==='search'?('search/'+encodeURIComponent(S.query||'')):name)+'">'+label+badge+'</a>';
 }
-function countFilters(f){ return f.inst.length+f.lang.length+f.sect.length+f.fiqh.length+f.ds.length+(f.from?1:0)+(f.to?1:0)+(f.format?1:0); }
+function countFilters(f){ return f.inst.length+f.lang.length+f.sect.length+f.fiqh.length+(f.cat?f.cat.length:0)+f.ds.length+(f.from?1:0)+(f.to?1:0)+(f.format?1:0); }
 
 function appliedHTML(){
   var f=S.filters, out=[];
-  ['inst','sect','fiqh'].forEach(function(k){
-    f[k].forEach(function(v){ out.push('<button class="chip on" data-act="remove-filter" data-kind="'+k+'" data-value="'+esc(v)+'">'+esc(v)+'<span class="x">×</span></button>'); });
+  ['inst','sect','fiqh','cat'].forEach(function(k){
+    (f[k]||[]).forEach(function(v){ out.push('<button class="chip on" data-act="remove-filter" data-kind="'+k+'" data-value="'+esc(v)+'">'+(k==='cat'?'Category: ':'')+esc(v)+'<span class="x">×</span></button>'); });
   });
   f.lang.forEach(function(v){ out.push('<button class="chip on" data-act="remove-filter" data-kind="lang" data-value="'+esc(v)+'">'+esc(langLabel(v))+'<span class="x">×</span></button>'); });
   f.ds.forEach(function(v){ out.push('<button class="chip on" data-act="remove-filter" data-kind="ds" data-value="'+esc(v)+'">'+esc(v)+'<span class="x">×</span></button>'); });
   if(f.from) out.push('<button class="chip on" data-act="remove-filter" data-kind="from">After '+esc(f.from)+'<span class="x">×</span></button>');
   if(f.to) out.push('<button class="chip on" data-act="remove-filter" data-kind="to">Before '+esc(f.to)+'<span class="x">×</span></button>');
   if(f.format) out.push('<button class="chip on" data-act="remove-filter" data-kind="format">'+esc(formatLabel(f.format))+'<span class="x">×</span></button>');
-  var ops=String(S.query||'').match(/(?:^|\s)-?(?:inst|institution|site|lang|language|sect|fiqh|after|since|before|until|upto|is):(?:"[^"]*"|\S+)/gi)||[];
+  var ops=String(S.query||'').match(/(?:^|\s)-?(?:inst|institution|site|lang|language|sect|fiqh|cat|category|title|after|since|before|until|upto|is):(?:"[^"]*"|\S+)/gi)||[];
   ops.forEach(function(op){
     var tok=op.trim();
     if(!tok) return;
@@ -2240,7 +2561,8 @@ function formatLabel(f){ return f==='pdf'?'PDF answers only':f==='img'?'Image an
 
 function filtersHTML(){
   var f=S.filters;
-  return '<div class="filters-head"><h2>Filters</h2><button data-act="clear-filters">Clear all</button></div>'+
+  return '<div class="filters-handle" aria-hidden="true"></div>'+
+    '<div class="filters-head"><h2>Filters</h2><div style="display:flex;align-items:center;gap:4px"><button type="button" data-act="clear-filters">Clear all</button><button type="button" class="icon-btn filters-toggle" data-act="close-filters" aria-label="Close filters" style="width:32px;height:32px">'+icon('x')+'</button></div></div>'+
     '<details class="fgroup" open data-group="inst"><summary>Institution '+icon('chevron')+'</summary><div class="fopts" id="fopts-inst">'+instOptionsHTML()+'</div></details>'+
     '<details class="fgroup" open data-group="lang"><summary>Language '+icon('chevron')+'</summary><div class="fopts" id="fopts-lang">'+langOptionsHTML()+'</div></details>'+
     '<details class="fgroup" data-group="sect"><summary>Sect '+icon('chevron')+'</summary><div class="fopts" id="fopts-sect">'+sectOptionsHTML()+'</div></details>'+
@@ -2251,13 +2573,23 @@ function filtersHTML(){
     '<details class="fgroup"'+(f.format?' open':'')+' data-group="format"><summary>Format '+icon('chevron')+'</summary>'+
       '<div class="fopts">'+['','text','pdf','img'].map(function(v){
         return '<label class="fopt"><input type="radio" name="format" value="'+v+'"'+(f.format===v?' checked':'')+'> '+esc(v?formatLabel(v):'Any format')+'</label>';
-      }).join('')+'</div></details>';
+      }).join('')+'</div></details>'+
+    '<div class="filters-apply"><button type="button" class="btn btn-sm" data-act="clear-filters">Reset</button><button type="button" class="btn btn-sm btn-primary" data-act="close-filters">Show results</button></div>';
+}
+function mergeSelectedFacet(kind, values){
+  var sel=(S.filters&&S.filters[kind])||[];
+  var list=values.slice();
+  var seen={};
+  list.forEach(function(v){ seen[v.name]=1; });
+  sel.forEach(function(v){ if(!seen[v]){ seen[v]=1; list.unshift({name:v,count:0}); } });
+  return list;
 }
 function facetGroup(kind, values){
   var f=S.filters;
-  return values.map(function(v){
+  var list=mergeSelectedFacet(kind, values);
+  return list.map(function(v){
     var name=v.name, n=v.count;
-    var checked=f[kind].indexOf(name)>=0;
+    var checked=(f[kind]||[]).indexOf(name)>=0;
     return '<label class="fopt"><input type="checkbox" data-filter="'+kind+'" value="'+esc(name)+'"'+(checked?' checked':'')+'> <span class="lbl" title="'+esc(name)+'">'+esc(name||'Unknown')+'</span><span class="n">'+nf(n)+'</span></label>';
   }).join('');
 }
@@ -2265,12 +2597,14 @@ function instOptionsHTML(){
   if(S.facets&&S.facets.inst&&S.facets.inst.length) return facetGroup('inst',S.facets.inst);
   var names={};
   S.datasets.forEach(function(d){ names[d.inst||d.name]=1; });
+  (S.filters.inst||[]).forEach(function(n){ names[n]=1; });
   return Object.keys(names).map(function(n){
     return '<label class="fopt"><input type="checkbox" data-filter="inst" value="'+esc(n)+'"'+(S.filters.inst.indexOf(n)>=0?' checked':'')+'> <span class="lbl">'+esc(n)+'</span></label>';
   }).join('');
 }
 function langOptionsHTML(){
-  var vals=(S.facets&&S.facets.lang&&S.facets.lang.length)?S.facets.lang:[{name:'ur',count:0},{name:'en',count:0}];
+  var base=(S.facets&&S.facets.lang&&S.facets.lang.length)?S.facets.lang:[{name:'ur',count:0},{name:'en',count:0}];
+  var vals=mergeSelectedFacet('lang', base);
   return vals.map(function(v){
     return '<label class="fopt"><input type="checkbox" data-filter="lang" value="'+esc(v.name)+'"'+(S.filters.lang.indexOf(v.name)>=0?' checked':'')+'> <span class="lbl">'+esc(langLabel(v.name))+'</span><span class="n">'+nf(v.count)+'</span></label>';
   }).join('');
@@ -2354,10 +2688,18 @@ function renderResMeta(res){
   var took=(res.took/1000).toFixed(res.took<100?2:1);
   var scope=S.settings.answers!==false?'questions and answers':'questions';
   el.innerHTML='About <b>'+nf(res.total)+'</b> '+(res.total===1?'result':'results')+' ('+took+' seconds) · searching '+esc(scope)+' · '+nf(S.docs)+' documents';
+  var ab=$('#ask-banner');
+  if(ab){
+    if(S.query && S.query.trim().length>=3 && res.total>0 && S.page===1){
+      ab.hidden=false;
+      ab.className='ask-banner';
+      ab.innerHTML='<span class="ab-ic">'+icon('spark')+'</span><div class="ab-txt"><b>Want a cited summary for “'+esc(S.query.slice(0,80))+'”?</b><span>Assemble an answer directly from your matched fatwas (offline or free AI).</span></div><button type="button" class="btn btn-sm btn-primary" data-act="ask-from-search">'+icon('spark')+' Ask</button>';
+    } else { ab.hidden=true; ab.innerHTML=''; }
+  }
 }
 function renderDym(res){
   var el=$('#dym'); if(!el) return;
-  if(res.corrected && res.total===0){
+  if(res.corrected && res.total<=2){
     el.hidden=false;
     el.innerHTML='Did you mean <a href="'+searchURL(res.corrected,S.filters,S.sort,1)+'">'+esc(res.corrected)+'</a>?';
   } else { el.hidden=true; }
@@ -2373,37 +2715,64 @@ function renderRelated(res){
 }
 function noResultsHTML(){
   var q=S.query;
-  return '<div class="nores"><h2>No results for “'+esc(q)+'”</h2>'+
-    '<p>Try fewer or more general words, or turn off a filter. Search works in Urdu and English, and ignores diacritics.</p>'+
+  var missingCat=null;
+  (S.filters.inst||[]).forEach(function(name){
+    if(missingCat) return;
+    var found=CATALOG.filter(function(c){ return c.inst===name || c.name===name || c.short===name; })[0];
+    if(found && !found.pending && !S.datasets.some(function(d){ return d.id===found.id; })) missingCat=found;
+  });
+  var missingCTA=missingCat?'<div class="cta-card"><div class="grow"><b>“'+esc(missingCat.short||missingCat.name)+'” is not installed yet</b><span>'+nf(missingCat.count)+' records ('+bytes(missingCat.bytes)+') are available to download into this browser.</span></div><button type="button" class="btn btn-primary" data-act="ds-add" data-id="'+esc(missingCat.id)+'">'+icon('download')+' Add to library</button></div>':'';
+  return '<div class="nores"><h2>No results'+(q?' for “'+esc(q)+'”':'')+'</h2>'+missingCTA+
+    '<p>Try fewer or more general words, or turn off a filter. Search works across Urdu, Arabic and English, and ignores diacritics.</p>'+
     '<div class="tip"><b>Search tips</b><ul>'+
       '<li>Use quotes for an exact phrase: <kbd>“زکوٰۃ کا حکم”</kbd></li>'+
       '<li>Exclude a word with a minus: <kbd>-tax</kbd></li>'+
-      '<li>Filter by source: <kbd>inst:deoband</kbd>, language: <kbd>lang:ur</kbd></li>'+
-      '<li>Limit by year: <kbd>after:2015</kbd> or <kbd>before:2000</kbd></li>'+
+      '<li>Filter by source, title or category: <kbd>inst:deoband</kbd>, <kbd>title:zakat</kbd>, <kbd>cat:prayer</kbd>, <kbd>lang:ur</kbd></li>'+
+      '<li>Limit by year or format: <kbd>after:2015</kbd>, <kbd>before:2020</kbd>, <kbd>is:pdf</kbd></li>'+
       (hasFilters(S.filters)?'<li><button class="btn btn-sm" data-act="clear-filters">Clear all filters</button></li>':'')+
     '</ul></div></div>';
 }
 function queryContext(){
   var parsed=parseQuery(S.query||'');
-  var clause=parsed.clauses[0]||{terms:[],phrases:[]};
-  return { terms:clause.terms||[], phrases:clause.phrases||[] };
+  var clause=parsed.clauses[0]||{terms:[],phrases:[],title:[]};
+  return { terms:(clause.terms||[]).concat(clause.title||[]), phrases:clause.phrases||[] };
 }
 
 /* ---------- snippet + highlight ---------- */
-function inlineHighlight(text, needles){
-  if(!needles||!needles.length) return esc(text);
-  var nm=normWithMap(text), ranges=[], used={}, norm=nm.norm;
+function expandNeedles(needles){
+  var out=[], seen={};
+  (needles||[]).forEach(function(n){
+    if(!n) return;
+    if(n.indexOf(' ')>=0){ if(!seen[n]){ seen[n]=1; out.push(n); } return; }
+    conceptForms(n).forEach(function(f){ if(f && !seen[f]){ seen[f]=1; out.push(f); } });
+  });
+  out.sort(function(a,b){ return b.length-a.length; });
+  return out.slice(0,24);
+}
+function collectMatchRanges(norm, needles, maxPerNeedle){
+  var ranges=[], found={}, cap=maxPerNeedle||50;
   needles.forEach(function(t,i){
     if(!t) return;
-    var p=-1, guard=0;
-    while((p=norm.indexOf(t,p+1))>=0 && guard++<60){
-      ranges.push([p,p+t.length]); used[i]=1; p+=Math.max(1,t.length-1);
+    var leftLat=/^[a-z0-9]/.test(t), rightLat=/[a-z0-9]$/.test(t), p=-1, guard=0;
+    while((p=norm.indexOf(t,p+1))>=0 && guard++<cap){
+      if(leftLat && p>0 && norm.charCodeAt(p-1)!==32) continue;
+      if(rightLat && p+t.length<norm.length && norm.charCodeAt(p+t.length)!==32) continue;
+      ranges.push([p,p+t.length]); found[i]=1; p+=Math.max(1,t.length-1);
     }
   });
-  if(!ranges.length) return esc(text);
-  ranges.sort(function(a,b){ return a[0]-b[0]; });
+  ranges.sort(function(a,b){ return a[0]-b[0] || b[1]-a[1]; });
+  return { ranges:ranges, score:Object.keys(found).length };
+}
+function inlineHighlight(text, needles){
+  var s=String(text||'');
+  if(!needles||!needles.length||s.length>120000) return esc(s);
+  var exp=expandNeedles(needles);
+  if(!exp.length) return esc(s);
+  var nm=normWithMap(s);
+  var m=collectMatchRanges(nm.norm, exp, 60);
+  if(!m.ranges.length) return esc(s);
   var out='', pos=0;
-  ranges.forEach(function(r){
+  m.ranges.forEach(function(r){
     var a=nm.map[r[0]], b=nm.map[Math.min(nm.map.length-1,r[1]-1)]+1;
     if(a<pos || b<=a) return;
     out+=esc(nm.text.slice(pos,a))+'<mark>'+esc(nm.text.slice(a,b))+'</mark>';
@@ -2417,20 +2786,13 @@ function makeSnippet(doc,ctx){
   if(doc.q) fields.push({label:'Q',text:doc.q});
   if(doc.a) fields.push({label:'A',text:doc.a});
   if(!fields.length) return null;
-  var needles=(ctx.terms||[]).concat(ctx.phrases||[]);
+  var exp=expandNeedles((ctx.terms||[]).concat(ctx.phrases||[]));
   var best=null;
   fields.forEach(function(f){
-    var nm=normWithMap(f.text);
-    var norm=nm.norm, found={}, ranges=[];
-    needles.forEach(function(t,i){
-      if(!t) return;
-      var p=-1, guard=0;
-      while((p=norm.indexOf(t,p+1))>=0 && guard++<30){
-        ranges.push([p,p+t.length]); found[i]=1; p+=Math.max(1,t.length-1);
-      }
-    });
-    var score=Object.keys(found).length;
-    if(!best || score>best.score) best={ score:score, label:f.label, text:f.text, nm:nm, ranges:ranges };
+    var sample=f.text.length>25000?f.text.slice(0,25000):f.text;
+    var nm=normWithMap(sample);
+    var m=collectMatchRanges(nm.norm, exp, 30);
+    if(!best || m.score>best.score) best={ score:m.score, label:f.label, text:sample, nm:nm, ranges:m.ranges };
   });
   if(!best) return null;
   var norm=best.nm.norm;
@@ -2438,7 +2800,6 @@ function makeSnippet(doc,ctx){
   if(!best.ranges.length){
     return { label:best.label, html:esc(best.text.slice(0,maxLen))+(best.text.length>maxLen?'…':'') };
   }
-  best.ranges.sort(function(a,b){ return a[0]-b[0]; });
   var winStart=0, bestCount=-1;
   best.ranges.forEach(function(r){
     var s=Math.max(0,r[0]-90), e=Math.min(norm.length,s+maxLen), count=0, seen={};
@@ -2464,8 +2825,10 @@ function makeSnippet(doc,ctx){
   var pre=oStart>0?'…':'', suf=oEnd<best.text.length?'…':'';
   return { label:best.label, html:pre+out+suf };
 }
-function resultItemHTML(doc,ctx){
+function resultItemHTML(doc,ctx,opts){
+  opts=opts||{};
   var saved=S.saved.indexOf(doc.uid)>=0;
+  var note=(S.notes&&S.notes[doc.uid])||'';
   var title=doc.t||(doc.q?doc.q.slice(0,110):'Untitled record');
   var needleList=(ctx.terms||[]).concat(ctx.phrases||[]);
   var sn=makeSnippet(doc,ctx);
@@ -2474,6 +2837,7 @@ function resultItemHTML(doc,ctx){
   if(doc.l) badges.push('<span class="badge '+(doc.l==='ur'?'ur':'')+'">'+esc(langLabel(doc.l))+'</span>');
   if(doc.p) badges.push('<span class="badge pdf">PDF</span>');
   if(doc.img) badges.push('<span class="badge img">IMAGE</span>');
+  if(note) badges.push('<span class="badge warn">NOTE</span>');
   var meta=[];
   if(doc.i) meta.push(esc(doc.i));
   if(cats) meta.push(esc(cats));
@@ -2485,8 +2849,9 @@ function resultItemHTML(doc,ctx){
       '<span class="path" dir="auto">'+meta.slice(1).join(' › ')+'</span></div>'+
     '<h3 class="'+(isUrdu(title)?'urdu'+(S.settings.nastaliq?' nastaliq':''):'')+'" dir="'+(isUrdu(title)?'rtl':'auto')+'"><a href="#/fatwa/'+encodeURIComponent(doc.uid)+'">'+inlineHighlight(title,needleList)+'</a></h3>'+
     (sn?'<p class="snippet'+(isUrdu(sn.html)?' urdu':'')+'" dir="'+(isUrdu(sn.html)?'rtl':'ltr')+'"><span class="lbl" dir="ltr">'+sn.label+'</span>'+sn.html+'</p>':'')+
+    (opts.showNote&&note?'<div class="note-excerpt">'+icon('note')+'<span>'+esc(note.slice(0,220))+(note.length>220?'…':'')+'</span></div>':'')+
     '<div class="result-foot">'+badges.join(' ')+
-      '<span class="meta">'+esc(doc.m||'')+(doc.m?' · ':'')+(doc.y?String(doc.y):(doc.d?'':''))+'</span>'+
+      '<span class="meta">'+esc(doc.m||'')+(doc.m&&doc.y?' · ':'')+(doc.y?String(doc.y):'')+'</span>'+
       '<div class="acts">'+
         '<button data-act="save" data-uid="'+esc(doc.uid)+'" title="'+(saved?'Remove from saved':'Save')+'" aria-label="'+(saved?'Remove from saved':'Save')+'" class="'+(saved?'on':'')+'">'+icon('bookmark',saved?'fill':'')+'</button>'+
         '<button data-act="copy-link" data-uid="'+esc(doc.uid)+'" title="Copy link" aria-label="Copy link">'+icon('copy')+'</button>'+
@@ -2510,7 +2875,7 @@ function renderFacets(){
   var f=S.facets||{inst:[],lang:[],sect:[],fiqh:[]};
   var i=$('#fopts-inst'), l=$('#fopts-lang'), s=$('#fopts-sect'), q=$('#fopts-fiqh');
   if(i) i.innerHTML=f.inst&&f.inst.length?facetGroup('inst',f.inst):instOptionsHTML();
-  if(l) l.innerHTML=f.lang&&f.lang.length?langOptionsHTML():langOptionsHTML();
+  if(l) l.innerHTML=langOptionsHTML();
   if(s) s.innerHTML=f.sect&&f.sect.length?facetGroup('sect',f.sect):sectOptionsHTML();
   if(q) q.innerHTML=f.fiqh&&f.fiqh.length?facetGroup('fiqh',f.fiqh):fiqhOptionsHTML();
 }
@@ -2525,24 +2890,36 @@ async function renderReader(view, uid){
     return;
   }
   S.currentDoc=doc;
+  S.recentDocs=[uid].concat((S.recentDocs||[]).filter(function(x){ return x!==uid; })).slice(0,20);
+  idbPut('kv',{k:'recentDocs',v:S.recentDocs}).catch(function(){});
   S.readerBack=S.prevIds.length?searchURL(S.query,S.filters,S.sort,S.page):'#/';
   document.title=(doc.t||'Fatwa')+' — Fatwa Search';
   var idx=S.prevIds.indexOf(uid);
   var prev=idx>0?S.prevIds[idx-1]:null, next=idx>=0&&idx<S.prevIds.length-1?S.prevIds[idx+1]:null;
   var saved=S.saved.indexOf(uid)>=0;
+  var note=(S.notes&&S.notes[uid])||'';
   var cats=(doc.c||[]);
+  var words=((doc.q||'')+' '+(doc.a||'')).trim().split(/\s+/).filter(Boolean).length;
+  var readMins=words?Math.max(1,Math.round(words/190)):0;
   var meta=[];
   if(doc.id) meta.push('<span class="m">'+icon('tag')+' #'+esc(doc.id)+'</span>');
   if(doc.d) meta.push('<span class="m">'+icon('calendar')+' '+esc(doc.d)+'</span>');
   if(doc.m) meta.push('<span class="m">'+icon('user')+' '+esc(doc.m)+'</span>');
   if(doc.l) meta.push('<span class="m">'+icon('globe')+' '+esc(langLabel(doc.l))+'</span>');
   if(doc.s) meta.push('<span class="m">'+icon('shield')+' '+esc(doc.s)+'</span>');
-  var size=S.settings.readerSize||17;
-  var titleUrdu=isUrdu(doc.t||'');
+  if(readMins) meta.push('<span class="m">'+icon('clock')+' '+readMins+' min read</span>');
+  var titleText=doc.t||(doc.q?doc.q.slice(0,120):'Untitled record');
+  var titleUrdu=isUrdu(titleText);
+  var hasUrdu=titleUrdu||isUrdu(doc.q||'')||isUrdu(doc.a||'');
+  var ctx=S.query?queryContext():{terms:[],phrases:[]};
+  var needles=(ctx.terms||[]).concat(ctx.phrases||[]);
+  var hlOn=!!(S.query && needles.length && S.readerHighlight);
+  var qHtml=doc.q?(hlOn?inlineHighlight(doc.q,needles):esc(doc.q)):'';
+  var aHtml=doc.a?(hlOn?inlineHighlight(doc.a,needles):esc(doc.a)):'';
   view.innerHTML='<div class="wrap"><div class="reader">'+
     '<div class="reader-top">'+
       '<button class="icon-btn" data-act="back" title="Back" aria-label="Back">'+icon('back')+'</button>'+
-      '<span class="res-meta">'+(cidxLabel()) +'</span><span class="spacer"></span>'+
+      '<span class="res-meta">'+cidxLabel()+'</span><span class="spacer"></span>'+
       '<button class="icon-btn'+(saved?' on':'')+'" data-act="save" data-uid="'+esc(uid)+'" title="'+(saved?'Remove from saved':'Save')+'" aria-label="'+(saved?'Remove from saved':'Save')+'">'+icon('bookmark',saved?'fill':'')+'</button>'+
       '<button class="icon-btn" data-act="share" data-uid="'+esc(uid)+'" title="Share" aria-label="Share">'+icon('share')+'</button>'+
       '<button class="icon-btn" data-act="print" title="Print" aria-label="Print">'+icon('print')+'</button>'+
@@ -2551,17 +2928,29 @@ async function renderReader(view, uid){
       '<div class="reader-src"><span class="fav" style="width:22px;height:22px;border-radius:6px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:12px;font-weight:800">'+esc((doc.i||'F').replace(/^Darul\s+/i,'').slice(0,1).toUpperCase())+'</span>'+
         (doc.u?'<a href="'+esc(doc.u)+'" target="_blank" rel="noopener noreferrer">'+esc(doc.i||'Source')+'</a>':esc(doc.i||'Source'))+
         (cats.length?'<span style="color:var(--text-3)">› '+esc(cats.join(' › '))+'</span>':'')+'</div>'+
-      '<h1 class="'+(titleUrdu?'urdu'+(S.settings.nastaliq?' nastaliq':''):'')+'" dir="'+(titleUrdu?'rtl':'auto')+'">'+esc(doc.t||(doc.q?doc.q.slice(0,120):'Untitled record'))+'</h1>'+
+      '<h1 class="'+(titleUrdu?'urdu':'')+'" dir="'+(titleUrdu?'rtl':'auto')+'">'+(hlOn?inlineHighlight(titleText,needles):esc(titleText))+'</h1>'+
       '<div class="reader-meta">'+meta.join('')+'</div>'+
-      (doc.q?'<section class="qa q-block"><h2>Question</h2><div class="body'+(isUrdu(doc.q)?' urdu':'')+'" dir="auto" style="--reader-size:'+size+'px">'+esc(doc.q)+'</div></section>':'')+
-      (doc.a?'<section class="qa"><h2>Answer</h2><div class="body'+(isUrdu(doc.a)?' urdu':'')+'" dir="auto" style="--reader-size:'+(size+1)+'px">'+esc(doc.a)+'</div></section>':
-        '<section class="qa"><h2>Answer</h2><div class="body" style="color:var(--text-2)">This record has no machine-readable answer text.</div></section>')+
+      '<div class="reader-tools">'+
+        '<button type="button" class="chip" data-act="font-dec" title="Decrease text size" aria-label="Decrease text size">'+icon('minus')+' A</button>'+
+        '<button type="button" class="chip" data-act="font-inc" title="Increase text size" aria-label="Increase text size">'+icon('plus')+' A</button>'+
+        (hasUrdu?'<button type="button" class="chip'+(S.settings.nastaliq?' on':'')+'" data-act="toggle-nastaliq">Nastaliq</button>':'')+
+        (needles.length?'<button type="button" class="chip'+(S.readerHighlight?' on':'')+'" data-act="toggle-reader-hl">Highlight matches</button>':'')+
+        (doc.q&&doc.q.length>320&&doc.a?'<button type="button" class="chip" data-act="jump-answer">Jump to answer '+icon('chevron')+'</button>':'')+
+      '</div>'+
+      (doc.q?'<section class="qa q-block"><h2>Question</h2><div class="body'+(isUrdu(doc.q)?' urdu':'')+'" dir="auto">'+qHtml+'</div></section>':'')+
+      (doc.a?'<section class="qa a-block" id="reader-answer"><h2>Answer</h2><div class="body'+(isUrdu(doc.a)?' urdu':'')+'" dir="auto">'+aHtml+'</div></section>':
+        '<section class="qa a-block" id="reader-answer"><h2>Answer</h2><div class="body" style="color:var(--text-2)">This record has no machine-readable answer text.</div></section>')+
       '<div class="attach">'+
         (doc.p?'<a class="btn" href="'+esc(doc.p)+'" target="_blank" rel="noopener noreferrer">'+icon('file')+' Open PDF answer</a>':'')+
         (doc.img?'<a class="btn" href="'+esc(doc.img)+'" target="_blank" rel="noopener noreferrer">'+icon('file')+' Open image answer</a>':'')+
         (doc.u?'<a class="btn" href="'+esc(doc.u)+'" target="_blank" rel="noopener noreferrer">'+icon('external')+' View at source</a>':'')+
       '</div>'+
       (doc.img?'<div class="attach"><img src="'+esc(doc.img)+'" alt="Scanned answer" loading="lazy"></div>':'')+
+      '<section class="reader-notes"><h3>'+icon('note')+' Personal study note (stays on this device)</h3>'+
+        '<textarea id="reader-note-input" placeholder="Write a personal reminder, reference, or note about this fatwa…">'+esc(note)+'</textarea>'+
+        '<div class="reader-notes-acts"><button type="button" class="btn btn-sm btn-primary" data-act="save-note" data-uid="'+esc(uid)+'">'+icon('check')+' Save note</button>'+
+        (note?'<button type="button" class="btn btn-sm btn-danger" data-act="del-note" data-uid="'+esc(uid)+'">'+icon('trash')+' Delete note</button>':'')+
+        '</div></section>'+
       '<div class="reader-actions">'+
         '<button class="btn btn-sm" data-act="copy-record" data-uid="'+esc(uid)+'">'+icon('copy')+' Copy text</button>'+
         '<button class="btn btn-sm" data-act="copy-cite" data-uid="'+esc(uid)+'">'+icon('copy')+' Copy citation</button>'+
@@ -2570,10 +2959,27 @@ async function renderReader(view, uid){
       '</div>'+
       '<div class="reader-note">'+icon('info')+' A fatwa is a scholarly opinion for a specific question. It is not personal advice. For your own case, ask a qualified mufti. Always check the original source before you act.</div>'+
     '</article>'+
+    '<section class="reader-related" id="reader-related" hidden></section>'+
     '<div class="reader-nav">'+
       (prev?'<button class="btn" data-act="open" data-uid="'+esc(prev)+'">'+icon('left')+' Previous result</button>':'<span></span>')+
       (next?'<button class="btn" data-act="open" data-uid="'+esc(next)+'">Next result '+icon('right')+'</button>':'<span></span>')+
     '</div></div></div>';
+  loadRelatedFatwas(uid);
+}
+async function loadRelatedFatwas(uid){
+  if(!S.indexReady || !worker) return;
+  try{
+    var res=await workerSimilar(uid, 4);
+    if(!res || !res.ids || !res.ids.length || S.route.name!=='reader' || S.route.uid!==uid) return;
+    var docs=(await idbGetMany('docs', res.ids)).filter(Boolean);
+    if(!docs.length || S.route.name!=='reader' || S.route.uid!==uid) return;
+    var el=$('#reader-related'); if(!el) return;
+    el.hidden=false;
+    el.innerHTML='<h2>'+icon('book')+' Related fatwas</h2><div class="rel-grid">'+docs.map(function(d){
+      var t=d.t||(d.q?d.q.slice(0,100):'Untitled record'), u=isUrdu(t);
+      return '<a class="rel-card" href="#/fatwa/'+encodeURIComponent(d.uid)+'"><span class="rt'+(u?' urdu':'')+'" dir="'+(u?'rtl':'auto')+'">'+esc(t)+'</span><span class="rm">'+esc(d.i||'Source')+(d.y?' · '+d.y:'')+'</span></a>';
+    }).join('')+'</div>';
+  }catch(e){}
 }
 function cidxLabel(){ return S.query?'Results for “'+esc(S.query)+'”':'Library record'; }
 
@@ -3005,21 +3411,24 @@ function puterText(resp){
   if(typeof resp.toString==='function'){ var s=String(resp); if(s&&s!=='[object Object]') return s; }
   return '';
 }
-async function callLLMText(sys,user,cfg,maxTokens,temp){
+async function callLLMText(sys,user,cfg,maxTokens,temp,signal){
+  if(signal&&signal.aborted) throw new Error('aborted');
   if(!cfg.key && cfg.provider!=='ollama' && cfg.provider!=='puter') throw new Error('Add an API key under “Answer engine”, or switch to offline mode.');
   if(!cfg.model) throw new Error('Choose a model name under “Answer engine”.');
   var text='', r, j, mt=maxTokens||1400, tm=temp==null?0.2:temp;
   if(cfg.provider==='puter'){
     var pu=await loadPuter();
+    if(signal&&signal.aborted) throw new Error('aborted');
     var presp=await pu.ai.chat(
       [{role:'system',content:sys},{role:'user',content:user}],
       {model:cfg.model||AI_PROVIDERS.puter.model,temperature:tm,max_tokens:mt,normalize:true}
     );
+    if(signal&&signal.aborted) throw new Error('aborted');
     text=puterText(presp);
   } else if(cfg.provider==='gemini'){
     var model=cfg.model||AI_PROVIDERS.gemini.model;
     r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(cfg.key),{
-      method:'POST',headers:{'Content-Type':'application/json'},
+      method:'POST',headers:{'Content-Type':'application/json'},signal:signal,
       body:JSON.stringify({
         systemInstruction:{parts:[{text:sys}]},
         contents:[{role:'user',parts:[{text:user}]}],
@@ -3032,7 +3441,7 @@ async function callLLMText(sys,user,cfg,maxTokens,temp){
     text=parts.map(function(x){ return x.text||''; }).join('');
   } else if(cfg.provider==='anthropic'){
     r=await fetch('https://api.anthropic.com/v1/messages',{
-      method:'POST',
+      method:'POST',signal:signal,
       headers:{'Content-Type':'application/json','x-api-key':cfg.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
       body:JSON.stringify({model:cfg.model,max_tokens:mt,system:sys,messages:[{role:'user',content:user}]})
     });
@@ -3046,7 +3455,7 @@ async function callLLMText(sys,user,cfg,maxTokens,temp){
     if(cfg.key) headers.Authorization='Bearer '+cfg.key;
     if(cfg.provider==='openrouter'){ headers['HTTP-Referer']=location.origin; headers['X-Title']='Fatwa Search'; }
     r=await fetch(base+'/chat/completions',{
-      method:'POST',headers:headers,
+      method:'POST',headers:headers,signal:signal,
       body:JSON.stringify({model:cfg.model,messages:[{role:'system',content:sys},{role:'user',content:user}],temperature:tm,max_tokens:mt})
     });
     j=await r.json().catch(function(){ return {}; });
@@ -3072,7 +3481,7 @@ function parseAiQueries(raw){
   });
   return out.slice(0,7);
 }
-async function askExpandWithLLM(q,lang,cfg){
+async function askExpandWithLLM(q,lang,cfg,signal){
   var langs=(lang?[lang]:askInstalledLangs());
   if(!langs.length) langs=['ur','en'];
   var langNames=langs.map(langLabel).join(', ');
@@ -3082,12 +3491,12 @@ async function askExpandWithLLM(q,lang,cfg){
     '- Output ONLY a JSON array of 4 to 7 short search queries (2 to 4 words each), no explanation and no <thought> tags.\n'+
     '- Translate and adapt the question into authentic Islamic fiqh terminology in those target languages (e.g. Urdu/Arabic fiqh terms if Urdu/Arabic are listed, English terms if English is listed).\n'+
     '- Do not use boolean operators like OR/AND inside the strings.';
-  var raw=await callLLMText(sys,'Question: '+q,cfg,240,0);
+  var raw=await callLLMText(sys,'Question: '+q,cfg,240,0,signal);
   return parseAiQueries(raw);
 }
-async function askLLM(q,docs,terms,cfg){
+async function askLLM(q,docs,terms,cfg,signal){
   var p=askPrompt(q,docs);
-  var text=await callLLMText(p.sys,p.user,cfg,1400,0.2);
+  var text=await callLLMText(p.sys,p.user,cfg,1400,0.2,signal);
   if(!text) throw new Error('The provider returned an empty answer.');
   return {text:text,html:mdLite(text,docs)};
 }
@@ -3110,7 +3519,7 @@ function askAnswerHTML(q,docs,bodyHtml,meta){
     var m=[d.i,d.m,d.id?('#'+d.id):'',d.y?String(d.y):''].filter(Boolean).join(' · ');
     var stitle=d.t||d.q||'Untitled record';
     var u=isUrdu(stitle);
-    return '<div class="ans-src"><span class="n">'+(i+1)+'</span><div class="t'+(u?' urdu':'')+'"><a class="'+(u?'urdu'+(S.settings.nastaliq?' nastaliq':''):'')+'" dir="'+(u?'rtl':'auto')+'" href="#/fatwa/'+encodeURIComponent(d.uid)+'">'+esc(stitle)+'</a><div class="m" dir="ltr">'+esc(m)+'</div></div></div>';
+    return '<div class="ans-src"><span class="n">'+(i+1)+'</span><div class="t'+(u?' urdu':'')+'"><a class="'+(u?'urdu':'')+'" dir="'+(u?'rtl':'auto')+'" href="#/fatwa/'+encodeURIComponent(d.uid)+'">'+esc(stitle)+'</a><div class="m" dir="ltr">'+esc(m)+'</div></div></div>';
   }).join('');
   var cite=[main.i,main.m,main.id?('Fatwa #'+main.id):'',main.y?String(main.y):''].filter(Boolean).join(' · ');
   return '<div class="ans-card" tabindex="-1" role="region" aria-label="Answer">'+
@@ -3119,8 +3528,10 @@ function askAnswerHTML(q,docs,bodyHtml,meta){
     '<div class="ans-body'+(meta&&meta.rtl?' urdu':'')+'" dir="auto">'+bodyHtml+'</div>'+
     (cite?'<div class="ans-cite">'+icon('book')+' <span>Based on '+esc(cite)+'</span><a href="#/fatwa/'+encodeURIComponent(main.uid)+'" style="margin-left:auto">Read the full fatwa '+icon('right')+'</a></div>':'')+
     '<div class="ans-actions">'+
-      '<button class="btn btn-sm" data-act="ask-copy">'+icon('copy')+' Copy answer</button>'+
+      '<button type="button" class="btn btn-sm" data-act="ask-copy">'+icon('copy')+' Copy</button>'+
+      '<button type="button" class="btn btn-sm" data-act="ask-copy-cited">'+icon('copy')+' Copy with citations</button>'+
       '<a class="btn btn-sm" href="'+searchURL(q,emptyFilters(),'relevance',1)+'">'+icon('search')+' Search results</a>'+
+      '<button type="button" class="btn btn-sm" data-act="ask-clear">'+icon('x')+' New question</button>'+
       (main.u?'<a class="btn btn-sm" href="'+esc(main.u)+'" target="_blank" rel="noopener noreferrer">'+icon('external')+' Source website</a>':'')+
     '</div>'+
     '<div class="ans-srcs"><h3>Sources used</h3>'+srcs+'</div>'+
@@ -3138,6 +3549,7 @@ function askNoDocsHTML(q){
 }
 function askConfigHTML(){
   var c=askCfg();
+  var isAi=c.mode==='ai';
   var isPuter=c.provider==='puter';
   var opts=Object.keys(AI_PROVIDERS).map(function(k){ return '<option value="'+k+'"'+(c.provider===k?' selected':'')+'>'+esc(AI_PROVIDERS[k].label)+'</option>'; }).join('');
   var p=AI_PROVIDERS[c.provider]||{};
@@ -3148,43 +3560,54 @@ function askConfigHTML(){
         '<option value="extract"'+(c.mode==='extract'?' selected':'')+'>Offline — extract the closest fatwa text (no key, sends nothing)</option>'+
         '<option value="ai"'+(c.mode==='ai'?' selected':'')+'>AI — write a short cited answer (default: free $0 Puter model, no key)</option>'+
       '</select></div>'+
-      '<div class="field"><label for="ai-provider">Provider</label><select id="ai-provider">'+opts+'</select></div>'+
-      '<div class="field"><label for="ai-model">Model</label><input id="ai-model" list="ai-models" value="'+esc(c.model||'')+'" spellcheck="false" autocomplete="off" placeholder="'+esc(p.model||'model name')+'"></div>'+
+      '<div class="field" id="ai-prov-wrap"'+(isAi?'':' hidden')+'><label for="ai-provider">Provider</label><select id="ai-provider">'+opts+'</select></div>'+
+      '<div class="field" id="ai-model-wrap"'+(isAi?'':' hidden')+'><label for="ai-model">Model</label><input id="ai-model" list="ai-models" value="'+esc(c.model||'')+'" spellcheck="false" autocomplete="off" placeholder="'+esc(p.model||'model name')+'"></div>'+
       '<datalist id="ai-models">'+dl+'</datalist>'+
-      '<div class="field wide" id="ai-puter-note"'+(isPuter?'':' hidden')+' style="margin:0;padding:10px 12px;border:1px solid var(--line-soft);border-radius:10px;background:var(--bg);font-size:12.5px;color:var(--text-2);line-height:1.5">'+
+      '<div class="field wide" id="ai-puter-note"'+(isAi&&isPuter?'':' hidden')+' style="margin:0;padding:10px 12px;border:1px solid var(--line-soft);border-radius:10px;background:var(--bg);font-size:12.5px;color:var(--text-2);line-height:1.5">'+
         '<div style="display:flex;gap:8px;align-items:flex-start">'+icon('spark')+'<span>'+esc((AI_PROVIDERS.puter||{}).note||'')+' <a href="https://developer.puter.com" target="_blank" rel="noopener noreferrer">Powered by Puter</a> · <a href="https://developer.puter.com/ai/models/" target="_blank" rel="noopener noreferrer">models &amp; pricing</a></span></div>'+
       '</div>'+
-      '<div class="field wide" id="ai-key-wrap"'+(isPuter?' hidden':'')+'><label for="ai-key">API key — stored only on this device</label><input id="ai-key" type="password" value="'+esc(c.key||'')+'" spellcheck="false" autocomplete="off" placeholder="Paste your provider key"></div>'+
-      '<div class="field wide" id="ai-base-wrap"'+(isPuter?' hidden':'')+'><label for="ai-base">Base URL (Ollama or custom endpoint)</label><input id="ai-base" value="'+esc(c.base||'')+'" spellcheck="false" autocomplete="off" placeholder="https://api.example.com/v1"></div>'+
+      '<div class="field wide" id="ai-key-wrap"'+(isAi&&!isPuter?'':' hidden')+'><label for="ai-key">API key — stored only on this device</label><input id="ai-key" type="password" value="'+esc(c.key||'')+'" spellcheck="false" autocomplete="off" placeholder="Paste your provider key"></div>'+
+      '<div class="field wide" id="ai-base-wrap"'+(isAi&&!isPuter?'':' hidden')+'><label for="ai-base">Base URL (Ollama or custom endpoint)</label><input id="ai-base" value="'+esc(c.base||'')+'" spellcheck="false" autocomplete="off" placeholder="https://api.example.com/v1"></div>'+
       '<div class="wide" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">'+
-        '<label id="ai-remember-wrap" style="display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--text-2)"'+(isPuter?' hidden':'')+'><input type="checkbox" id="ai-remember"'+(c.remember?' checked':'')+'> Remember the key</label>'+
+        '<label id="ai-remember-wrap" style="display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--text-2)"'+(isAi&&!isPuter?'':' hidden')+'><input type="checkbox" id="ai-remember"'+(c.remember?' checked':'')+'> Remember the key</label>'+
         '<button type="button" class="btn btn-sm btn-primary" data-act="ask-save-ai">Save settings</button>'+
         '<span style="font-size:12px;color:var(--text-3)">AI mode sends your question and the retrieved excerpts to the provider. Offline mode sends nothing.</span>'+
       '</div>'+
     '</div>';
 }
-function askSyncProviderUI(){
+function askSyncProviderUI(resetModel){
+  var mode=($('#ai-mode')||{}).value||'extract';
+  var isAi=mode==='ai';
   var k=($('#ai-provider')||{}).value||'puter';
   var p=AI_PROVIDERS[k]||{}, isPuter=k==='puter';
-  var note=$('#ai-puter-note'), kw=$('#ai-key-wrap'), bw=$('#ai-base-wrap'), rw=$('#ai-remember-wrap');
-  if(note) note.hidden=!isPuter;
-  if(kw) kw.hidden=isPuter;
-  if(bw) bw.hidden=isPuter;
-  if(rw) rw.hidden=isPuter;
+  var pw=$('#ai-prov-wrap'), mw=$('#ai-model-wrap'), note=$('#ai-puter-note'), kw=$('#ai-key-wrap'), bw=$('#ai-base-wrap'), rw=$('#ai-remember-wrap');
+  if(pw) pw.hidden=!isAi;
+  if(mw) mw.hidden=!isAi;
+  if(note) note.hidden=!(isAi&&isPuter);
+  if(kw) kw.hidden=!(isAi&&!isPuter);
+  if(bw) bw.hidden=!(isAi&&!isPuter);
+  if(rw) rw.hidden=!(isAi&&!isPuter);
   var dl=$('#ai-models');
   if(dl) dl.innerHTML=(p.models||[]).map(function(m){ return '<option value="'+esc(m[0])+'">'+esc(m[1])+'</option>'; }).join('');
   var m=$('#ai-model'), b=$('#ai-base');
-  if(m) m.value=p.model||'';
-  if(b) b.value=p.base||'';
+  if(resetModel){
+    if(m) m.value=p.model||'';
+    if(b) b.value=p.base||'';
+  }
   if(m) m.placeholder=p.model||'model name';
+  var cfg=askReadCfg();
+  var sum=$('#ask-config summary');
+  if(sum) sum.innerHTML=icon('settings')+' Answer engine <span style="font-weight:400;color:var(--text-3)">· '+esc(askModeLabel(cfg))+'</span>';
 }
 function renderAsk(view){
   document.title='Ask — Fatwa Search';
   var cfg=askCfg();
-  var prefill='';
-  try{ prefill=(S.route.params&&S.route.params.get('q'))||''; }catch(e){}
-  if(S.askState&&S.askState.q) prefill=S.askState.q;
+  var urlQ='';
+  try{ urlQ=(S.route.params&&S.route.params.get('q'))||''; }catch(e){}
+  var prefill=urlQ || (S.askState&&S.askState.q) || '';
+  var showSavedOut=!!(S.askState&&S.askState.html&&(!urlQ||S.askState.q===urlQ));
   var langs=[['','Any language'],['en','English'],['ur','Urdu'],['ar','Arabic'],['fr','French'],['id','Indonesian'],['tr','Turkish']];
+  var recentAsk=(S.askHistory||[]).slice(0,4).map(function(q){ return '<button type="button" class="chip" data-act="ask-example" data-q="'+esc(q)+'">'+icon('clock')+' '+esc(q.slice(0,42))+(q.length>42?'…':'')+'</button>'; }).join('');
   var ex=ASK_EXAMPLES.map(function(x){ return '<button type="button" class="chip" data-act="ask-example" data-q="'+esc(x.q)+'">'+esc(x.label)+'</button>'; }).join('');
   view.innerHTML=tabsHTML()+'<div class="wrap"><div class="ask">'+
     '<div class="ask-head"><h1>Ask the library</h1><p>Type a full question. The app finds the closest fatwas in your library and answers from their text, with citations. Offline mode invents nothing and needs no account. AI mode defaults to $0 free Puter models — no API key.</p></div>'+
@@ -3194,12 +3617,13 @@ function renderAsk(view){
         '<label class="sr-only" for="ask-lang">Answer language</label>'+
         '<select class="select" id="ask-lang">'+langs.map(function(l){ return '<option value="'+l[0]+'"'+(cfg.lang===l[0]?' selected':'')+'>'+esc(l[1])+'</option>'; }).join('')+'</select>'+
         '<span class="grow"></span>'+
-        '<span style="font-size:12px;color:var(--text-3)">Ctrl + Enter</span>'+
+        (prefill?'<button class="btn btn-sm" type="button" data-act="ask-clear">Clear</button>':'')+
+        '<span style="font-size:12px;color:var(--text-3)" class="sb-kbd">Ctrl + Enter</span>'+
         '<button class="btn btn-primary" type="submit">'+icon('spark')+' Ask</button>'+
       '</div>'+
-      '<div class="ask-examples">'+ex+'</div>'+
+      '<div class="ask-examples">'+recentAsk+ex+'</div>'+
     '</form>'+
-    '<div id="ask-out" aria-live="polite">'+(S.askState&&S.askState.html?S.askState.html:'')+'</div>'+
+    '<div id="ask-out" aria-live="polite">'+(showSavedOut?S.askState.html:'')+'</div>'+
     '<details class="ask-config"'+(cfg.mode==='ai'?' open':'')+' id="ask-config">'+askConfigHTML()+'</details>'+
   '</div></div>';
   var form=$('#ask-form');
@@ -3208,15 +3632,23 @@ function renderAsk(view){
     var ta=$('#ask-q');
     if(ta) ta.addEventListener('keydown',function(e){ if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){ e.preventDefault(); runAsk(ta.value); } });
   }
+  var modeSel=$('#ai-mode');
+  if(modeSel) modeSel.addEventListener('change',function(){
+    askSyncProviderUI(false);
+    if(this.value==='ai'&&($('#ai-provider')||{}).value==='puter') loadPuter().catch(function(){});
+  });
   var prov=$('#ai-provider');
   if(prov) prov.addEventListener('change',function(){
-    askSyncProviderUI();
+    askSyncProviderUI(true);
     if(this.value==='puter'&&($('#ai-mode')||{}).value==='ai') loadPuter().catch(function(){});
   });
+  var modelInp=$('#ai-model');
+  if(modelInp) modelInp.addEventListener('input',function(){ askSyncProviderUI(false); });
   var langSel=$('#ask-lang');
   if(langSel) langSel.addEventListener('change',function(){ S.ai=Object.assign({},askCfg(),{lang:this.value}); });
   if(cfg.mode==='ai'&&cfg.provider==='puter') loadPuter().catch(function(){});
-  if(prefill && !S.askState) setTimeout(function(){ var t=$('#ask-q'); if(t) t.focus(); },30);
+  if(urlQ && (!S.askState || S.askState.q!==urlQ)) setTimeout(function(){ runAsk(urlQ); }, 40);
+  else if(prefill && !S.askState) setTimeout(function(){ var t=$('#ask-q'); if(t) t.focus(); },30);
 }
 function askFocusOut(out, scrollBlock){
   if(!out) return;
@@ -3228,10 +3660,15 @@ function askFocusOut(out, scrollBlock){
     }
   });
 }
+function askLoadHTML(text){
+  return '<div class="ask-load">'+icon('loader')+'<span style="flex:1">'+text+'</span><button type="button" class="btn btn-sm" data-act="ask-stop">'+icon('stop')+' Stop</button></div>';
+}
 async function runAsk(raw){
   var q=String(raw||'').replace(/\s+/g,' ').trim();
   if(!q){ toast('Type a question first.','error'); return; }
   var out=$('#ask-out'); if(!out) return;
+  if(S.askAbort){ try{ S.askAbort.abort(); }catch(e){} S.askAbort=null; }
+  var seq=++S.askSeq;
   if(!S.indexReady){
     S.askPending=q;
     var prepMsg=S.importJob?('Downloading & saving '+(S.importJob.entry.short||S.importJob.entry.name||'library')+'…'):'Building offline search index…';
@@ -3240,6 +3677,8 @@ async function runAsk(raw){
     return;
   }
   S.askPending=null;
+  var ctrl=new AbortController();
+  S.askAbort=ctrl;
   var cfg=askReadCfg();
   var lang=($('#ask-lang')||{}).value||'';
   S.ai=Object.assign({},cfg,{lang:lang});
@@ -3247,33 +3686,35 @@ async function runAsk(raw){
   if(cfg.mode==='ai'){
     var plabel0=(AI_PROVIDERS[cfg.provider]||{}).label||cfg.provider;
     var hint0=cfg.provider==='puter'?' — a Puter sign-in window may open the first time':'';
-    out.innerHTML='<div class="ask-load">'+icon('loader')+' Understanding your question with '+esc(plabel0)+esc(hint0)+'…</div>';
+    out.innerHTML=askLoadHTML('Understanding your question with '+esc(plabel0)+esc(hint0)+'…');
     askFocusOut(out,'nearest');
-    try{ aiQueries=await askExpandWithLLM(q,lang,cfg); }catch(e){
+    try{ aiQueries=await askExpandWithLLM(q,lang,cfg,ctrl.signal); }catch(e){
+      if(seq!==S.askSeq || ctrl.signal.aborted) return;
       var em=askErrText(e);
       if(/popup|sign.?in|auth|permission|cancelled|denied|credit|API key|401|402|403/i.test(em)) expandErr=e;
     }
-    if(S.route.name!=='ask') return;
+    if(seq!==S.askSeq || S.route.name!=='ask') return;
   }
-  out.innerHTML='<div class="ask-load">'+icon('loader')+' Searching '+nf(S.docs)+' fatwas…</div>';
+  out.innerHTML=askLoadHTML('Searching '+nf(S.docs)+' fatwas…');
   askFocusOut(out,'nearest');
   var docs=[];
   try{ docs=await askSearchDocs(q,lang,aiQueries); }catch(e){ console.error(e); }
-  if(S.route.name!=='ask') return;
-  if(!docs.length){ S.askState=null; out.innerHTML=askNoDocsHTML(q); askFocusOut(out,'start'); return; }
+  if(seq!==S.askSeq || S.route.name!=='ask') return;
+  if(!docs.length){ S.askAbort=null; S.askState=null; out.innerHTML=askNoDocsHTML(q); askFocusOut(out,'start'); return; }
   var terms=askTerms(q);
   var result=null;
   if(cfg.mode==='ai'){
     var plabel=(AI_PROVIDERS[cfg.provider]||{}).label||cfg.provider;
     var hint=cfg.provider==='puter'?' — a Puter sign-in window may open the first time':'';
-    out.innerHTML='<div class="ask-load">'+icon('loader')+' Reading '+nf(docs.length)+' fatwas and asking '+esc(plabel)+esc(hint)+'…</div>';
+    out.innerHTML=askLoadHTML('Reading '+nf(docs.length)+' fatwas and asking '+esc(plabel)+esc(hint)+'…');
     askFocusOut(out,'nearest');
     try{
       if(expandErr) throw expandErr;
-      var gen=await askLLM(q,docs,terms,cfg);
-      if(S.route.name!=='ask') return;
+      var gen=await askLLM(q,docs,terms,cfg,ctrl.signal);
+      if(seq!==S.askSeq || S.route.name!=='ask') return;
       result={docs:docs,body:gen.html,text:gen.text,label:plabel+' · '+(cfg.model||'model')};
     }catch(err){
+      if(seq!==S.askSeq || ctrl.signal.aborted || (err&&err.name==='AbortError') || String(err&&err.message)==='aborted') return;
       console.error(err);
       var ex=askExtractive(q,docs,terms);
       result={docs:[ex.main].concat(docs.filter(function(d){ return d!==ex.main; })),body:ex.html,text:ex.text,label:'offline extract',fallback:askErrText(err)};
@@ -3283,15 +3724,18 @@ async function runAsk(raw){
     var ex2=askExtractive(q,docs,terms);
     result={docs:[ex2.main].concat(docs.filter(function(d){ return d!==ex2.main; })),body:ex2.html,text:ex2.text,label:'offline extract'};
   }
-  if(S.route.name!=='ask') return;
+  if(seq!==S.askSeq || S.route.name!=='ask') return;
+  S.askAbort=null;
   var rtl=mostlyRtl(result.text||String((result.docs[0]||{}).a||''));
   var html=askAnswerHTML(q,result.docs,result.body,{label:result.label,rtl:rtl,fallback:result.fallback});
-  S.askState={q:q,html:html,text:result.text};
+  S.askState={q:q,html:html,text:result.text,docs:result.docs};
   var o=$('#ask-out');
   if(o){ o.innerHTML=html; askFocusOut(o,'start'); }
   if(S.settings.history!==false){
     S.history=[q].concat(S.history.filter(function(h){ return h!==q; })).slice(0,12);
+    S.askHistory=[q].concat((S.askHistory||[]).filter(function(h){ return h!==q; })).slice(0,6);
     idbPut('kv',{k:'history',v:S.history}).catch(function(){});
+    idbPut('kv',{k:'askHistory',v:S.askHistory}).catch(function(){});
   }
 }
 async function saveAIConfig(){
@@ -3312,24 +3756,59 @@ async function saveAIConfig(){
   if(!cfg.remember) toSave.key='';
   S.ai=cfg;
   try{ await idbPut('kv',{k:'ai',v:toSave}); }catch(e){ console.error(e); }
-  var sum=$('#ask-config summary');
-  if(sum) sum.innerHTML=icon('settings')+' Answer engine <span style="font-weight:400;color:var(--text-3)">· '+esc(askModeLabel(cfg))+'</span>';
+  askSyncProviderUI(false);
   if(cfg.mode==='ai'&&cfg.provider==='puter') loadPuter().catch(function(){});
   toast('Answer settings saved.');
 }
 
 /* ---------- saved ---------- */
 async function renderSaved(view){
-  document.title='Saved — Fatwa Search';
-  var docs=await idbGetMany('docs',S.saved.slice().reverse());
+  document.title='Saved & Notes — Fatwa Search';
+  var tab=S.savedTab||'saved';
+  var noteKeys=Object.keys(S.notes||{}).filter(function(k){ return S.notes[k]&&String(S.notes[k]).trim(); });
+  var uidList=tab==='notes'?noteKeys:(tab==='recent'?(S.recentDocs||[]):S.saved.slice().reverse());
+  var docs=(await idbGetMany('docs',uidList)).filter(Boolean);
   if(S.route.name!=='saved') return;
-  docs=docs.filter(Boolean);
-  var ctx={terms:[],phrases:[]};
-  view.innerHTML=tabsHTML()+'<div class="wrap"><div class="page-head"><h1>Saved fatwas</h1><p>'+
-    (docs.length?nf(docs.length)+' '+(docs.length===1?'record':'records')+' saved on this device.':'Records you save appear here, on this device only.')+'</p></div>'+
-    (docs.length?'<div style="display:flex;justify-content:flex-end;margin-bottom:6px"><button class="btn btn-sm btn-danger" data-act="clear-saved">'+icon('trash')+' Clear all saved</button></div>':'')+
-    '<div class="result-list">'+(docs.length?docs.map(function(d){return resultItemHTML(d,ctx);}).join(''):
-      '<div class="empty"><p>Nothing saved yet. Use the '+icon('bookmark')+' icon on any result or in the reader.</p><a class="btn btn-primary" href="#/">Search the library</a></div>')+'</div></div>';
+  S.savedDocsCache=docs;
+  var tabLabels={saved:'Saved fatwas',notes:'Personal notes',recent:'Recently viewed'};
+  view.innerHTML=tabsHTML()+'<div class="wrap"><div class="page-head"><h1>'+esc(tabLabels[tab]||'Saved')+'</h1><p>Bookmarks, study notes, and reading history stay strictly on this device.</p></div>'+
+    '<div class="saved-bar">'+
+      '<div class="seg" role="tablist">'+
+        '<button type="button" data-act="saved-tab" data-tab="saved" class="'+(tab==='saved'?'on':'')+'">Saved ('+nf(S.saved.length)+')</button>'+
+        '<button type="button" data-act="saved-tab" data-tab="notes" class="'+(tab==='notes'?'on':'')+'">Notes ('+nf(noteKeys.length)+')</button>'+
+        '<button type="button" data-act="saved-tab" data-tab="recent" class="'+(tab==='recent'?'on':'')+'">Recent ('+nf((S.recentDocs||[]).length)+')</button>'+
+      '</div>'+
+      (docs.length?'<div class="lib-search"><span style="display:contents">'+icon('search')+'</span><input id="saved-search" type="search" value="'+esc(S.savedQuery||'')+'" placeholder="Filter '+esc(tab)+'…" aria-label="Filter items"></div>':'')+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-left:auto">'+
+        (tab==='saved'&&docs.length?'<button type="button" class="btn btn-sm" data-act="export-saved">'+icon('download')+' Export Markdown</button><button type="button" class="btn btn-sm btn-danger" data-act="clear-saved">'+icon('trash')+' Clear saved</button>':'')+
+        (tab==='recent'&&docs.length?'<button type="button" class="btn btn-sm btn-danger" data-act="clear-recent">'+icon('trash')+' Clear recent</button>':'')+
+      '</div>'+
+    '</div>'+
+    '<div id="saved-list" class="result-list"></div></div>';
+  paintSavedList();
+  var inp=$('#saved-search');
+  if(inp) inp.addEventListener('input',function(){ S.savedQuery=this.value; paintSavedList(); });
+}
+function paintSavedList(){
+  var host=$('#saved-list'); if(!host) return;
+  var tab=S.savedTab||'saved';
+  var q=normalise(S.savedQuery||'');
+  var docs=S.savedDocsCache||[];
+  if(q){
+    docs=docs.filter(function(d){
+      var hay=normalise((d.t||'')+' '+(d.q||'')+' '+(d.i||'')+' '+(S.notes&&S.notes[d.uid]||''));
+      return hay.indexOf(q)>=0;
+    });
+  }
+  var ctx=q?{terms:q.split(' '),phrases:[]}:{terms:[],phrases:[]};
+  if(!docs.length){
+    var emptyMsg=S.savedQuery?'No items matched “'+esc(S.savedQuery)+'”.':
+      (tab==='notes'?'No personal notes yet. Open any fatwa to add a private study note.':
+       (tab==='recent'?'Fatwas you open will appear here for quick access.':'Nothing saved yet. Tap the bookmark icon on any result or inside the reader.'));
+    host.innerHTML='<div class="empty"><p>'+emptyMsg+'</p><a class="btn btn-primary" href="#/">Search the library</a></div>';
+    return;
+  }
+  host.innerHTML=docs.map(function(d){ return resultItemHTML(d,ctx,{showNote:true}); }).join('');
 }
 
 /* ---------- statistics ---------- */
@@ -3349,28 +3828,30 @@ async function renderStats(view){
   yearRows.sort(function(a,b){ return a[0]-b[0]; });
   var decades={};
   yearRows.forEach(function(r){ var d=Math.floor(r[0]/10)*10; decades[d]=(decades[d]||0)+r[1]; });
-  function bars(obj,limit){
-    var rows=Object.keys(obj).map(function(k){return [k,obj[k]];}).sort(function(a,b){return b[1]-a[1];}).slice(0,limit||8);
-    var max=rows.length?rows[0][1]:1;
+  function bars(items,limit,filterKind){
+    var rows=items.slice().sort(function(a,b){return b.count-a.count;}).slice(0,limit||8);
+    var max=rows.length?rows[0].count:1;
     if(!rows.length) return '<p class="center-note">No data yet.</p>';
     return '<div class="bars">'+rows.map(function(r){
-      return '<div class="bar-row"><span class="lbl" title="'+esc(r[0])+'">'+esc(r[0]||'Unknown')+'</span><span class="bar"><i style="width:'+Math.max(2,r[1]/max*100)+'%"></i></span><span class="n">'+nf(r[1])+'</span></div>';
+      var click=filterKind?' class="bar-row clickable" data-act="stat-filter" data-kind="'+filterKind+'" data-val="'+esc(r.val)+'" title="Search '+esc(r.label)+'"':' class="bar-row"';
+      return '<div'+click+'><span class="lbl" title="'+esc(r.label)+'">'+esc(r.label||'Unknown')+'</span><span class="bar"><i style="width:'+Math.max(2,r.count/max*100)+'%"></i></span><span class="n">'+nf(r.count)+'</span></div>';
     }).join('')+'</div>';
   }
-  var dsBars={};
-  S.datasets.slice().sort(function(a,b){return b.count-a.count;}).forEach(function(d){ dsBars[d.short||d.inst||d.name]=d.count; });
-  var decadeObj={}; Object.keys(decades).sort().forEach(function(d){ decadeObj[d+'s']=decades[d]; });
-  view.innerHTML=tabsHTML()+'<div class="wrap"><div class="page-head"><h1>Library statistics</h1><p>Everything is counted from the records stored in this browser.</p></div>'+
+  var dsItems=S.datasets.map(function(d){ return {label:d.short||d.inst||d.name, val:d.inst||d.name, count:d.count||0}; });
+  var langItems=Object.keys(langs).map(function(k){ return {label:langLabel(k), val:k, count:langs[k]}; });
+  var sectItems=Object.keys(sects).map(function(k){ return {label:k, val:k, count:sects[k]}; });
+  var decadeItems=Object.keys(decades).sort().map(function(d){ return {label:d+'s', val:d, count:decades[d]}; });
+  view.innerHTML=tabsHTML()+'<div class="wrap"><div class="page-head"><h1>Library statistics</h1><p>Everything is counted from the records stored in this browser. Tap any institution, language, or school bar to search it.</p></div>'+
     '<div class="stat-grid">'+
       '<div class="stat"><b>'+nf(total)+'</b><span>Records indexed</span></div>'+
       '<div class="stat"><b>'+nf(dss)+'</b><span>Institutions</span></div>'+
       '<div class="stat"><b>'+nf(Object.keys(langs).length)+'</b><span>Languages</span></div>'+
       '<div class="stat"><b>'+nf(S.saved.length)+'</b><span>Saved records</span></div>'+
     '</div>'+
-    '<div class="panel"><h2>'+icon('stats')+' Records by institution</h2>'+bars(dsBars,20)+'</div>'+
-    '<div class="panel"><h2>'+icon('globe')+' By language</h2>'+bars(langs,8)+'</div>'+
-    '<div class="panel"><h2>'+icon('shield')+' By school (sect)</h2>'+bars(sects,8)+'</div>'+
-    '<div class="panel"><h2>'+icon('calendar')+' Records by decade</h2>'+bars(decadeObj,12)+'</div>'+
+    '<div class="panel"><h2>'+icon('stats')+' Records by institution</h2>'+bars(dsItems,20,'inst')+'</div>'+
+    '<div class="panel"><h2>'+icon('globe')+' By language</h2>'+bars(langItems,8,'lang')+'</div>'+
+    '<div class="panel"><h2>'+icon('shield')+' By school (sect)</h2>'+bars(sectItems,8,'sect')+'</div>'+
+    '<div class="panel"><h2>'+icon('calendar')+' Records by decade</h2>'+bars(decadeItems,12,'')+'</div>'+
     '<div class="panel"><h2>'+icon('file')+' Answer format</h2><div class="chips" style="margin-top:12px">'+
       '<span class="badge">Text '+nf(formats.text||0)+'</span><span class="badge pdf">PDF '+nf(formats.pdf||0)+'</span><span class="badge img">Image '+nf(formats.img||0)+'</span>'+
     '</div></div>'+
@@ -3442,6 +3923,8 @@ function settingsDialog(){
         '<div style="display:flex;align-items:center;gap:8px"><input type="range" min="15" max="24" step="1" value="'+(s.readerSize||17)+'" data-set="readerSize" aria-label="Reader text size"><output id="rs-out">'+(s.readerSize||17)+'px</output></div></div>'+
       '<div class="setrow"><div class="t"><b>Nastaliq titles</b><span>Use a Nastaliq font for Urdu titles when the system has one.</span></div>'+
         '<label class="switch"><input type="checkbox" data-set="nastaliq"'+(s.nastaliq?' checked':'')+'><i></i></label></div>'+
+      '<div class="setrow"><div class="t"><b>Compact results</b><span>Show tighter spacing and 2-line snippets to scan more results at once.</span></div>'+
+        '<label class="switch"><input type="checkbox" data-set="compact"'+(s.compact?' checked':'')+'><i></i></label></div>'+
       '<div class="setrow"><div class="t"><b>Results per page</b><span>More results take a little longer to render.</span></div>'+
         '<select class="select" data-set="pageSize">'+[10,20,30,50].map(function(n){return '<option value="'+n+'"'+(s.pageSize===n?' selected':'')+'>'+n+'</option>';}).join('')+'</select></div>'+
       '<div class="setrow"><div class="t"><b>Search inside answers</b><span>Include full answer text in the index. Uses more memory; large libraries take longer to prepare.</span></div>'+
@@ -3452,8 +3935,9 @@ function settingsDialog(){
         '<label class="switch"><input type="checkbox" data-set="history"'+(s.history!==false?' checked':'')+'><i></i></label></div>'+
       '<div class="setrow"><div class="t"><b>Default library download</b><span>Start the Banuri Town download automatically on a first visit with an empty library.</span></div>'+
         '<label class="switch"><input type="checkbox" data-set="autoDefault"'+(s.autoDefault!==false?' checked':'')+'><i></i></label></div>'+
-      '<div class="setrow"><div class="t"><b>Data tools</b><span>Move settings to another browser profile, or clear what is on this device.</span></div>'+
-        '<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn btn-sm" data-act="export-profile">'+icon('download')+' Export settings</button>'+
+      '<div class="setrow"><div class="t"><b>Data tools</b><span>Back up or restore settings, saved bookmarks and personal notes, or clear local data.</span></div>'+
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn btn-sm" data-act="export-profile">'+icon('download')+' Export backup</button>'+
+        '<button class="btn btn-sm" data-act="import-profile">'+icon('upload')+' Import backup</button>'+
         '<button class="btn btn-sm" data-act="clear-history">Clear history</button>'+
         '<button class="btn btn-sm btn-danger" data-act="clear-all">Clear library</button></div></div>'+
     '</div>'+
@@ -3537,31 +4021,59 @@ function fmtCount(n){ return n?nf(n):'—'; }
 function renderLibrary(view){
   document.title='Library — Fatwa Search';
   var installed={}; S.datasets.forEach(function(d){ installed[d.id]=d; });
-  var avail=CATALOG.filter(function(c){ return !installed[c.id]; });
+  var availCount=CATALOG.filter(function(c){ return !installed[c.id]; }).length;
   var installedRows=S.datasets.slice().sort(function(a,b){ return (b.count||0)-(a.count||0); }).map(function(d){ return dsRow(d,true); }).join('');
-  var availRows=avail.map(function(c){
-    return dsRow(installed[c.id]||c,false,c);
+  var langChips=[['','All'],['ur','Urdu'],['en','English'],['ar','Arabic'],['other','Other']].map(function(it){
+    return '<button type="button" class="chip'+((S.libLang||'')===it[0]?' on':'')+'" data-act="lib-lang" data-lang="'+it[0]+'">'+it[1]+'</button>';
   }).join('');
   view.innerHTML=tabsHTML()+'<div class="wrap"><div class="page-head"><h1>Library</h1><p>Download datasets into this browser, or import a dataset file. New folders that use the same <b>*_qa.jsonl</b> schema work the same way.</p></div>'+
     '<div class="panel"><h2>'+icon('download')+' Storage on this device</h2><div class="storage" id="storage-box"><div class="empty">Reading storage…</div></div>'+
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center">'+icon('shield')+
         '<button class="btn btn-sm" data-act="persist">Keep data on this device</button><span style="font-size:12.5px;color:var(--text-3);align-self:center">Ask the browser not to clear the library under storage pressure.</span></div></div>'+
-    '<div class="panel"><h2>'+icon('library')+' Installed '+('<span class="badge" style="margin-left:4px">'+nf(S.datasets.length)+'</span>')+'</h2>'+
+    '<div class="panel"><h2>'+icon('library')+' Installed <span class="badge" style="margin-left:4px">'+nf(S.datasets.length)+'</span></h2>'+
       '<div class="ds-list">'+(installedRows||'<div class="empty">Nothing installed yet. Add the default library below.</div>')+'</div></div>'+
-    '<div class="panel"><h2>'+icon('globe')+' Available datasets</h2><p class="sub">Counts and sizes come from each folder\'s status file. Download the ones you need.</p>'+
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-sm" data-act="refresh-catalog">'+icon('refresh')+' Refresh catalogue</button></div>'+
-      '<div class="ds-list">'+availRows+'</div></div>'+
-    '<div class="panel" id="import-panel"><h2>'+icon('upload')+' Import data</h2><p class="sub">Use a local file, a whole folder, or a direct URL. Files must be JSON Lines (one record per line) or a JSON array.</p>'+
+    '<div class="panel"><h2>'+icon('globe')+' Available datasets <span class="badge" id="avail-ds-count" style="margin-left:4px">'+nf(availCount)+'</span></h2><p class="sub">Counts and sizes come from each folder\'s status file. Filter by language or search by institution, place, or school.</p>'+
+      '<div class="lib-bar">'+
+        '<div class="lib-search"><span style="display:contents">'+icon('search')+'</span><input id="lib-search" type="search" value="'+esc(S.libQuery||'')+'" placeholder="Filter datasets by name, place, sect, fiqh…" aria-label="Filter available datasets"></div>'+
+        '<button class="btn btn-sm" data-act="refresh-catalog">'+icon('refresh')+' Refresh</button>'+
+      '</div>'+
+      '<div class="chips" style="margin-top:10px">'+langChips+'</div>'+
+      '<div class="ds-list" id="avail-ds-list"></div></div>'+
+    '<div class="panel" id="import-panel"><h2>'+icon('upload')+' Import data</h2><p class="sub">Use a local file (.jsonl, .json, or .gz), a whole folder, or a direct URL.</p>'+
       '<div class="imp-grid">'+
-        '<button class="imp" data-act="import-files">'+icon('file')+'<b>Choose files</b><span>.jsonl or .json</span></button>'+
+        '<button class="imp" data-act="import-files">'+icon('file')+'<b>Choose files</b><span>.jsonl, .json, or .gz</span></button>'+
         '<button class="imp" data-act="import-folder">'+icon('folder')+'<b>Choose a folder</b><span>Reads *_qa.jsonl inside</span></button>'+
         '<button class="imp" data-act="import-url">'+icon('globe')+'<b>From a URL</b><span>Direct link to a dataset</span></button>'+
       '</div>'+
       '<div id="dropzone" style="margin-top:12px;border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--text-3);font-size:13px">Or drag files or a folder here</div>'+
     '</div>'+
     '<p class="legend" style="margin:14px 0 40px">Removing a dataset deletes its records from this browser only. The source files on your disk or website are not touched.</p></div>';
+  filterLibraryList();
+  var ls=$('#lib-search');
+  if(ls) ls.addEventListener('input',function(){ S.libQuery=this.value; filterLibraryList(); });
   updateStorageBox();
   bindDropzone();
+}
+function filterLibraryList(){
+  var host=$('#avail-ds-list'); if(!host) return;
+  var installed={}; S.datasets.forEach(function(d){ installed[d.id]=d; });
+  var q=normalise(S.libQuery||'');
+  var lang=S.libLang||'';
+  var list=CATALOG.filter(function(c){
+    if(installed[c.id]) return false;
+    if(lang){
+      var ls=c.langs||[];
+      if(lang==='other'){ if(!ls.some(function(x){ return x!=='ur'&&x!=='en'&&x!=='ar'; })) return false; }
+      else if(ls.indexOf(lang)<0) return false;
+    }
+    if(q){
+      var hay=normalise((c.short||'')+' '+(c.name||'')+' '+(c.place||'')+' '+(c.sect||'')+' '+(c.fiqh||'')+' '+(c.langs||[]).map(langLabel).join(' '));
+      if(hay.indexOf(q)<0) return false;
+    }
+    return true;
+  });
+  var cnt=$('#avail-ds-count'); if(cnt) cnt.textContent=nf(list.length);
+  host.innerHTML=list.length?list.map(function(c){ return dsRow(c,false,c); }).join(''):'<div class="empty">No available datasets match this filter.</div>';
 }
 function dsRow(d,installed,cat){
   var c=cat||d;
@@ -3791,6 +4303,9 @@ function dataMirrorStream(parts, job){
   var PREFETCH=2;
   var current=0, reader=null, closed=false, liveCtrl=null;
   var prefetched=new Map(), controllers=new Map();
+  if(job&&job.abortCtrl&&job.abortCtrl.signal){
+    job.abortCtrl.signal.addEventListener('abort',function(){ closed=true; abortAll(); },{once:true});
+  }
   function tickNet(n){
     if(!job) return;
     job.netLoaded=(job.netLoaded||0)+n;
@@ -3891,11 +4406,26 @@ function dataMirrorStream(parts, job){
   });
 }
 async function resolveSource(entry, job){
-  if(entry.fileObj) return {kind:(/\.json$/i.test(entry.fileObj.name)&&!/\.jsonl$/i.test(entry.fileObj.name))?'json':'lines', stream:entry.fileObj.stream(), size:entry.fileObj.size, compressedSize:0};
+  var sig=job&&job.abortCtrl?job.abortCtrl.signal:undefined;
+  if(entry.fileObj){
+    var fname=entry.fileObj.name||'';
+    var st=entry.fileObj.stream?entry.fileObj.stream():new Response(entry.fileObj).body;
+    var isGz=/\.gz$/i.test(fname);
+    if(isGz){
+      if(typeof DecompressionStream==='undefined') throw new Error('This browser cannot decompress .gz files. Extract it first, then import.');
+      st=st.pipeThrough(new DecompressionStream('gzip'));
+    }
+    var baseName=fname.replace(/\.gz$/i,'');
+    return {kind:(/\.json$/i.test(baseName)&&!/\.jsonl$/i.test(baseName))?'json':'lines', stream:st, size:isGz?0:entry.fileObj.size, compressedSize:isGz?entry.fileObj.size:0};
+  }
   if(entry.srcUrl){
-    var rr=await fetch(entry.srcUrl);
+    var rr=await fetch(entry.srcUrl,{signal:sig});
     if(!rr.ok) throw new Error('The server answered '+rr.status+'.');
-    return {kind:/\.json$/i.test(entry.srcUrl)&&!/\.jsonl$/i.test(entry.srcUrl)?'json':'lines', stream:rr.body, size:+(rr.headers.get('content-length')||0), url:entry.srcUrl, compressedSize:0};
+    var stUrl=rr.body;
+    var isUrlGz=/\.gz(?:\?|$)/i.test(entry.srcUrl);
+    if(isUrlGz && typeof DecompressionStream!=='undefined') stUrl=stUrl.pipeThrough(new DecompressionStream('gzip'));
+    var cleanUrl=entry.srcUrl.replace(/\.gz(?=\?|$)/i,'');
+    return {kind:/\.json(?:\?|$)/i.test(cleanUrl)&&!/\.jsonl(?:\?|$)/i.test(cleanUrl)?'json':'lines', stream:stUrl, size:+(rr.headers.get('content-length')||0), url:entry.srcUrl, compressedSize:0};
   }
   var folder=entry.id, file=entry.file;
   if(!file){
@@ -3906,7 +4436,7 @@ async function resolveSource(entry, job){
   var url=encodeURI(folder+'/'+file);
   var publicPages=/(^|\.)github\.io$/i.test(location.hostname);
   var res=null, localFail='';
-  if(!publicPages){ try{ res=await fetch(url); }catch(e){ localFail=e&&e.message||String(e); } }
+  if(!publicPages){ try{ res=await fetch(url,{signal:sig}); }catch(e){ if(sig&&sig.aborted) throw new Error('cancelled'); localFail=e&&e.message||String(e); } }
   if(res&&res.ok){
     return {kind:/\.json$/i.test(file)&&!/\.jsonl$/i.test(file)?'json':'lines', stream:res.body, size:+(res.headers.get('content-length')||0), url:url, compressedSize:0};
   }
@@ -3923,7 +4453,7 @@ async function resolveSource(entry, job){
       return {kind:/\.json$/i.test(file)&&!/\.jsonl$/i.test(file)?'json':'lines', stream:mirrorStream, size:+(item.size||0), compressedSize:comp, url:DATA_RAW_BASE+'datasets/'+encodeURIComponent(folder)+'/'+encodeURIComponent(file)};
     }
     mirrorReason='dataset not listed in manifest';
-  }catch(e){ mirrorReason=e&&e.message||String(e); }
+  }catch(e){ if(sig&&sig.aborted) throw new Error('cancelled'); mirrorReason=e&&e.message||String(e); }
   var relUrl=RELEASE_BASE+encodeURIComponent(file);
   var err=new Error('Dataset could not be loaded locally ('+localReason+') or from the public data branch ('+mirrorReason+'). Click Save file to download '+file+' from GitHub Releases, then import it with Choose files.');
   err.downloadUrl=relUrl;
@@ -3971,25 +4501,24 @@ function applyMeta(entry,meta){
 
 async function importDataset(entry,opts){
   opts=opts||{};
-  if(S.importJob) return toast('An import is already running.','error');
-  if(!entry) return;
-  if(entry.pending) return toast('This dataset has not been collected yet.','error');
+  if(S.importJob){ toast('An import is already running.','error'); return {ok:false}; }
+  if(!entry) return {ok:false};
+  if(entry.pending){ toast('This dataset has not been collected yet.','error'); return {ok:false}; }
   var already=S.datasets.filter(function(d){return d.id===entry.id;})[0];
   if(already && !opts.force){
     var replace=await confirmDialog('Replace this dataset?','“'+(already.short||already.name)+'” is already in the library. Importing again replaces its '+nf(already.count)+' records.','Replace dataset');
-    if(!replace) return;
+    if(!replace) return {ok:false,cancelled:true};
   }
-  if(S.settings.autoDefault!==false) saveSetting('autoDefault',false);
   try{
     var est=await navigator.storage.estimate();
     var need=(entry.bytes||0)*1.25;
     if(est.quota && need && (est.quota-(est.usage||0))<need){
       var goOn=await confirmDialog('Not enough space?','This dataset may need about '+bytes(need)+' and the browser reports '+bytes(est.quota-(est.usage||0))+' free. Continue only if other datasets can be removed.','Try anyway');
-      if(!goOn) return;
+      if(!goOn) return {ok:false,cancelled:true};
     }
   }catch(e){}
   var dsId=entry.id;
-  var job={entry:entry,cancelled:false,started:Date.now(),expect:entry.count||20000,bytes:0,netLoaded:0,count:0};
+  var job={entry:entry,cancelled:false,auto:!!opts.auto,abortCtrl:new AbortController(),started:Date.now(),expect:entry.count||20000,bytes:0,netLoaded:0,count:0};
   var lastDock=0;
   job.tick=function(){
     var now=Date.now();
@@ -4042,15 +4571,17 @@ async function importDataset(entry,opts){
     await idbPut('datasets',rec);
     S.datasets=await idbAll('datasets');
     S.docs=S.datasets.reduce(function(a,d){return a+(d.count||0);},0);
-    hideDock(); S.importJob=null;
+    S.importJob=null; hideDock();
+    renderBottomNav(S.route);
     toast(nf(count)+' records added from '+(entry.short||entry.name)+'.',null,{label:'Search now',run:function(){ location.hash='#/'; }});
     restartIndex();
-    if(S.route.name==='library') renderRoute();
-    if(S.route.name==='home') renderRoute();
+    if(S.route.name==='library'||S.route.name==='home') renderRoute();
+    return {ok:true};
   }catch(err){
+    var wasCancelled=String(err&&err.message)==='cancelled'||job.cancelled||(err&&err.name==='AbortError');
     S.importJob=null; hideDock();
-    if(S.route.name==='home') renderRoute();
-    if(String(err&&err.message)==='cancelled'||job.cancelled){
+    if(wasCancelled){
+      if(job.auto && S.settings.autoDefault!==false) saveSetting('autoDefault',false);
       try{ await deleteDatasetDocs(dsId); await idbDel('datasets',dsId); }catch(e){}
       toast('Import cancelled.');
     } else {
@@ -4059,6 +4590,7 @@ async function importDataset(entry,opts){
       toast('Import failed: '+(err&&err.message||err),'error',act);
     }
     if(S.route.name==='library'||S.route.name==='home') renderRoute();
+    return {ok:false,cancelled:wasCancelled};
   }
 }
 function restartIndex(){
@@ -4068,56 +4600,66 @@ function restartIndex(){
 }
 async function readJsonLines(stream,cb,job){
   var reader=stream.getReader(), dec=new TextDecoder('utf-8'), buf='', first=true;
-  while(true){
-    var r=await reader.read();
-    if(r.done) break;
-    job.bytes=(job.bytes||0)+r.value.length;
-    var text=dec.decode(r.value,{stream:true});
-    if(first){
-      first=false;
-      if(/^version https:\/\/git-lfs/.test(text)) throw new Error('This is a Git LFS pointer, not the dataset. Host the real file or import it from disk.');
+  try{
+    while(true){
+      if(job.cancelled) throw new Error('cancelled');
+      var r=await reader.read();
+      if(r.done) break;
+      job.bytes=(job.bytes||0)+r.value.length;
+      var text=dec.decode(r.value,{stream:true});
+      if(first){
+        first=false;
+        if(/^version https:\/\/git-lfs/.test(text)) throw new Error('This is a Git LFS pointer, not the dataset. Host the real file or import it from disk.');
+      }
+      buf+=text;
+      var i;
+      while((i=buf.indexOf('\n'))>=0){
+        var line=buf.slice(0,i).trim(); buf=buf.slice(i+1);
+        if(line) await cb(line);
+      }
     }
-    buf+=text;
-    var i;
-    while((i=buf.indexOf('\n'))>=0){
-      var line=buf.slice(0,i).trim(); buf=buf.slice(i+1);
-      if(line) await cb(line);
-    }
+    buf+=dec.decode();
+    if(buf.trim()) await cb(buf.trim());
+  }finally{
+    try{ reader.cancel(); }catch(e){}
   }
-  buf+=dec.decode();
-  if(buf.trim()) await cb(buf.trim());
 }
 async function readJsonArray(stream,cb,job){
   var reader=stream.getReader(), dec=new TextDecoder('utf-8'), buf='', pos=0, depth=0, inStr=false, escp=false, start=-1, first=true;
-  while(true){
-    var r=await reader.read();
-    if(r.done) break;
-    job.bytes=(job.bytes||0)+r.value.length;
-    var chunk=dec.decode(r.value,{stream:true});
-    if(first){
-      first=false;
-      if(/^version https:\/\/git-lfs/.test(chunk)) throw new Error('This is a Git LFS pointer, not the dataset. Host the real file or import it from disk.');
-    }
-    buf+=chunk;
+  try{
     while(true){
-      if(depth===0){
-        var b=buf.indexOf('{',pos);
-        if(b<0){ buf=buf.slice(Math.max(0,buf.length-1)); pos=0; break; }
-        start=b; depth=1; pos=b+1; inStr=false; escp=false;
+      if(job.cancelled) throw new Error('cancelled');
+      var r=await reader.read();
+      if(r.done) break;
+      job.bytes=(job.bytes||0)+r.value.length;
+      var chunk=dec.decode(r.value,{stream:true});
+      if(first){
+        first=false;
+        if(/^version https:\/\/git-lfs/.test(chunk)) throw new Error('This is a Git LFS pointer, not the dataset. Host the real file or import it from disk.');
       }
-      var done=false;
-      for(;pos<buf.length;pos++){
-        var ch=buf[pos];
-        if(inStr){ if(escp) escp=false; else if(ch==='\\') escp=true; else if(ch==='"') inStr=false; }
-        else if(ch==='"') inStr=true;
-        else if(ch==='{') depth++;
-        else if(ch==='}'){
-          depth--;
-          if(depth===0){ var obj=buf.slice(start,pos+1); buf=buf.slice(pos+1); pos=0; done=true; await cb(obj); break; }
+      buf+=chunk;
+      while(true){
+        if(depth===0){
+          var b=buf.indexOf('{',pos);
+          if(b<0){ buf=buf.slice(Math.max(0,buf.length-1)); pos=0; break; }
+          start=b; depth=1; pos=b+1; inStr=false; escp=false;
         }
+        var done=false;
+        for(;pos<buf.length;pos++){
+          var ch=buf[pos];
+          if(inStr){ if(escp) escp=false; else if(ch==='\\') escp=true; else if(ch==='"') inStr=false; }
+          else if(ch==='"') inStr=true;
+          else if(ch==='{') depth++;
+          else if(ch==='}'){
+            depth--;
+            if(depth===0){ var obj=buf.slice(start,pos+1); buf=buf.slice(pos+1); pos=0; done=true; await cb(obj); break; }
+          }
+        }
+        if(!done) break;
       }
-      if(!done) break;
     }
+  }finally{
+    try{ reader.cancel(); }catch(e){}
   }
 }
 
@@ -4186,7 +4728,7 @@ async function exportDatasetFromDB(dsId, ds){
 
 /* ---------- file pickers ---------- */
 function pickFiles(){
-  var inp=document.createElement('input'); inp.type='file'; inp.accept='.jsonl,.json,application/json,text/plain'; inp.multiple=true;
+  var inp=document.createElement('input'); inp.type='file'; inp.accept='.jsonl,.json,.gz,application/json,application/gzip,text/plain'; inp.multiple=true;
   inp.onchange=function(){ if(inp.files&&inp.files.length) importLocalFiles(Array.prototype.slice.call(inp.files)); };
   inp.click();
 }
@@ -4196,13 +4738,13 @@ function pickFolder(){
   inp.click();
 }
 function entryFromFile(file){
-  var name=file.name.replace(/\.jsonl?$/i,'');
+  var name=file.name.replace(/(?:\.jsonl?|\.json)(?:\.gz)?$/i,'');
   var dsId='local:'+name.replace(/[^a-zA-Z0-9_-]+/g,'-');
   return {id:dsId,name:name,short:name,inst:name,sect:'',fiqh:'',langs:[],count:0,bytes:file.size,fileObj:file,file:file.name,local:true};
 }
 function importLocalFiles(files){
-  var data=files.filter(function(f){return /\.(jsonl|json)$/i.test(f.name);});
-  if(!data.length) return toast('Choose a .jsonl or .json file.','error');
+  var data=files.filter(function(f){return /\.(jsonl|json)(?:\.gz)?$/i.test(f.name);});
+  if(!data.length) return toast('Choose a .jsonl, .json, or .jsonl.gz file.','error');
   if(data.length===1){ importDataset(entryFromFile(data[0])); return; }
   var q=data.map(function(f){return f.name;}).join(', ');
   confirmDialog('Import '+data.length+' files?','Each file becomes its own dataset: '+q,'Import all').then(function(ok){
@@ -4211,12 +4753,12 @@ function importLocalFiles(files){
     (function next(){
       if(i>=data.length) return;
       var e=entryFromFile(data[i++]);
-      importDataset(e).then(function(){ setTimeout(next,400); });
+      importDataset(e).then(function(res){ if(res&&res.cancelled) return; setTimeout(next,400); });
     })();
   });
 }
 function importLocalFolder(files){
-  var data=files.filter(function(f){return /(^|\/)[^/]*_qa\.jsonl?$/i.test(f.webkitRelativePath||f.name)||/\.(jsonl|json)$/i.test(f.name);});
+  var data=files.filter(function(f){return /(^|\/)[^/]*_qa\.jsonl?(?:\.gz)?$/i.test(f.webkitRelativePath||f.name)||/\.(jsonl|json)(?:\.gz)?$/i.test(f.name);});
   var groups={};
   data.forEach(function(f){
     var rel=f.webkitRelativePath||f.name;
@@ -4232,11 +4774,11 @@ function importLocalFolder(files){
     (function next(){
       if(i>=names.length) return;
       var n=names[i++];
-      var filesIn=groups[n].filter(function(f){return /_qa\.jsonl$/i.test(f.name);})[0]||groups[n].filter(function(f){return /\.jsonl$/i.test(f.name);})[0]||groups[n][0];
+      var filesIn=groups[n].filter(function(f){return /_qa\.jsonl(?:\.gz)?$/i.test(f.name);})[0]||groups[n].filter(function(f){return /\.jsonl(?:\.gz)?$/i.test(f.name);})[0]||groups[n][0];
       var cat=CATALOG.filter(function(c){return c.id===n;})[0];
       var entry=cat?Object.assign({},cat,{fileObj:filesIn,file:filesIn.name}):entryFromFile(filesIn);
       entry.folder=n;
-      importDataset(entry,{force:true}).then(function(){ setTimeout(next,400); });
+      importDataset(entry,{force:true}).then(function(res){ if(res&&res.cancelled) return; setTimeout(next,400); });
     })();
   });
 }
@@ -4280,6 +4822,7 @@ async function toggleSaved(uid){
     b.title=on?'Remove from saved':'Save';
     b.setAttribute('aria-label',b.title);
   });
+  renderBottomNav(S.route);
   if(S.route.name==='saved') renderRoute();
   else toast(on?'Saved to this device.':'Removed from saved.',null,on?{label:'View saved',run:function(){ location.hash='#/saved'; }}:null);
 }
@@ -4309,17 +4852,21 @@ async function randomFatwa(){
   else toast('The library is empty. Add a dataset first.','error');
 }
 async function clearLibrary(){
-  var ok=await confirmDialog('Clear the library?','This deletes every dataset, saved record, search and setting stored by this app in this browser. The original files are not touched.','Clear everything',true);
+  var ok=await confirmDialog('Clear the library?','This deletes every dataset, saved record, personal note, search and setting stored by this app in this browser. The original files are not touched.','Clear everything',true);
   if(!ok) return;
   try{
     await deleteDatasetDocsGlobal();
+    await clearIndexCache();
     var db=await dbOpen();
+    var stores=['kv','datasets','docs'];
+    if(db.objectStoreNames.contains('indexCache')) stores.push('indexCache');
     await new Promise(function(res,rej){
-      var tx=db.transaction(['kv','datasets','docs'],'readwrite');
-      tx.objectStore('kv').clear(); tx.objectStore('datasets').clear(); tx.objectStore('docs').clear();
+      var tx=db.transaction(stores,'readwrite');
+      stores.forEach(function(st){ tx.objectStore(st).clear(); });
       tx.oncomplete=res; tx.onerror=function(){rej(tx.error);};
     });
-    S.saved=[];S.history=[];S.datasets=[];S.docs=0;S.indexReady=false;S.settings=Object.assign({},DEFAULTS);
+    S.saved=[];S.history=[];S.notes={};S.recentDocs=[];S.askHistory=[];S.datasets=[];S.docs=0;S.indexReady=false;S.settings=Object.assign({},DEFAULTS);
+    applyDisplayPrefs(); setTheme(S.settings.theme); renderBottomNav(S.route);
     toast('Library cleared.');
     restartIndex();
     setTimeout(function(){ location.hash='#/'; renderRoute(); },300);
@@ -4335,9 +4882,85 @@ async function deleteDatasetDocsGlobal(){
   }catch(e){}
 }
 function exportProfile(){
-  var data={app:'fatwa-search',version:1,exportedAt:new Date().toISOString(),settings:S.settings,saved:S.saved,history:S.history,datasets:S.datasets.map(function(d){return {id:d.id,name:d.name,count:d.count,importedAt:d.importedAt,file:d.file};})};
-  downloadBlob('fatwa-search-profile.json',JSON.stringify(data,null,2));
-  toast('Settings exported.');
+  var data={app:'fatwa-search',version:2,exportedAt:new Date().toISOString(),settings:S.settings,saved:S.saved,history:S.history,notes:S.notes,recentDocs:S.recentDocs,askHistory:S.askHistory,datasets:S.datasets.map(function(d){return {id:d.id,name:d.name,count:d.count,importedAt:d.importedAt,file:d.file};})};
+  downloadBlob('fatwa-search-backup.json',JSON.stringify(data,null,2));
+  toast('Backup exported (settings, saved, notes & history).');
+}
+function importProfile(){
+  var inp=document.createElement('input'); inp.type='file'; inp.accept='.json,application/json';
+  inp.onchange=async function(){
+    var f=inp.files&&inp.files[0]; if(!f) return;
+    try{
+      var txt=await f.text();
+      var data=JSON.parse(txt);
+      if(!data||data.app!=='fatwa-search') throw new Error('This file is not a Fatwa Search backup.');
+      if(data.settings&&typeof data.settings==='object'){
+        S.settings=Object.assign({},DEFAULTS,data.settings);
+        await idbPut('kv',{k:'settings',v:S.settings});
+      }
+      if(Array.isArray(data.saved)){
+        var mergedSaved=S.saved.slice();
+        data.saved.forEach(function(id){ if(typeof id==='string'&&mergedSaved.indexOf(id)<0) mergedSaved.push(id); });
+        S.saved=mergedSaved;
+        await idbPut('kv',{k:'saved',v:S.saved});
+      }
+      if(Array.isArray(data.history)){
+        S.history=data.history.filter(function(x){return typeof x==='string';}).slice(0,12);
+        await idbPut('kv',{k:'history',v:S.history});
+      }
+      if(data.notes&&typeof data.notes==='object'){
+        S.notes=Object.assign({},S.notes,data.notes);
+        await idbPut('kv',{k:'notes',v:S.notes});
+      }
+      if(Array.isArray(data.recentDocs)){
+        S.recentDocs=data.recentDocs.filter(function(x){return typeof x==='string';}).slice(0,20);
+        await idbPut('kv',{k:'recentDocs',v:S.recentDocs});
+      }
+      if(Array.isArray(data.askHistory)){
+        S.askHistory=data.askHistory.filter(function(x){return typeof x==='string';}).slice(0,6);
+        await idbPut('kv',{k:'askHistory',v:S.askHistory});
+      }
+      setTheme(S.settings.theme||'system');
+      applyDisplayPrefs();
+      renderBottomNav(S.route);
+      closeDialog();
+      renderRoute();
+      toast('Backup imported successfully.');
+    }catch(err){ toast('Import failed: '+(err&&err.message||err),'error'); }
+  };
+  inp.click();
+}
+async function saveNote(docUid, text){
+  var v=String(text||'').trim();
+  if(!S.notes) S.notes={};
+  if(v) S.notes[docUid]=v; else delete S.notes[docUid];
+  await idbPut('kv',{k:'notes',v:S.notes});
+  toast(v?'Personal note saved on this device.':'Personal note removed.');
+  if(S.route.name==='reader'&&S.route.uid===docUid) renderReader($('#view'),docUid);
+}
+async function exportSavedMarkdown(){
+  var docs=(await idbGetMany('docs',S.saved.slice().reverse())).filter(Boolean);
+  if(!docs.length) return toast('No saved fatwas to export.','error');
+  var lines=['# Saved Fatwas — Fatwa Search','Exported: '+new Date().toISOString(),''];
+  docs.forEach(function(d,i){
+    lines.push('## '+(i+1)+'. '+(d.t||'Untitled record'));
+    var meta=[d.i,d.m?('Mufti: '+d.m):'',d.d,d.id?('#'+d.id):'',d.u].filter(Boolean).join(' | ');
+    if(meta) lines.push('*'+meta+'*','');
+    if(S.notes&&S.notes[d.uid]) lines.push('> **Personal note:** '+S.notes[d.uid],'');
+    if(d.q) lines.push('### Question',d.q,'');
+    if(d.a) lines.push('### Answer',d.a,'');
+    lines.push('---','');
+  });
+  downloadBlob('saved-fatwas.md',lines.join('\n'),'text/markdown;charset=utf-8');
+  toast('Exported '+nf(docs.length)+' saved fatwas.');
+}
+function askCitedText(st){
+  if(!st||!st.text) return '';
+  var out=[st.q?('Question: '+st.q):'', '', st.text, '', 'Sources:'];
+  (st.docs||[]).forEach(function(d,i){
+    out.push('['+(i+1)+'] '+(d.t||d.q||'Untitled')+' — '+(d.i||'')+(d.id?' #'+d.id:'')+(d.u?' ('+d.u+')':''));
+  });
+  return out.join('\n').trim();
 }
 
 /* ---------- index UI ---------- */
@@ -4359,7 +4982,7 @@ workerHandlers.progress.push(function(m){
 });
 workerHandlers.ready.push(function(m){
   S.indexReady=true; S.indexing=false; S.indexProgress=null; S.docs=m.docs||0;
-  renderFooter(); updateIndexUI(); updateStorageLabel();
+  renderFooter(); renderBottomNav(S.route); updateIndexUI(); updateStorageLabel();
   if(S.route.name==='search') executeSearch();
   if(S.route.name==='ask'&&S.askPending){ var aq=S.askPending; S.askPending=null; runAsk(aq); }
   if(S.route.name==='home') renderRoute();
@@ -4382,6 +5005,11 @@ document.addEventListener('click',async function(e){
         e.preventDefault();
         closeDialog();
         location.hash=el.dataset.to==='home'?'#/':'#/'+el.dataset.to; break;
+      case 'more-sheet':
+        e.preventDefault();
+        openMoreSheet(); break;
+      case 'scroll-top':
+        window.scrollTo({top:0,behavior:'smooth'}); break;
       case 'theme':
         e.preventDefault();
         if(el.dataset.mode) setTheme(el.dataset.mode);
@@ -4406,31 +5034,102 @@ document.addEventListener('click',async function(e){
         var f=emptyFilters(); f.inst=[el.dataset.inst];
         location.hash=searchURL('',f,'relevance',1); break;
       }
-      case 'random': randomFatwa(); break;
+      case 'stat-filter': {
+        var sf=emptyFilters(), sk=el.dataset.kind, sv=el.dataset.val;
+        if(sk&&sv&&Array.isArray(sf[sk])){ sf[sk]=[sv]; location.hash=searchURL('',sf,'relevance',1); }
+        break;
+      }
+      case 'ask-from-search':
+        location.hash='#/ask?q='+encodeURIComponent(S.query||''); break;
+      case 'random': closeDialog(); randomFatwa(); break;
       case 'ask-example': {
         var aq=el.dataset.q||'';
         var ta=$('#ask-q'); if(ta){ ta.value=aq; ta.focus(); }
         runAsk(aq); break;
+      }
+      case 'ask-stop': {
+        S.askSeq++;
+        if(S.askAbort){ try{ S.askAbort.abort(); }catch(err){} S.askAbort=null; }
+        var aout=$('#ask-out');
+        if(aout) aout.innerHTML='<div class="center-note">Stopped.</div>';
+        break;
+      }
+      case 'ask-clear': {
+        S.askSeq++;
+        if(S.askAbort){ try{ S.askAbort.abort(); }catch(err){} S.askAbort=null; }
+        S.askState=null;
+        var tq=$('#ask-q'); if(tq){ tq.value=''; tq.focus(); }
+        var ao=$('#ask-out'); if(ao) ao.innerHTML='';
+        if(location.hash.indexOf('?')>=0) history.replaceState(null,'','#/ask');
+        break;
       }
       case 'ask-copy': {
         if(S.askState&&S.askState.text){ await copyText(S.askState.text); toast('Answer copied.'); }
         else toast('There is no answer text to copy.','error');
         break;
       }
+      case 'ask-copy-cited': {
+        var ct=askCitedText(S.askState);
+        if(ct){ await copyText(ct); toast('Answer with citations copied.'); }
+        else toast('There is no answer text to copy.','error');
+        break;
+      }
       case 'ask-save-ai': await saveAIConfig(); break;
-      case 'toggle-filters': S.filterOpen=!S.filterOpen; var fp=$('#filters'); if(fp) fp.classList.toggle('open',S.filterOpen); break;
-      case 'clear-filters': location.hash=searchURL(S.query,emptyFilters(),S.sort,1); break;
+      case 'toggle-filters': setFilterDrawer(!S.filterOpen); break;
+      case 'close-filters': setFilterDrawer(false); break;
+      case 'toggle-compact': {
+        saveSetting('compact', !S.settings.compact);
+        applyDisplayPrefs();
+        el.classList.toggle('on', !!S.settings.compact);
+        toast(S.settings.compact?'Compact view enabled.':'Comfortable view enabled.');
+        break;
+      }
+      case 'font-dec': {
+        var nextSz=clamp((S.settings.readerSize||17)-1, 14, 26);
+        saveSetting('readerSize', nextSz); applyDisplayPrefs();
+        toast('Text size: '+nextSz+'px'); break;
+      }
+      case 'font-inc': {
+        var nextSz2=clamp((S.settings.readerSize||17)+1, 14, 26);
+        saveSetting('readerSize', nextSz2); applyDisplayPrefs();
+        toast('Text size: '+nextSz2+'px'); break;
+      }
+      case 'toggle-nastaliq': {
+        saveSetting('nastaliq', !S.settings.nastaliq);
+        applyDisplayPrefs();
+        el.classList.toggle('on', !!S.settings.nastaliq);
+        break;
+      }
+      case 'toggle-reader-hl': {
+        S.readerHighlight=!S.readerHighlight;
+        if(S.route.name==='reader'&&S.route.uid) renderReader($('#view'),S.route.uid);
+        break;
+      }
+      case 'jump-answer': {
+        var ans=$('#reader-answer'); if(ans) ans.scrollIntoView({behavior:'smooth',block:'start'});
+        break;
+      }
+      case 'save-note': {
+        var ni=$('#reader-note-input');
+        if(uidv&&ni) await saveNote(uidv, ni.value);
+        break;
+      }
+      case 'del-note': {
+        if(uidv) await saveNote(uidv, '');
+        break;
+      }
+      case 'clear-filters': setFilterDrawer(false); location.hash=searchURL(S.query,emptyFilters(),S.sort,1); break;
       case 'remove-filter': {
-        var nf=Object.assign({},S.filters);
+        var nfObj=Object.assign({},S.filters);
         var kind=el.dataset.kind, val=el.dataset.value;
-        if(kind==='from'||kind==='to'||kind==='format') nf[kind]='';
-        else nf[kind]=(nf[kind]||[]).filter(function(v){return v!==val;});
-        location.hash=searchURL(S.query,nf,S.sort,1); break;
+        if(kind==='from'||kind==='to'||kind==='format') nfObj[kind]='';
+        else nfObj[kind]=(nfObj[kind]||[]).filter(function(v){return v!==val;});
+        location.hash=searchURL(S.query,nfObj,S.sort,1); break;
       }
       case 'remove-op': {
         var tok=el.dataset.op||'';
-        var words=String(S.query||'').split(/\s+/).filter(function(w){ return w!==tok; });
-        location.hash=searchURL(words.join(' '),S.filters,S.sort,1); break;
+        var nextQ=String(S.query||'').replace(tok,'').replace(/\s+/g,' ').trim();
+        location.hash=searchURL(nextQ,S.filters,S.sort,1); break;
       }
       case 'page': { var pg=parseInt(el.dataset.page,10)||1; location.hash=searchURL(S.query,S.filters,S.sort,pg); break; }
       case 'save': if(uidv) await toggleSaved(uidv); break;
@@ -4452,10 +5151,28 @@ document.addEventListener('click',async function(e){
         if(d3){ downloadBlob((d3.key||'fatwa').replace(/[^a-zA-Z0-9_-]+/g,'-')+'.json',JSON.stringify(d3,null,2)); toast('Record downloaded.'); }
         break;
       }
+      case 'saved-tab': {
+        S.savedTab=el.dataset.tab||'saved'; S.savedQuery='';
+        renderSaved($('#view')); break;
+      }
+      case 'saved-tab-nav': {
+        e.preventDefault();
+        S.savedTab=el.dataset.tab||'recent'; S.savedQuery='';
+        location.hash='#/saved'; break;
+      }
+      case 'export-saved': await exportSavedMarkdown(); break;
       case 'clear-saved': {
         var ok=await confirmDialog('Clear saved records?','This removes all saved fatwas from this device. The records stay in the library.','Clear saved',true);
-        if(ok){ S.saved=[]; await idbPut('kv',{k:'saved',v:[]}); renderRoute(); toast('Saved list cleared.'); }
+        if(ok){ S.saved=[]; await idbPut('kv',{k:'saved',v:[]}); renderBottomNav(S.route); renderRoute(); toast('Saved list cleared.'); }
         break;
+      }
+      case 'clear-recent': {
+        S.recentDocs=[]; await idbPut('kv',{k:'recentDocs',v:[]}); renderRoute(); toast('Reading history cleared.'); break;
+      }
+      case 'lib-lang': {
+        S.libLang=el.dataset.lang||'';
+        $$('[data-act="lib-lang"]').forEach(function(c){ c.classList.toggle('on',(c.dataset.lang||'')===S.libLang); });
+        filterLibraryList(); break;
       }
       case 'install-default': {
         var def=catById('jamia_uloom_islamia_banuri_town_karachi')||CATALOG[0];
@@ -4473,9 +5190,10 @@ document.addEventListener('click',async function(e){
         var ok2=await confirmDialog('Remove this dataset?','“'+(ds.short||ds.name)+'” with '+nf(ds.count)+' records will be removed from this browser.','Remove dataset',true);
         if(!ok2) break;
         try{
-          await deleteDatasetDocs(id); await idbDel('datasets',id);
+          await deleteDatasetDocs(id); await idbDel('datasets',id); await clearIndexCache();
           S.datasets=await idbAll('datasets');
           S.docs=S.datasets.reduce(function(a,d){return a+(d.count||0);},0);
+          renderBottomNav(S.route);
           restartIndex(); renderRoute(); toast('Dataset removed.');
         }catch(err){ toast('Could not remove dataset: '+err.message,'error'); }
         break;
@@ -4489,14 +5207,18 @@ document.addEventListener('click',async function(e){
         break;
       }
       case 'export-profile': exportProfile(); break;
+      case 'import-profile': importProfile(); break;
       case 'clear-history':
-        S.history=[]; await idbPut('kv',{k:'history',v:[]}); toast('Search history cleared.'); break;
+        S.history=[]; S.askHistory=[]; await idbPut('kv',{k:'history',v:[]}); await idbPut('kv',{k:'askHistory',v:[]}); toast('Search history cleared.'); break;
       case 'clear-all': clearLibrary(); break;
-      case 'cancel-import': if(S.importJob) S.importJob.cancelled=true; break;
+      case 'cancel-import':
+        if(S.importJob){ S.importJob.cancelled=true; if(S.importJob.abortCtrl) try{ S.importJob.abortCtrl.abort(); }catch(err){} }
+        break;
       case 'retry-index': restartIndex(); break;
       case 'install-app': {
         e.preventDefault();
         if(!deferredInstallPrompt) break;
+        closeDialog();
         deferredInstallPrompt.prompt();
         var choice=await deferredInstallPrompt.userChoice;
         if(choice&&choice.outcome==='accepted') deferredInstallPrompt=null;
@@ -4537,8 +5259,9 @@ document.addEventListener('change',function(e){
       toast('Rebuilding the index with the new scope…');
       restartIndex();
     }
-    if(key==='history'&&!val2){ S.history=[]; idbPut('kv',{k:'history',v:[]}); }
-    if(key==='readerSize'){ var out=$('#rs-out'); if(out) out.textContent=val2+'px'; if(S.currentDoc&&S.route.name==='reader'){ var body=document.querySelectorAll('.qa .body'); body.forEach(function(b){ b.style.setProperty('--reader-size',val2+'px'); }); } }
+    if(key==='history'&&!val2){ S.history=[]; S.askHistory=[]; idbPut('kv',{k:'history',v:[]}); idbPut('kv',{k:'askHistory',v:[]}); }
+    if(key==='readerSize'){ var out=$('#rs-out'); if(out) out.textContent=val2+'px'; applyDisplayPrefs(); }
+    if(key==='nastaliq'||key==='compact') applyDisplayPrefs();
     return;
   }
 });
@@ -4569,6 +5292,7 @@ var lastKey='', lastKeyAt=0;
 document.addEventListener('keydown',function(e){
   var tag=(e.target.tagName||'').toLowerCase();
   var typing=tag==='input'||tag==='textarea'||tag==='select'||e.target.isContentEditable;
+  if(e.key==='Escape'&&S.filterOpen){ setFilterDrawer(false); return; }
   if(e.key==='/'&&!typing){ e.preventDefault(); focusSearch(); return; }
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){ e.preventDefault(); focusSearch(); return; }
   if(e.key==='Escape'&&typing){ e.target.blur(); return; }
@@ -4608,8 +5332,60 @@ window.addEventListener('appinstalled',function(){
 });
 function registerSW(){
   if(!('serviceWorker' in navigator)) return;
-  if(!(location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')) return;
-  navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(e){ console.warn('SW registration failed',e); });
+  var host=location.hostname;
+  var isLocal=host==='localhost'||host==='127.0.0.1'||host==='[::1]';
+  if(!isLocal && location.protocol!=='https:') return;
+
+  var RELOAD_KEY='fs-sw-last-reload';
+  var COOLDOWN_MS=30000;
+  var hadController=!!navigator.serviceWorker.controller;
+  var reloading=false;
+
+  function allowReload(){
+    try{
+      var last=Number(sessionStorage.getItem(RELOAD_KEY)||0);
+      if(last && Date.now()-last<COOLDOWN_MS) return false;
+      sessionStorage.setItem(RELOAD_KEY,String(Date.now()));
+    }catch(e){}
+    return true;
+  }
+
+  navigator.serviceWorker.addEventListener('controllerchange',function(){
+    if(reloading||!hadController) return;
+    if(S.importJob){
+      toast('App update ready.',null,{label:'Reload',run:function(){ location.reload(); }});
+      return;
+    }
+    if(!allowReload()) return;
+    reloading=true;
+    location.reload();
+  });
+
+  function activateWhenReady(reg){
+    if(reg.waiting && navigator.serviceWorker.controller){
+      reg.waiting.postMessage({type:'SKIP_WAITING'});
+      return;
+    }
+    reg.addEventListener('updatefound',function(){
+      var sw=reg.installing;
+      if(!sw) return;
+      sw.addEventListener('statechange',function(){
+        if(sw.state==='installed' && navigator.serviceWorker.controller){
+          sw.postMessage({type:'SKIP_WAITING'});
+        }
+      });
+    });
+  }
+
+  navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){
+    activateWhenReady(reg);
+    var check=function(){ reg.update().catch(function(){}); };
+    check();
+    setInterval(check,30*60*1000);
+    document.addEventListener('visibilitychange',function(){
+      if(document.visibilityState==='visible') check();
+    });
+  }).catch(function(e){ console.warn('SW registration failed',e); });
 }
 
 /* ---------- boot ---------- */
@@ -4620,6 +5396,9 @@ async function boot(){
     S.settings=Object.assign({},DEFAULTS,map.settings||{});
     S.saved=Array.isArray(map.saved)?map.saved:[];
     S.history=Array.isArray(map.history)?map.history:[];
+    S.notes=(map.notes&&typeof map.notes==='object')?map.notes:{};
+    S.recentDocs=Array.isArray(map.recentDocs)?map.recentDocs:[];
+    S.askHistory=Array.isArray(map.askHistory)?map.askHistory:[];
     S.ai=Object.assign({},AI_DEFAULTS,map.ai||{});
     if(map.catalog&&map.catalog.items){
       map.catalog.items.forEach(function(c){
@@ -4633,8 +5412,9 @@ async function boot(){
     console.error(err);
     toast('Storage is not available. Check private browsing or storage permissions.','error');
   }
+  var fab=$('#fab-top'); if(fab) fab.innerHTML=icon('up');
   setTheme(S.settings.theme||'system');
-  document.documentElement.style.setProperty('--reader-size',(S.settings.readerSize||17)+'px');
+  applyDisplayPrefs();
   renderAppbar(parseHash());
   renderFooter();
   renderRoute();
@@ -4642,6 +5422,20 @@ async function boot(){
   updateIndexUI();
   updateStorageLabel();
   window.addEventListener('hashchange',renderRoute);
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    var bar=$('#appbar'); if(bar&&!bar.hidden) bar.classList.toggle('scrolled', y>8);
+    var topBtn=$('#fab-top'); if(topBtn) topBtn.hidden=y<420;
+    if(S.route.name==='reader'){
+      var rp=$('#read-progress');
+      if(rp&&rp.firstChild){
+        var h=document.documentElement.scrollHeight-window.innerHeight;
+        rp.firstChild.style.width=(h>0?clamp(y/h*100,0,100):0)+'%';
+      }
+    }
+  },{passive:true});
+  var bd=$('#sheet-backdrop');
+  if(bd) bd.addEventListener('click',function(){ setFilterDrawer(false); });
   window.addEventListener('online',function(){ $('#offline').hidden=true; });
   window.addEventListener('offline',function(){ $('#offline').hidden=false; });
   $('#offline').hidden=navigator.onLine!==false;
@@ -4688,7 +5482,7 @@ async function autoStartDefault(){
       available=!!(item&&Array.isArray(item.parts)&&item.parts.length);
     }catch(e){}
   }
-  if(available) importDataset(def);
+  if(available) importDataset(def,{auto:true});
 }
 boot();
 })();

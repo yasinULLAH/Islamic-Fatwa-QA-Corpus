@@ -1,25 +1,48 @@
-const CACHE_NAME = 'fatwa-search-v1';
+const APP_VERSION = '1797580828-13952c3a';
+const CACHE_NAME = 'fatwa-search-' + APP_VERSION;
 const APP_SHELL = [
-  './',
-  './index.html',
-  './manifest.webmanifest',
-  './icon.svg',
-  './icon-192.png',
-  './icon-512.png'
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await Promise.all(APP_SHELL.map(async (url) => {
+      try {
+        const res = await fetch(new Request(url, { cache: 'reload' }));
+        if (res && res.ok) {
+          const cleanRes = res.redirected
+            ? new Response(await res.arrayBuffer(), {
+                status: res.status,
+                statusText: res.statusText,
+                headers: res.headers
+              })
+            : res;
+          await cache.put(new Request(url), cleanRes);
+        }
+      } catch (err) {}
+    }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('fetch', (event) => {
@@ -27,34 +50,50 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (/\/sw\.js$/i.test(url.pathname)) return;
   if (/\.jsonl?(\?|$)/i.test(url.pathname)) return;
 
-  if (req.mode === 'navigate' || url.pathname === self.registration.scope.replace(self.location.origin, '') || /\/index\.html$/i.test(url.pathname)) {
-    event.respondWith(
-      fetch(req).then((res) => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy)).catch(() => {});
+  const scopePath = new URL('./', self.registration.scope).pathname;
+  const isNav = req.mode === 'navigate' || url.pathname === scopePath || /\/index\.html$/i.test(url.pathname);
+
+  if (isNav) {
+    event.respondWith((async () => {
+      try {
+        const res = await fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }));
+        if (res && res.ok && !res.redirected) {
+          const cache = await caches.open(CACHE_NAME);
+          const scopeRoot = new URL('./', self.registration.scope).href;
+          const scopeIndex = new URL('./index.html', self.registration.scope).href;
+          await Promise.all([
+            cache.put(scopeRoot, res.clone()),
+            cache.put(scopeIndex, res.clone())
+          ]).catch(() => {});
         }
-        return res;
-      }).catch(() => caches.match('./index.html').then((cached) => cached || caches.match('./')))
-    );
+        return res && res.redirected ? Response.redirect(res.url, 302) : res;
+      } catch (err) {
+        const cache = await caches.open(CACHE_NAME);
+        return (await cache.match(req, { ignoreSearch: true }))
+          || (await cache.match('./index.html'))
+          || (await cache.match('./'))
+          || Response.error();
+      }
+    })());
     return;
   }
 
-  const rel = url.pathname;
-  if (/(?:^|\/)(?:manifest\.webmanifest|icon(?:-192|-512)?\.(?:png|svg))$/i.test(rel)) {
-    event.respondWith(
-      caches.match(req).then((cached) => {
-        const net = fetch(req).then((res) => {
+  if (/(?:^|\/)(?:manifest\.webmanifest|icon(?:-192|-512)?\.(?:png|svg))$/i.test(url.pathname)) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(req, { ignoreSearch: true });
+      const netPromise = fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }))
+        .then(async (res) => {
           if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+            await cache.put(req, res.clone()).catch(() => {});
           }
           return res;
-        }).catch(() => cached);
-        return cached || net;
-      })
-    );
+        })
+        .catch(() => cached);
+      return cached || netPromise;
+    })());
   }
 });
