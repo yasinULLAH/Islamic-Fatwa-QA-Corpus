@@ -2916,6 +2916,9 @@ function shortcutsDialog(){
 }
 /* ---------- dataset catalogue ---------- */
 var RELEASE_BASE='https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/releases/download/data-latest/';
+var DATA_REPO='yasinULLAH/Islamic-Fatwa-QA-Corpus';
+var DATA_BRANCH='data';
+var DATA_RAW_BASE='https://raw.githubusercontent.com/'+DATA_REPO+'/'+DATA_BRANCH+'/';
 var CATALOG=[
   {id:'maktaba_jibreel_topic_index',short:'Maktaba Jibreel Index',name:'Maktaba Jibreel — Fatawa & Fiqh Topic Index',inst:'Maktaba Jibreel — Fatawa & Fiqh Topic Index',place:'620 Classical Urdu Fatawa & Fiqh PDFs',sect:'Deobandi',fiqh:'Hanafi',langs:['ur'],count:220604,bytes:102000000,file:'maktaba_jibreel_topic_index_qa.jsonl',website:'https://yasinullah.github.io/fatawa-and-fiqh/'},
   {id:'islamqa_org_hub',short:'IslamQA.org',name:'IslamQA.org — Multi-Madhab Fatwa Hub',inst:'IslamQA.org — Multi-Madhab Fatwa Hub',place:'Global aggregator (47 Darul Iftas)',sect:'Sunni (Multi-Madhab)',fiqh:'Multi',langs:['en'],count:97641,bytes:261040763,file:'islamqaorg_qa.jsonl',website:'https://islamqa.org/'},
@@ -3137,6 +3140,57 @@ function mapRecord(r,entry,dsId){
 }
 function str(v){ return v==null?'':String(v).trim(); }
 
+var dataManifest=null, dataManifestWait=null;
+function loadDataManifest(force){
+  if(dataManifest && !force) return Promise.resolve(dataManifest);
+  if(dataManifestWait && !force) return dataManifestWait;
+  dataManifestWait=fetch(DATA_RAW_BASE+'manifest.json',{cache:'no-store'}).then(function(r){
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return r.json();
+  }).then(function(m){
+    if(!m || !m.datasets || typeof m.datasets!=='object') throw new Error('invalid manifest');
+    dataManifest=m; dataManifestWait=null;
+    return m;
+  },function(err){
+    dataManifestWait=null;
+    throw err;
+  });
+  return dataManifestWait;
+}
+function manifestEntry(manifest, folder, file){
+  if(!manifest||!manifest.datasets||!file) return null;
+  return manifest.datasets[folder+'/'+file] || manifest.datasets[file] || null;
+}
+function dataMirrorStream(parts){
+  var index=0, reader=null, ctrl=null;
+  return new ReadableStream({
+    async pull(controller){
+      try{
+        while(true){
+          if(!reader){
+            if(index>=parts.length){ controller.close(); return; }
+            var part=parts[index++];
+            var rel=String(part&&part.path||'').replace(/^\/+/,'').split('/').map(encodeURIComponent).join('/');
+            if(!rel) throw new Error('Dataset part '+index+' has no path in the manifest.');
+            ctrl=new AbortController();
+            var res=await fetch(DATA_RAW_BASE+rel,{signal:ctrl.signal});
+            if(!res.ok) throw new Error('Dataset part '+index+'/'+parts.length+' answered HTTP '+res.status+'.');
+            if(!res.body||!res.body.getReader) throw new Error('Streaming is not supported by this browser.');
+            reader=res.body.getReader();
+          }
+          var r=await reader.read();
+          if(r.done){ reader=null; ctrl=null; continue; }
+          controller.enqueue(r.value);
+          return;
+        }
+      }catch(err){ controller.error(err); }
+    },
+    cancel:function(reason){
+      try{ if(reader) reader.cancel(reason); }catch(e){}
+      try{ if(ctrl) ctrl.abort(); }catch(e){}
+    }
+  });
+}
 async function resolveSource(entry){
   if(entry.fileObj) return {kind:(/\.json$/i.test(entry.fileObj.name)&&!/\.jsonl$/i.test(entry.fileObj.name))?'json':'lines', stream:entry.fileObj.stream(), size:entry.fileObj.size};
   if(entry.srcUrl){
@@ -3151,12 +3205,23 @@ async function resolveSource(entry){
   }
   if(!file) throw new Error('No dataset file found in this folder yet.');
   var url=encodeURI(folder+'/'+file);
-  var res=await fetch(url);
-  if(res.ok){
+  var res=null, localFail='';
+  try{ res=await fetch(url); }catch(e){ localFail=e&&e.message||String(e); }
+  if(res&&res.ok){
     return {kind:/\.json$/i.test(file)&&!/\.jsonl$/i.test(file)?'json':'lines', stream:res.body, size:+(res.headers.get('content-length')||0), url:url};
   }
+  var localReason=res?('HTTP '+res.status):(localFail||'network error');
+  var mirrorReason='not found';
+  try{
+    var manifest=await loadDataManifest();
+    var item=manifestEntry(manifest,folder,file);
+    if(item&&Array.isArray(item.parts)&&item.parts.length){
+      return {kind:/\.json$/i.test(file)&&!/\.jsonl$/i.test(file)?'json':'lines', stream:dataMirrorStream(item.parts), size:+(item.size||0), url:DATA_RAW_BASE+'datasets/'+encodeURIComponent(folder)+'/'+encodeURIComponent(file)};
+    }
+    mirrorReason='dataset not listed in manifest';
+  }catch(e){ mirrorReason=e&&e.message||String(e); }
   var relUrl=RELEASE_BASE+encodeURIComponent(file);
-  var err=new Error('Dataset files live on GitHub Releases (HTTP '+res.status+' locally). Click Save file to download '+file+', then import it with Choose files.');
+  var err=new Error('Dataset could not be loaded locally ('+localReason+') or from the public data branch ('+mirrorReason+'). Click Save file to download '+file+' from GitHub Releases, then import it with Choose files.');
   err.downloadUrl=relUrl;
   err.fileName=file;
   throw err;
@@ -3863,12 +3928,21 @@ async function autoStartDefault(){
   if(S.datasets.length||S.importJob) return;
   if(!/^https?:$/.test(location.protocol)) return;
   if(S.settings.autoDefault===false) return;
+  var def=catById('jamia_uloom_islamia_banuri_town_karachi');
+  if(!def) return;
+  var available=false;
   try{
     var r=await fetch('jamia_uloom_islamia_banuri_town_karachi/banuri_qa.jsonl',{method:'HEAD',cache:'no-store'});
-    if(!r.ok) return;
-  }catch(e){ return; }
-  var def=catById('jamia_uloom_islamia_banuri_town_karachi');
-  if(def) importDataset(def);
+    available=r.ok;
+  }catch(e){}
+  if(!available){
+    try{
+      var manifest=await loadDataManifest();
+      var item=manifestEntry(manifest,def.id,def.file);
+      available=!!(item&&Array.isArray(item.parts)&&item.parts.length);
+    }catch(e){}
+  }
+  if(available) importDataset(def);
 }
 boot();
 })();
