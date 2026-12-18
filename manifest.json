@@ -1,0 +1,645 @@
+{
+ "version": 1,
+ "branch": "data",
+ "source_commit": "ce10d58",
+ "source_date": "2026-12-18T11:12:53+05:00",
+ "source_tree": "1b8fe322974bbceba6a3582eee442a325687cf04ca795275106578ea10e96ef1",
+ "part_mib": 48.0,
+ "total_files": 42,
+ "total_bytes": 3282414710,
+ "total_parts": 95,
+ "datasets": {
+  "al_jamiatul_ashrafia_mubarakpur/aljamiatulashrafia_qa.jsonl": {
+   "size": 7414717,
+   "sha256": "46f9ff4cddcbf435126bebf0e2b83e91b475ee80296815ad0df1c497ada42684",
+   "parts": [
+    {
+     "path": "datasets/al_jamiatul_ashrafia_mubarakpur/aljamiatulashrafia_qa.jsonl.46f9ff4c.part000",
+     "size": 7414717
+    }
+   ]
+  },
+  "almuftionline_jamiatur_rasheed_karachi/almuftionline_qa.jsonl": {
+   "size": 92418952,
+   "sha256": "ac96c2a8cd86189ea644060a96ecc862d78a57eaca3ca87d13ef16457daa2060",
+   "parts": [
+    {
+     "path": "datasets/almuftionline_jamiatur_rasheed_karachi/almuftionline_qa.jsonl.ac96c2a8.part000",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/almuftionline_jamiatur_rasheed_karachi/almuftionline_qa.jsonl.ac96c2a8.part001",
+     "size": 42087304
+    }
+   ]
+  },
+  "askmahad_mahad_ul_faqeer_jhang/askmahad_qa.jsonl": {
+   "size": 7910012,
+   "sha256": "813e6dfacc0729628ae924ecc25693f76ecc965906c3e36a6df32a343a229814",
+   "parts": [
+    {
+     "path": "datasets/askmahad_mahad_ul_faqeer_jhang/askmahad_qa.jsonl.813e6dfa.part000",
+     "size": 7910012
+    }
+   ]
+  },
+  "assimalhakeem_net/assimalhakeem_qa.jsonl": {
+   "size": 37601444,
+   "sha256": "57d13d3783761557528866a37e4a03f0fb50b380ad637ad9d6c4ea65c9ab6153",
+   "parts": [
+    {
+     "path": "datasets/assimalhakeem_net/assimalhakeem_qa.jsonl.57d13d37.part000",
+     "size": 37601444
+    }
+   ]
+  },
+  "binbaz_org_sa/binbaz_qa.jsonl": {
+   "size": 61700237,
+   "sha256": "03b6b420edf3b85c53543dedba2064670e708d8cfa657e65bd5090f2cd9210c4",
+   "parts": [
+    {
+     "path": "datasets/binbaz_org_sa/binbaz_qa.jsonl.03b6b420.part000",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/binbaz_org_sa/binbaz_qa.jsonl.03b6b420.part001",
+     "size": 11368589
+    }
+   ]
+  },
+  "binothaimeen_net/binothaimeen_qa.jsonl": {
+   "size": 118622357,
+   "sha256": "f7223d7971c12ceab83f17378bdf5b79536b515fcc4dcfa0174e6f3f260f41f8",
+   "parts": [
+    {
+     "path": "datasets/binothaimeen_net/binothaimeen_qa.jsonl.f7223d79.part000",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/binothaimeen_net/binothaimeen_qa.jsonl.f7223d79.part001",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/binothaimeen_net/binothaimeen_qa.jsonl.f7223d79.part002",
+     "size": 17959061
+    }
+   ]
+  },
+  "dar_alifta_org/daralifta_qa.jsonl": {
+   "size": 5454133,
+   "sha256": "803374a668be2c65d63783b23b1d33b06e4834d7ef6171be2ce1c0979e74c74b",
+   "parts": [
+    {
+     "path": "datasets/dar_alifta_org/daralifta_qa.jsonl.803374a6.part000",
+     "size": 5454133
+    }
+   ]
+  },
+  "darul_ifta_birmingham/daruliftabirmingham_qa.jsonl": {
+   "size": 34488055,
+   "sha256": "9549a44cf27929508fd5f963ad292ed15ee846aabac2e74e8685c5c32e1073ba",
+   "parts": [
+    {
+     "path": "datasets/darul_ifta_birmingham/daruliftabirmingham_qa.jsonl.9549a44c.part000",
+     "size": 34488055
+    }
+   ]
+  },
+  "darul_ifta_sadiqabad/daruliftasadiqabad_qa.jsonl": {
+   "size": 60474,
+   "sha256": "a2dd270ffe4d7be77dcf8dc1b23648e654f3da2f04ffdf33f965d14a5491056b",
+   "parts": [
+    {
+     "path": "datasets/darul_ifta_sadiqabad/daruliftasadiqabad_qa.jsonl.a2dd270f.part000",
+     "size": 60474
+    }
+   ]
+  },
+  "darul_uloom_deoband/darulifta_deoband_qa.jsonl": {
+   "size": 148869311,
+   "sha256": "6a129e9d16f7663655aa6873155acc7794ba95b96f43b904bcc24df1cb26e56d",
+   "parts": [
+    {
+     "path": "datasets/darul_uloom_deoband/darulifta_deoband_qa.jsonl.6a129e9d.part000",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/darul_uloom_deoband/darulifta_deoband_qa.jsonl.6a129e9d.part001",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/darul_uloom_deoband/darulifta_deoband_qa.jsonl.6a129e9d.part002",
+     "size": 48206015
+    }
+   ]
+  },
+  "darul_uloom_haqqania_akora_khattak/haqqania_qa.jsonl": {
+   "size": 3820,
+   "sha256": "1874f2ddb04e1171840294021ec021df520d21884a44a5a8da5b248c34fdca81",
+   "parts": [
+    {
+     "path": "datasets/darul_uloom_haqqania_akora_khattak/haqqania_qa.jsonl.1874f2dd.part000",
+     "size": 3820
+    }
+   ]
+  },
+  "darul_uloom_waqf_deoband/deobandw_qa.jsonl": {
+   "size": 1827077,
+   "sha256": "c4ec3c83cc40a8982554c84caed7f6d4593760b0d7030888627b7e670017cc56",
+   "parts": [
+    {
+     "path": "datasets/darul_uloom_waqf_deoband/deobandw_qa.jsonl.c4ec3c83.part000",
+     "size": 1827077
+    }
+   ]
+  },
+  "darulfiqh_com/darulfiqh_qa.jsonl": {
+   "size": 885036,
+   "sha256": "d1855d3b2c85e641193b6f0117fa82d1618f464f2cd8ced4caa26d9be9be9d80",
+   "parts": [
+    {
+     "path": "datasets/darulfiqh_com/darulfiqh_qa.jsonl.d1855d3b.part000",
+     "size": 885036
+    }
+   ]
+  },
+  "darulifta_ahlesunnat_dawateislami_fatwaqa/fatwaqa_qa.jsonl": {
+   "size": 79051776,
+   "sha256": "e2fa5a6b5ebe6ffd82af18bccb3a63964f7f266d32b906eb7a024a7b84533239",
+   "parts": [
+    {
+     "path": "datasets/darulifta_ahlesunnat_dawateislami_fatwaqa/fatwaqa_qa.jsonl.e2fa5a6b.part000",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/darulifta_ahlesunnat_dawateislami_fatwaqa/fatwaqa_qa.jsonl.e2fa5a6b.part001",
+     "size": 28720128
+    }
+   ]
+  },
+  "darulifta_al_ikhlas_karachi/alikhlasonline_qa.jsonl": {
+   "size": 50802304,
+   "sha256": "7d0c5eebaaeea115246301660446fad2399fbb545a655bcb7ec86a48deb8dbe7",
+   "parts": [
+    {
+     "path": "datasets/darulifta_al_ikhlas_karachi/alikhlasonline_qa.jsonl.7d0c5eeb.part000",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/darulifta_al_ikhlas_karachi/alikhlasonline_qa.jsonl.7d0c5eeb.part001",
+     "size": 470656
+    }
+   ]
+  },
+  "darulifta_info_multi_darulifta/darulifta_info_qa.jsonl": {
+   "size": 59912269,
+   "sha256": "a7629b850aab7d193d42b8638723094f90ad3611124dbaa9c3b5ecd3159c3753",
+   "parts": [
+    {
+     "path": "datasets/darulifta_info_multi_darulifta/darulifta_info_qa.jsonl.a7629b85.part000",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/darulifta_info_multi_darulifta/darulifta_info_qa.jsonl.a7629b85.part001",
+     "size": 9580621
+    }
+   ]
+  },
+  "fatwa_online_com/fatwaonline_qa.jsonl": {
+   "size": 2568631,
+   "sha256": "e487acf84f06d0649ec78ba6aed861c1772a4cf98e0e1a6448996f5523b2ce66",
+   "parts": [
+    {
+     "path": "datasets/fatwa_online_com/fatwaonline_qa.jsonl.e487acf8.part000",
+     "size": 2568631
+    }
+   ]
+  },
+  "islamqa_info_arabic/islamqainfoar_qa.jsonl": {
+   "size": 204101599,
+   "sha256": "c4021c525688ee2a90a167d0f121f7febcddac9ab94fbdfbb536b33e3ab7863e",
+   "parts": [
+    {
+     "path": "datasets/islamqa_info_arabic/islamqainfoar_qa.jsonl.c4021c52.part000",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/islamqa_info_arabic/islamqainfoar_qa.jsonl.c4021c52.part001",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/islamqa_info_arabic/islamqainfoar_qa.jsonl.c4021c52.part002",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/islamqa_info_arabic/islamqainfoar_qa.jsonl.c4021c52.part003",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/islamqa_info_arabic/islamqainfoar_qa.jsonl.c4021c52.part004",
+     "size": 2775007
+    }
+   ]
+  },
+  "islamqa_info_english/islamqainfoen_qa.jsonl": {
+   "size": 74065336,
+   "sha256": "2279f99444cb6459fba14e7c9ea1420fe5050e34624978a46a21d6fca660afb5",
+   "parts": [
+    {
+     "path": "datasets/islamqa_info_english/islamqainfoen_qa.jsonl.2279f994.part000",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/islamqa_info_english/islamqainfoen_qa.jsonl.2279f994.part001",
+     "size": 23733688
+    }
+   ]
+  },
+  "islamqa_info_french/islamqainfofr_qa.jsonl": {
+   "size": 36660254,
+   "sha256": "f1403abaebaaa780d1f533e753c3b039a7c455eb293a0c9c4b50001f62d8ef4d",
+   "parts": [
+    {
+     "path": "datasets/islamqa_info_french/islamqainfofr_qa.jsonl.f1403aba.part000",
+     "size": 36660254
+    }
+   ]
+  },
+  "islamqa_info_indonesian/islamqainfoid_qa.jsonl": {
+   "size": 32244090,
+   "sha256": "90c684ceff318b58752d5d576d4a525fc6decfc6777c14b836eb5118cc213a45",
+   "parts": [
+    {
+     "path": "datasets/islamqa_info_indonesian/islamqainfoid_qa.jsonl.90c684ce.part000",
+     "size": 32244090
+    }
+   ]
+  },
+  "islamqa_info_turkish/islamqainfotr_qa.jsonl": {
+   "size": 16277763,
+   "sha256": "e27c54077a95df1151eca29a5913495019453214a5d0e1e4a59ff9b8471eea8c",
+   "parts": [
+    {
+     "path": "datasets/islamqa_info_turkish/islamqainfotr_qa.jsonl.e27c5407.part000",
+     "size": 16277763
+    }
+   ]
+  },
+  "islamqa_info_urdu/islamqainfourdu_qa.jsonl": {
+   "size": 61356845,
+   "sha256": "da17c00976dd91ce29c6a049c57d2109483b5c34e264932234281a00ba14121b",
+   "parts": [
+    {
+     "path": "datasets/islamqa_info_urdu/islamqainfourdu_qa.jsonl.da17c009.part000",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/islamqa_info_urdu/islamqainfourdu_qa.jsonl.da17c009.part001",
+     "size": 11025197
+    }
+   ]
+  },
+  "islamqa_org_hub/islamqaorg_qa.jsonl": {
+   "size": 261040763,
+   "sha256": "34ea6871bd817023545a03ac37fa0be8d1a99487abec22809a4b4e623fc6b7ec",
+   "parts": [
+    {
+     "path": "datasets/islamqa_org_hub/islamqaorg_qa.jsonl.34ea6871.part000",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/islamqa_org_hub/islamqaorg_qa.jsonl.34ea6871.part001",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/islamqa_org_hub/islamqaorg_qa.jsonl.34ea6871.part002",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/islamqa_org_hub/islamqaorg_qa.jsonl.34ea6871.part003",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/islamqa_org_hub/islamqaorg_qa.jsonl.34ea6871.part004",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/islamqa_org_hub/islamqaorg_qa.jsonl.34ea6871.part005",
+     "size": 9382523
+    }
+   ]
+  },
+  "islamweb_arabic/islamweb_ar_qa.jsonl": {
+   "size": 245826978,
+   "sha256": "3bf22a305dab710bc0dd5ef5343d03f9991da9c225b0352e384773911afdc539",
+   "parts": [
+    {
+     "path": "datasets/islamweb_arabic/islamweb_ar_qa.jsonl.3bf22a30.part000",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/islamweb_arabic/islamweb_ar_qa.jsonl.3bf22a30.part001",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/islamweb_arabic/islamweb_ar_qa.jsonl.3bf22a30.part002",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/islamweb_arabic/islamweb_ar_qa.jsonl.3bf22a30.part003",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/islamweb_arabic/islamweb_ar_qa.jsonl.3bf22a30.part004",
+     "size": 44500386
+    }
+   ]
+  },
+  "islamweb_english/islamweb_en_qa.jsonl": {
+   "size": 86619962,
+   "sha256": "06ac245ec5357d5bcaba0a6295ce8b66fbfbbe4b44c280a172cbe90163b4b802",
+   "parts": [
+    {
+     "path": "datasets/islamweb_english/islamweb_en_qa.jsonl.06ac245e.part000",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/islamweb_english/islamweb_en_qa.jsonl.06ac245e.part001",
+     "size": 36288314
+    }
+   ]
+  },
+  "jamia_ashrafia_lahore/ashrafia_lahore_qa.jsonl": {
+   "size": 2449230,
+   "sha256": "25c0c41e0c73fe4185b9b17dd16866a5e9d543bd08bdaac060f9b9ea2472c019",
+   "parts": [
+    {
+     "path": "datasets/jamia_ashrafia_lahore/ashrafia_lahore_qa.jsonl.25c0c41e.part000",
+     "size": 2449230
+    }
+   ]
+  },
+  "jamia_ashraful_madaris_karachi/ashrafulmadaris_qa.jsonl": {
+   "size": 21738,
+   "sha256": "347c144db60b7a47b31347935b537bac4c9a13e96e1a2053a31e50a88702dcbc",
+   "parts": [
+    {
+     "path": "datasets/jamia_ashraful_madaris_karachi/ashrafulmadaris_qa.jsonl.347c144d.part000",
+     "size": 21738
+    }
+   ]
+  },
+  "jamia_binoria_aalamia_onlinefatawa/onlinefatawa_qa.jsonl": {
+   "size": 54764421,
+   "sha256": "a2464eb3b85ae1ac59871f5487162a650eb0a4a3236e4d5c91f9d82565691e1d",
+   "parts": [
+    {
+     "path": "datasets/jamia_binoria_aalamia_onlinefatawa/onlinefatawa_qa.jsonl.a2464eb3.part000",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/jamia_binoria_aalamia_onlinefatawa/onlinefatawa_qa.jsonl.a2464eb3.part001",
+     "size": 4432773
+    }
+   ]
+  },
+  "jamia_darul_uloom_karachi/darululoomkarachi_qa.jsonl": {
+   "size": 727722,
+   "sha256": "9aec4cad28ff84e1414d85e4e67dc2416a8d60fdf2b3290961bb2e2047242f63",
+   "parts": [
+    {
+     "path": "datasets/jamia_darul_uloom_karachi/darululoomkarachi_qa.jsonl.9aec4cad.part000",
+     "size": 727722
+    }
+   ]
+  },
+  "jamia_darul_uloom_yaseenul_quran_karachi/yaseenulquran_qa.jsonl": {
+   "size": 19324,
+   "sha256": "49a7dd3e0475b32b65d7d5a30c018008940daedd1a9c0f4efa08083c5eaed0e2",
+   "parts": [
+    {
+     "path": "datasets/jamia_darul_uloom_yaseenul_quran_karachi/yaseenulquran_qa.jsonl.49a7dd3e.part000",
+     "size": 19324
+    }
+   ]
+  },
+  "jamia_farooqia_karachi/farooqia_qa.jsonl": {
+   "size": 13428332,
+   "sha256": "7160e1ef5c632f769b8714854c312faeb0b0507207fa66c914a057dcba8ed395",
+   "parts": [
+    {
+     "path": "datasets/jamia_farooqia_karachi/farooqia_qa.jsonl.7160e1ef.part000",
+     "size": 13428332
+    }
+   ]
+  },
+  "jamia_khairul_madaris_multan/khairulmadaris_qa.jsonl": {
+   "size": 38463,
+   "sha256": "0038c179dde5fb127b77079881033fa2ee796efa81ff8936594b764b8e6e82b5",
+   "parts": [
+    {
+     "path": "datasets/jamia_khairul_madaris_multan/khairulmadaris_qa.jsonl.0038c179.part000",
+     "size": 38463
+    }
+   ]
+  },
+  "jamia_uloom_islamia_banuri_town_karachi/banuri_qa.jsonl": {
+   "size": 261632269,
+   "sha256": "24c701a79c8191c3778f9452fa98b94b6101421e033cd29b56ba3037acf70fec",
+   "parts": [
+    {
+     "path": "datasets/jamia_uloom_islamia_banuri_town_karachi/banuri_qa.jsonl.24c701a7.part000",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/jamia_uloom_islamia_banuri_town_karachi/banuri_qa.jsonl.24c701a7.part001",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/jamia_uloom_islamia_banuri_town_karachi/banuri_qa.jsonl.24c701a7.part002",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/jamia_uloom_islamia_banuri_town_karachi/banuri_qa.jsonl.24c701a7.part003",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/jamia_uloom_islamia_banuri_town_karachi/banuri_qa.jsonl.24c701a7.part004",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/jamia_uloom_islamia_banuri_town_karachi/banuri_qa.jsonl.24c701a7.part005",
+     "size": 9974029
+    }
+   ]
+  },
+  "jamia_usmania_peshawar/usmaniapsh_qa.jsonl": {
+   "size": 28132969,
+   "sha256": "b68178eacb154e94c3359c5c56a69272f815d63b7fd5b1dcfc13de7562b0167e",
+   "parts": [
+    {
+     "path": "datasets/jamia_usmania_peshawar/usmaniapsh_qa.jsonl.b68178ea.part000",
+     "size": 28132969
+    }
+   ]
+  },
+  "jamiat_ulama_kzn/jamiatkzn_qa.jsonl": {
+   "size": 6527552,
+   "sha256": "4da4023e93ff17596d48c903487f1984e942a0b36dc5f2eb26e90a7b3298fb83",
+   "parts": [
+    {
+     "path": "datasets/jamiat_ulama_kzn/jamiatkzn_qa.jsonl.4da4023e.part000",
+     "size": 6527552
+    }
+   ]
+  },
+  "maktaba_jibreel_fatawa_fiqh_books/maktaba_jibreel_fiqh_books_qa.jsonl": {
+   "size": 490577169,
+   "sha256": "bd75ee5ca6f809e8959ea9b639fd1cc890c2299f5a5325d4e2e6f171a28fc0aa",
+   "parts": [
+    {
+     "path": "datasets/maktaba_jibreel_fatawa_fiqh_books/maktaba_jibreel_fiqh_books_qa.jsonl.bd75ee5c.part000",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/maktaba_jibreel_fatawa_fiqh_books/maktaba_jibreel_fiqh_books_qa.jsonl.bd75ee5c.part001",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/maktaba_jibreel_fatawa_fiqh_books/maktaba_jibreel_fiqh_books_qa.jsonl.bd75ee5c.part002",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/maktaba_jibreel_fatawa_fiqh_books/maktaba_jibreel_fiqh_books_qa.jsonl.bd75ee5c.part003",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/maktaba_jibreel_fatawa_fiqh_books/maktaba_jibreel_fiqh_books_qa.jsonl.bd75ee5c.part004",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/maktaba_jibreel_fatawa_fiqh_books/maktaba_jibreel_fiqh_books_qa.jsonl.bd75ee5c.part005",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/maktaba_jibreel_fatawa_fiqh_books/maktaba_jibreel_fiqh_books_qa.jsonl.bd75ee5c.part006",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/maktaba_jibreel_fatawa_fiqh_books/maktaba_jibreel_fiqh_books_qa.jsonl.bd75ee5c.part007",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/maktaba_jibreel_fatawa_fiqh_books/maktaba_jibreel_fiqh_books_qa.jsonl.bd75ee5c.part008",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/maktaba_jibreel_fatawa_fiqh_books/maktaba_jibreel_fiqh_books_qa.jsonl.bd75ee5c.part009",
+     "size": 37592337
+    }
+   ]
+  },
+  "maktaba_jibreel_fatawa_qa/maktaba_jibreel_fatawa_qa.jsonl": {
+   "size": 326500220,
+   "sha256": "d6ade90ef5de59bfe8beb96a8802b863870b072474fb0a772b3fb6588de6c7d3",
+   "parts": [
+    {
+     "path": "datasets/maktaba_jibreel_fatawa_qa/maktaba_jibreel_fatawa_qa.jsonl.d6ade90e.part000",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/maktaba_jibreel_fatawa_qa/maktaba_jibreel_fatawa_qa.jsonl.d6ade90e.part001",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/maktaba_jibreel_fatawa_qa/maktaba_jibreel_fatawa_qa.jsonl.d6ade90e.part002",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/maktaba_jibreel_fatawa_qa/maktaba_jibreel_fatawa_qa.jsonl.d6ade90e.part003",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/maktaba_jibreel_fatawa_qa/maktaba_jibreel_fatawa_qa.jsonl.d6ade90e.part004",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/maktaba_jibreel_fatawa_qa/maktaba_jibreel_fatawa_qa.jsonl.d6ade90e.part005",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/maktaba_jibreel_fatawa_qa/maktaba_jibreel_fatawa_qa.jsonl.d6ade90e.part006",
+     "size": 24510332
+    }
+   ]
+  },
+  "maktaba_jibreel_topic_index/maktaba_jibreel_topic_index_qa.jsonl": {
+   "size": 308173854,
+   "sha256": "6019118a09997f4af1001020227182739a83b7af63e22d9e98c597fec1b7b381",
+   "parts": [
+    {
+     "path": "datasets/maktaba_jibreel_topic_index/maktaba_jibreel_topic_index_qa.jsonl.6019118a.part000",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/maktaba_jibreel_topic_index/maktaba_jibreel_topic_index_qa.jsonl.6019118a.part001",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/maktaba_jibreel_topic_index/maktaba_jibreel_topic_index_qa.jsonl.6019118a.part002",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/maktaba_jibreel_topic_index/maktaba_jibreel_topic_index_qa.jsonl.6019118a.part003",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/maktaba_jibreel_topic_index/maktaba_jibreel_topic_index_qa.jsonl.6019118a.part004",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/maktaba_jibreel_topic_index/maktaba_jibreel_topic_index_qa.jsonl.6019118a.part005",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/maktaba_jibreel_topic_index/maktaba_jibreel_topic_index_qa.jsonl.6019118a.part006",
+     "size": 6183966
+    }
+   ]
+  },
+  "mathabah_org/mathabah_qa.jsonl": {
+   "size": 2908401,
+   "sha256": "e10536cc16117c6c2b1cc5f6be83092f602403aaf9be18d975009451268723aa",
+   "parts": [
+    {
+     "path": "datasets/mathabah_org/mathabah_qa.jsonl.e10536cc.part000",
+     "size": 2908401
+    }
+   ]
+  },
+  "sabeel_ur_rashad_bangalore/sabeel_qa.jsonl": {
+   "size": 367936,
+   "sha256": "e6168309c9d3acea5bc71dbd8b743e087474aeb9b474660cddf22a4d72a4c306",
+   "parts": [
+    {
+     "path": "datasets/sabeel_ur_rashad_bangalore/sabeel_qa.jsonl.e6168309.part000",
+     "size": 367936
+    }
+   ]
+  },
+  "seekersguidance_answers/seekersguidance_qa.jsonl": {
+   "size": 58360915,
+   "sha256": "5560fde3c55b2a53666b48a1303d74093ca237a682718fb9a469fc60bac0f1d6",
+   "parts": [
+    {
+     "path": "datasets/seekersguidance_answers/seekersguidance_qa.jsonl.5560fde3.part000",
+     "size": 50331648
+    },
+    {
+     "path": "datasets/seekersguidance_answers/seekersguidance_qa.jsonl.5560fde3.part001",
+     "size": 8029267
+    }
+   ]
+  }
+ }
+}
