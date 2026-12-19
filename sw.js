@@ -1,8 +1,9 @@
-const APP_VERSION = '1797655946-31725de4';
+const APP_VERSION = '1797665527-e48791c4';
 const CACHE_NAME = 'fatwa-search-' + APP_VERSION;
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./ask-ai.html",
   "./manifest.webmanifest",
   "./icon.svg",
   "./icon-192.png",
@@ -54,25 +55,31 @@ self.addEventListener('fetch', (event) => {
   if (/\.jsonl?(\?|$)/i.test(url.pathname)) return;
 
   const scopePath = new URL('./', self.registration.scope).pathname;
-  const isNav = req.mode === 'navigate' || url.pathname === scopePath || /\/index\.html$/i.test(url.pathname);
+  const askAiPath = new URL('./ask-ai.html', self.registration.scope).pathname;
+  const isIndex = url.pathname === scopePath || /\/index\.html$/i.test(url.pathname);
+  const isAskAi = url.pathname === askAiPath;
 
-  if (isNav) {
+  if (req.mode === 'navigate' || isIndex || isAskAi) {
     event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
       try {
         const res = await fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }));
         if (res && res.ok && !res.redirected) {
-          const cache = await caches.open(CACHE_NAME);
-          const scopeRoot = new URL('./', self.registration.scope).href;
-          const scopeIndex = new URL('./index.html', self.registration.scope).href;
-          await Promise.all([
-            cache.put(scopeRoot, res.clone()),
-            cache.put(scopeIndex, res.clone())
-          ]).catch(() => {});
+          if (isIndex) {
+            const scopeRoot = new URL('./', self.registration.scope).href;
+            const scopeIndex = new URL('./index.html', self.registration.scope).href;
+            await Promise.all([
+              cache.put(scopeRoot, res.clone()),
+              cache.put(scopeIndex, res.clone())
+            ]).catch(() => {});
+          } else if (isAskAi) {
+            await cache.put(new URL('./ask-ai.html', self.registration.scope).href, res.clone()).catch(() => {});
+          }
         }
         return res && res.redirected ? Response.redirect(res.url, 302) : res;
       } catch (err) {
-        const cache = await caches.open(CACHE_NAME);
         return (await cache.match(req, { ignoreSearch: true }))
+          || (isAskAi ? await cache.match(new URL('./ask-ai.html', self.registration.scope).href, { ignoreSearch: true }) : null)
           || (await cache.match('./index.html'))
           || (await cache.match('./'))
           || Response.error();
