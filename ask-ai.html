@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ask Islamic Fatwa AI — Grounded RAG Search</title>
+<meta name="description" content="Ask questions and search across hundreds of thousands of verified Sunni fatwas and classical fiqh books with grounded AI citations.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{
+  color-scheme: light dark;
+  --font:"Inter","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --font-rtl:"Noto Naskh Arabic","Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Segoe UI",Tahoma,serif;
+  --bg:#f4f6f8;
+  --surface:#ffffff;
+  --surface-2:#e7ecf1;
+  --text:#14171a;
+  --text-2:#3c444d;
+  --text-3:#5a6570;
+  --line:#c2cbd4;
+  --line-soft:#dce2e8;
+  --accent:#095e45;
+  --accent-2:#0b7556;
+  --accent-soft:#e1f3ec;
+  --accent-ink:#ffffff;
+  --link:#0b57d0;
+  --danger:#b3261e;
+  --warn-bg:#fef3c7;
+  --warn-ink:#7c4d00;
+  --radius:14px;
+  --radius-lg:20px;
+  --shadow:0 2px 10px rgba(20,30,40,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1114;
+    --surface:#1b2026;
+    --surface-2:#252c34;
+    --text:#f0f4f8;
+    --text-2:#c6cfd9;
+    --text-3:#9ca7b3;
+    --line:#424c57;
+    --line-soft:#2d353e;
+    --accent:#34d8ac;
+    --accent-2:#4ce4ba;
+    --accent-soft:#133c30;
+    --accent-ink:#042017;
+    --link:#8ab4f8;
+    --danger:#f5b4b0;
+    --warn-bg:#453200;
+    --warn-ink:#fde07a;
+    --shadow:0 4px 16px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1114;
+  --surface:#1b2026;
+  --surface-2:#252c34;
+  --text:#f0f4f8;
+  --text-2:#c6cfd9;
+  --text-3:#9ca7b3;
+  --line:#424c57;
+  --line-soft:#2d353e;
+  --accent:#34d8ac;
+  --accent-2:#4ce4ba;
+  --accent-soft:#133c30;
+  --accent-ink:#042017;
+  --link:#8ab4f8;
+  --danger:#f5b4b0;
+  --warn-bg:#453200;
+  --warn-ink:#fde07a;
+  --shadow:0 4px 16px rgba(0,0,0,.45);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  font-size:16px;
+  line-height:1.55;
+  min-height:100dvh;
+}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:min(920px,100% - 32px);margin-inline:auto}
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:var(--surface);
+  border-bottom:1px solid var(--line-soft);
+}
+.topbar-in{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:64px;
+  padding-block:8px;
+  flex-wrap:wrap;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  font-size:18px;
+  color:var(--text);
+}
+.brand b{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:48px;
+  padding:0 18px;
+  border-radius:99px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--text);
+  font:inherit;
+  font-size:14.5px;
+  font-weight:600;
+  cursor:pointer;
+  text-decoration:none;
+}
+.btn:hover{background:var(--surface-2);text-decoration:none}
+.btn[disabled]{opacity:.65;cursor:not-allowed}
+.btn-primary{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:var(--accent-ink);
+}
+.btn-primary:hover{background:var(--accent-2);border-color:var(--accent-2)}
+.btn-sm{min-height:40px;padding:0 14px;font-size:13.5px}
+.hero{padding:28px 0 18px}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,4vw,34px);letter-spacing:-.5px;line-height:1.15}
+.hero p{margin:0;color:var(--text-2);font-size:15px}
+.status-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:12px;
+  padding:6px 12px;
+  border-radius:99px;
+  background:var(--surface);
+  border:1px solid var(--line-soft);
+  font-size:13px;
+  color:var(--text-2);
+}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--text-3)}
+.dot.ok{background:var(--accent)}
+.dot.err{background:var(--danger)}
+.card{
+  background:var(--surface);
+  border:1px solid var(--line-soft);
+  border-radius:var(--radius-lg);
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+.field{display:flex;flex-direction:column;gap:6px;margin-block-end:16px}
+.field label{font-size:13.5px;font-weight:600;color:var(--text-2)}
+textarea,input[type="text"],input[type="url"],input[type="password"],select{
+  font:inherit;
+  font-size:max(1rem,1em);
+  min-height:48px;
+  padding:10px 14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--surface);
+  color:var(--text);
+  width:100%;
+}
+textarea{min-height:96px;resize:vertical}
+.filters{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:12px;
+  margin-block-end:16px;
+}
+.filters .field{margin-block-end:0}
+.mode-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:16px;
+  margin-block-end:16px;
+  border:0;
+  padding:0;
+}
+.mode-row legend{
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--text-2);
+  margin-block-end:8px;
+}
+.radio-opt{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:48px;
+  padding:0 14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  cursor:pointer;
+  font-size:14.5px;
+  font-weight:600;
+}
+.radio-opt input{accent-color:var(--accent);width:18px;height:18px;margin:0}
+.actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.examples{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:14px;
+}
+.chip{
+  min-height:40px;
+  padding:0 14px;
+  border-radius:99px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--text-2);
+  font:inherit;
+  font-size:13px;
+  cursor:pointer;
+}
+.chip:hover{background:var(--surface-2);color:var(--text)}
+.settings{
+  margin-top:16px;
+  background:var(--surface);
+  border:1px solid var(--line-soft);
+  border-radius:var(--radius);
+  padding:12px 16px;
+}
+.settings summary{
+  cursor:pointer;
+  font-weight:600;
+  font-size:14px;
+  color:var(--text-2);
+  min-height:36px;
+  display:flex;
+  align-items:center;
+}
+.settings-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:12px;
+  margin-top:14px;
+}
+.settings-grid .field{margin-block-end:0}
+.wide{grid-column:1 / -1}
+.hint{font-size:12.5px;color:var(--text-3)}
+.out{margin:22px 0 60px;display:flex;flex-direction:column;gap:16px}
+.notice{
+  padding:12px 16px;
+  border-radius:12px;
+  background:var(--warn-bg);
+  color:var(--warn-ink);
+  font-size:14px;
+  font-weight:500;
+}
+.ans-box{
+  background:var(--surface);
+  border:1px solid var(--accent);
+  border-radius:var(--radius-lg);
+  padding:22px;
+  box-shadow:var(--shadow);
+}
+.ans-meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+  font-size:12.5px;
+  color:var(--text-3);
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 9px;
+  border-radius:6px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:700;
+  font-size:12px;
+}
+.ans-text{
+  white-space:pre-wrap;
+  font-size:16px;
+  line-height:1.75;
+}
+.rtl-text{
+  font-family:var(--font-rtl);
+  font-size:18px;
+  line-height:1.95;
+}
+.src-card{
+  background:var(--surface);
+  border:1px solid var(--line-soft);
+  border-radius:var(--radius);
+  padding:18px;
+  box-shadow:var(--shadow);
+}
+.src-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:8px;
+  font-size:12.5px;
+  color:var(--text-3);
+}
+.src-title{margin:0 0 8px;font-size:17px;line-height:1.4}
+.src-q{
+  padding:10px 12px;
+  background:var(--bg);
+  border-radius:10px;
+  font-size:14.5px;
+  color:var(--text-2);
+  margin-bottom:10px;
+}
+.src-a{
+  font-size:15px;
+  white-space:pre-wrap;
+  color:var(--text);
+}
+.src-details summary{
+  cursor:pointer;
+  color:var(--accent);
+  font-weight:600;
+  font-size:14px;
+  padding-block:6px;
+}
+.loader{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:18px;
+  background:var(--surface);
+  border:1px solid var(--line-soft);
+  border-radius:var(--radius);
+  font-weight:600;
+}
+.spinner{
+  width:20px;
+  height:20px;
+  border:3px solid var(--line);
+  border-top-color:var(--accent);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./">
+      <span>Islamic Fatwa <b>AI Search</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Page navigation">
+      <a class="btn btn-sm" href="./">Corpus Library</a>
+      <button type="button" class="btn btn-sm" id="theme-btn">Toggle Theme</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Ask the Fatwa &amp; Fiqh Corpus</h1>
+    <p>Search hundreds of thousands of Sunni fatwas and classical books, or ask AI to answer strictly from matched sources with citations.</p>
+    <div class="status-pill" id="conn-pill">
+      <span class="dot" id="conn-dot"></span>
+      <span id="conn-text">Checking search server…</span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="form-heading">
+    <h2 id="form-heading" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Search and ask form</h2>
+    <search>
+      <form id="rag-form" aria-labelledby="form-heading">
+        <div class="field">
+          <label for="q-input">Your question or search keywords (English, Urdu, or Arabic)</label>
+          <textarea id="q-input" name="q" required placeholder="e.g. Is zakat due on gold jewelry worn daily? / کیا روزانہ استعمال کے سونے پر زکوٰۃ واجب ہے؟"></textarea>
+        </div>
+
+        <fieldset class="mode-row">
+          <legend>Mode</legend>
+          <label class="radio-opt">
+            <input type="radio" name="mode" value="ask" checked>
+            <span>Ask AI (RAG with citations)</span>
+          </label>
+          <label class="radio-opt">
+            <input type="radio" name="mode" value="search">
+            <span>Instant Search Only (no AI limit)</span>
+          </label>
+        </fieldset>
+
+        <div class="filters">
+          <div class="field">
+            <label for="lang-select">Language</label>
+            <select id="lang-select" name="lang">
+              <option value="">Any language</option>
+              <option value="ur">Urdu</option>
+              <option value="en">English</option>
+              <option value="ar">Arabic</option>
+              <option value="fr">French</option>
+              <option value="id">Indonesian</option>
+              <option value="tr">Turkish</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sect-select">Sect / School</label>
+            <select id="sect-select" name="sect">
+              <option value="">All Sunni schools</option>
+              <option value="Deobandi">Deobandi</option>
+              <option value="Salafi">Salafi / Ahl-e-Hadees</option>
+              <option value="Sunni (Multi-Madhab)">Sunni (Multi-Madhab)</option>
+              <option value="Barelvi">Barelvi (Ahle Sunnat)</option>
+              <option value="Sunni (Hanafi)">Sunni (Hanafi)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="type-select">Source Type</label>
+            <select id="type-select" name="source_type">
+              <option value="">Fatwas &amp; Fiqh Books</option>
+              <option value="qa">Q&amp;A Fatwas only</option>
+              <option value="book">Classical Fiqh Books only</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" id="submit-btn">Ask &amp; Search</button>
+          <button type="button" class="btn" id="clear-btn">Clear</button>
+        </div>
+
+        <div class="examples" aria-label="Example questions">
+          <button type="button" class="chip" data-q="Is zakat obligatory on gold jewelry used daily?">Zakat on jewelry</button>
+          <button type="button" class="chip" data-q="Can I pray sitting on a chair if my knees hurt?">Praying on a chair</button>
+          <button type="button" class="chip" data-q="مسافر کتنے دن کی نیت کرے تو مقیم شمار ہوگا">مسافر کی نماز (Urdu)</button>
+          <button type="button" class="chip" data-q="حكم الجمع بين الصلاتين في السفر">الجمع في السفر (Arabic)</button>
+        </div>
+      </form>
+    </search>
+  </section>
+
+  <details class="settings" id="settings-box">
+    <summary>Backend Server &amp; Optional API Key Settings</summary>
+    <div class="settings-grid">
+      <div class="field wide">
+        <label for="api-url">RAG API Base URL (Hugging Face Space)</label>
+        <input type="url" id="api-url" placeholder="https://your-username-fatwa-rag.hf.space" autocorrect="off" autocapitalize="none" spellcheck="false">
+        <span class="hint">Set this once to your deployed Space URL, or pass <code>?api=https://...</code> in the page URL.</span>
+      </div>
+      <div class="field">
+        <label for="user-key">Optional Personal Gemini or Groq API Key</label>
+        <input type="password" id="user-key" placeholder="Leave empty to use server key" autocomplete="off">
+        <span class="hint">Only used if the server quota is busy; stored in your browser only if checked below.</span>
+      </div>
+      <div class="field" style="justify-content:flex-end">
+        <label style="display:flex;align-items:center;gap:8px;min-height:48px;cursor:pointer">
+          <input type="checkbox" id="remember-key" style="width:18px;height:18px;accent-color:var(--accent)">
+          <span>Remember API key in this browser</span>
+        </label>
+      </div>
+      <div class="actions wide">
+        <button type="button" class="btn btn-sm btn-primary" id="save-cfg-btn">Save &amp; Test Connection</button>
+      </div>
+    </div>
+  </details>
+
+  <section class="out" id="output" aria-live="polite"></section>
+</main>
+
+<script>
+const DEFAULT_API = "https://yasinullah-fatwa-rag.hf.space";
+const STORAGE_KEY = "fatwa_rag_cfg_v1";
+
+const el = (id) => document.getElementById(id);
+
+function loadConfig() {
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  } catch (e) {}
+  const params = new URLSearchParams(location.search);
+  const urlApi = params.get("api");
+  return {
+    apiUrl: (urlApi || saved.apiUrl || DEFAULT_API).replace(/\/+$/, ""),
+    userKey: saved.userKey || "",
+    rememberKey: !!saved.rememberKey,
+  };
+}
+
+function saveConfig(cfg) {
+  const data = {
+    apiUrl: cfg.apiUrl.replace(/\/+$/, ""),
+    rememberKey: !!cfg.rememberKey,
+    userKey: cfg.rememberKey ? cfg.userKey : "",
+  };
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch (e) {}
+}
+
+function applyTheme(theme) {
+  if (theme === "dark" || theme === "light") {
+    document.documentElement.setAttribute("data-theme", theme);
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+  }
+}
+
+function initTheme() {
+  const saved = localStorage.getItem("fatwa_rag_theme");
+  if (saved) applyTheme(saved);
+  el("theme-btn").addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme");
+    const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const isDark = cur ? cur === "dark" : sysDark;
+    const next = isDark ? "light" : "dark";
+    applyTheme(next);
+    localStorage.setItem("fatwa_rag_theme", next);
+  });
+}
+
+function isRtl(text) {
+  return /[\u0600-\u06FF\u0750-\u077F]/.test(text || "");
+}
+
+function esc(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+async function checkHealth(apiUrl) {
+  const dot = el("conn-dot");
+  const txt = el("conn-text");
+  dot.className = "dot";
+  txt.textContent = "Connecting to search server…";
+  try {
+    const res = await fetch(apiUrl + "/health", { method: "GET" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    dot.className = "dot ok";
+    const total = Number(data.total_records || 0).toLocaleString();
+    const aiState = data.ai_configured ? "AI + Search Ready" : "Search Ready (Add AI key in Space or Settings)";
+    txt.textContent = `${total} records indexed · ${aiState}`;
+  } catch (err) {
+    dot.className = "dot err";
+    txt.textContent = "Server offline or waking up (free spaces sleep when idle — retry in 15s, or set Space URL below).";
+  }
+}
+
+function renderSources(sources) {
+  if (!sources || !sources.length) return "";
+  return sources.map((s, idx) => {
+    const rtlCls = isRtl(s.title + " " + s.question + " " + s.answer) ? "rtl-text" : "";
+    const dirAttr = rtlCls ? 'dir="rtl"' : 'dir="auto"';
+    const metaParts = [s.institution, s.sect, s.fiqh, s.language ? s.language.toUpperCase() : ""].filter(Boolean);
+    const urlHtml = s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Open original fatwa</a>` : "";
+    return `
+      <article class="src-card">
+        <div class="src-head">
+          <span><strong>[${idx + 1}]</strong> ${esc(metaParts.join(" · "))}</span>
+          <span>${urlHtml}</span>
+        </div>
+        <h3 class="src-title ${rtlCls}" ${dirAttr}>${esc(s.title || "Fatwa")}</h3>
+        ${s.question ? `<div class="src-q ${rtlCls}" ${dirAttr}><strong>Question:</strong> ${esc(s.question.slice(0, 600))}${s.question.length > 600 ? "…" : ""}</div>` : ""}
+        <details class="src-details" ${idx === 0 ? "open" : ""}>
+          <summary>Read full fatwa / excerpt</summary>
+          <div class="src-a ${rtlCls}" ${dirAttr}>${esc(s.answer)}</div>
+        </details>
+      </article>
+    `;
+  }).join("");
+}
+
+async function handleSubmit(ev) {
+  ev.preventDefault();
+  const q = el("q-input").value.trim();
+  if (!q) return;
+
+  const mode = (document.querySelector('input[name="mode"]:checked') || {}).value || "ask";
+  const lang = el("lang-select").value;
+  const sect = el("sect-select").value;
+  const sourceType = el("type-select").value;
+  const apiUrl = el("api-url").value.trim().replace(/\/+$/, "") || DEFAULT_API;
+  const userKey = el("user-key").value.trim();
+
+  const btn = el("submit-btn");
+  const out = el("output");
+  btn.disabled = true;
+  out.innerHTML = `<div class="loader"><div class="spinner"></div><span>${mode === "ask" ? "Searching fatwas and generating grounded answer…" : "Searching corpus…"}</span></div>`;
+
+  try {
+    if (mode === "search") {
+      const qs = new URLSearchParams({ q, lang, sect, source_type: sourceType, limit: "15" });
+      const res = await fetch(`${apiUrl}/search?${qs.toString()}`);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      if (!data.results || !data.results.length) {
+        out.innerHTML = `<div class="notice">No matching fatwas found. Try shorter keywords or set Language/Sect filters to All.</div>`;
+        return;
+      }
+      out.innerHTML = `<div class="status-pill" style="margin:0"><span class="dot ok"></span><span>Showing ${data.results.length} matched records</span></div>` + renderSources(data.results);
+      return;
+    }
+
+    const res = await fetch(`${apiUrl}/ask`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        question: q,
+        lang,
+        sect,
+        source_type: sourceType,
+        top_k: 5,
+        provider: "auto",
+        api_key: userKey,
+      }),
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    let html = "";
+    if (data.notice) {
+      html += `<div class="notice">${esc(data.notice)}</div>`;
+    }
+    if (data.answer) {
+      const rtlCls = isRtl(data.answer) ? "rtl-text" : "";
+      const dirAttr = rtlCls ? 'dir="rtl"' : 'dir="auto"';
+      html += `
+        <article class="ans-box">
+          <div class="ans-meta">
+            <span class="badge">Grounded RAG Answer</span>
+            <span>${esc(data.model || "AI")} · Based on ${(data.sources || []).length} sources</span>
+          </div>
+          <div class="ans-text ${rtlCls}" ${dirAttr}>${esc(data.answer)}</div>
+        </article>
+      `;
+    }
+    html += renderSources(data.sources || []);
+    out.innerHTML = html || `<div class="notice">No results returned.</div>`;
+  } catch (err) {
+    out.innerHTML = `<div class="notice">Could not reach the RAG server at <code>${esc(apiUrl)}</code> (${esc(err.message)}). If your Hugging Face Space just woke up, wait 15 seconds and try again.</div>`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initTheme();
+  const cfg = loadConfig();
+  el("api-url").value = cfg.apiUrl;
+  el("user-key").value = cfg.userKey;
+  el("remember-key").checked = cfg.rememberKey;
+  checkHealth(cfg.apiUrl);
+
+  el("rag-form").addEventListener("submit", handleSubmit);
+  el("clear-btn").addEventListener("click", () => {
+    el("q-input").value = "";
+    el("output").innerHTML = "";
+    el("q-input").focus();
+  });
+  el("save-cfg-btn").addEventListener("click", () => {
+    const next = {
+      apiUrl: el("api-url").value.trim().replace(/\/+$/, "") || DEFAULT_API,
+      userKey: el("user-key").value.trim(),
+      rememberKey: el("remember-key").checked,
+    };
+    saveConfig(next);
+    checkHealth(next.apiUrl);
+  });
+  document.querySelectorAll(".chip[data-q]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      el("q-input").value = btn.getAttribute("data-q") || "";
+      el("q-input").focus();
+    });
+  });
+});
+</script>
+</body>
+</html>
