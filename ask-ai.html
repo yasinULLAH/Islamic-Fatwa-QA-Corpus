@@ -402,11 +402,15 @@ textarea{min-height:96px;resize:vertical}
           <legend>Mode</legend>
           <label class="radio-opt">
             <input type="radio" name="mode" value="ask" checked>
-            <span>Ask AI (RAG with citations)</span>
+            <span>Ask AI (Server RAG — Instant)</span>
+          </label>
+          <label class="radio-opt">
+            <input type="radio" name="mode" value="puter">
+            <span>Ask AI via Puter ($0 Free Browser)</span>
           </label>
           <label class="radio-opt">
             <input type="radio" name="mode" value="search">
-            <span>Instant Search Only (no AI limit)</span>
+            <span>Instant Search Only</span>
           </label>
         </fieldset>
 
@@ -463,9 +467,9 @@ textarea{min-height:96px;resize:vertical}
     <summary>Backend Server &amp; Optional API Key Settings</summary>
     <div class="settings-grid">
       <div class="field wide">
-        <label for="api-url">RAG API Base URL (Hugging Face Space)</label>
-        <input type="url" id="api-url" placeholder="https://your-username-fatwa-rag.hf.space" autocorrect="off" autocapitalize="none" spellcheck="false">
-        <span class="hint">Set this once to your deployed Space URL, or pass <code>?api=https://...</code> in the page URL.</span>
+        <label for="api-url">RAG API Base URL (Worker or API Server)</label>
+        <input type="url" id="api-url" placeholder="https://fatwa-rag.your-subdomain.workers.dev" autocorrect="off" autocapitalize="none" spellcheck="false">
+        <span class="hint">Set this once to your deployed backend URL, or pass <code>?api=https://...</code> in the page URL.</span>
       </div>
       <div class="field">
         <label for="user-key">Optional Personal Gemini or Groq API Key</label>
@@ -488,10 +492,80 @@ textarea{min-height:96px;resize:vertical}
 </main>
 
 <script>
-const DEFAULT_API = "https://yasinullah-fatwa-rag.hf.space";
+const DEFAULT_API = "https://fatwa-rag.yasincomps.workers.dev";
 const STORAGE_KEY = "fatwa_rag_cfg_v1";
+const PUTER_SRC = "https://js.puter.com/v2/";
 
 const el = (id) => document.getElementById(id);
+
+function loadPuter() {
+  if (window.puter && window.puter.ai) {
+    try { window.puter.quiet = true; } catch (e) {}
+    return Promise.resolve(window.puter);
+  }
+  if (window.__puterLoad) return window.__puterLoad;
+  window.__puterLoad = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = PUTER_SRC;
+    s.async = true;
+    s.onload = () => {
+      if (window.puter && window.puter.ai) {
+        try { window.puter.quiet = true; } catch (e) {}
+        resolve(window.puter);
+      } else {
+        window.__puterLoad = null;
+        reject(new Error("Puter.js loaded but AI API is unavailable."));
+      }
+    };
+    s.onerror = () => {
+      window.__puterLoad = null;
+      reject(new Error("Could not load Puter.js."));
+    };
+    document.head.appendChild(s);
+  });
+  return window.__puterLoad;
+}
+
+function puterText(resp) {
+  if (resp == null) return "";
+  if (typeof resp === "string") return resp;
+  const msg = resp.message || resp;
+  const c = msg && msg.content;
+  if (typeof c === "string") return c;
+  if (Array.isArray(c)) return c.map((x) => (typeof x === "string" ? x : (x && (x.text || x.content)) || "")).join("");
+  if (typeof resp.text === "string") return resp.text;
+  return "";
+}
+
+function buildClientRagPrompt(question, sources, lang) {
+  const langHint = lang ? `Respond in ${lang}.` : "Respond in the same language as the user's question.";
+  const sys = [
+    "You are an Islamic research assistant grounded strictly in the provided Fatwa & Fiqh excerpts.",
+    "Answer ONLY using facts and rulings present in the provided sources. Do NOT invent rulings.",
+    "Cite sources inline as [1], [2], etc., mentioning the institution and sect/fiqh when relevant.",
+    langHint,
+    "End with a brief reminder to consult a qualified local scholar for personal or complex situations.",
+  ].join("\n");
+  const blocks = sources.map((s, idx) =>
+    `[${idx + 1}] Institution: ${s.institution} | Sect: ${s.sect} | Fiqh: ${s.fiqh}\nTitle: ${s.title}\nQuestion: ${String(s.question || "").slice(0, 500)}\nAnswer: ${String(s.answer || "").slice(0, 1800)}`
+  );
+  return {
+    sys,
+    user: `User Question:\n${question}\n\nRetrieved Fatwa Sources:\n\n${blocks.join("\n\n---\n\n")}`,
+  };
+}
+
+async function askWithPuter(question, sources, lang) {
+  const pu = await loadPuter();
+  const { sys, user } = buildClientRagPrompt(question, sources, lang);
+  const resp = await pu.ai.chat(
+    [{ role: "system", content: sys }, { role: "user", content: user }],
+    { temperature: 0.2, max_tokens: 1200, normalize: true }
+  );
+  const txt = puterText(resp).trim();
+  if (!txt) throw new Error("Puter returned empty response.");
+  return txt;
+}
 
 function loadConfig() {
   let saved = {};
@@ -566,7 +640,7 @@ async function checkHealth(apiUrl) {
     txt.textContent = `${total} records indexed · ${aiState}`;
   } catch (err) {
     dot.className = "dot err";
-    txt.textContent = "Server offline or waking up (free spaces sleep when idle — retry in 15s, or set Space URL below).";
+    txt.textContent = "Could not reach backend server (check URL in Settings below).";
   }
 }
 
@@ -609,19 +683,50 @@ async function handleSubmit(ev) {
   const btn = el("submit-btn");
   const out = el("output");
   btn.disabled = true;
-  out.innerHTML = `<div class="loader"><div class="spinner"></div><span>${mode === "ask" ? "Searching fatwas and generating grounded answer…" : "Searching corpus…"}</span></div>`;
+  const loadMsg = mode === "ask"
+    ? "Searching fatwas and generating grounded answer…"
+    : (mode === "puter" ? "Searching fatwas and asking Puter AI in browser…" : "Searching corpus…");
+  out.innerHTML = `<div class="loader"><div class="spinner"></div><span>${loadMsg}</span></div>`;
 
   try {
-    if (mode === "search") {
-      const qs = new URLSearchParams({ q, lang, sect, source_type: sourceType, limit: "15" });
+    if (mode === "search" || mode === "puter") {
+      const qs = new URLSearchParams({ q, lang, sect, source_type: sourceType, limit: mode === "puter" ? "5" : "15" });
       const res = await fetch(`${apiUrl}/search?${qs.toString()}`);
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
-      if (!data.results || !data.results.length) {
+      const sources = data.results || [];
+      if (!sources.length) {
         out.innerHTML = `<div class="notice">No matching fatwas found. Try shorter keywords or set Language/Sect filters to All.</div>`;
         return;
       }
-      out.innerHTML = `<div class="status-pill" style="margin:0"><span class="dot ok"></span><span>Showing ${data.results.length} matched records</span></div>` + renderSources(data.results);
+      if (mode === "search") {
+        out.innerHTML = `<div class="status-pill" style="margin:0"><span class="dot ok"></span><span>Showing ${sources.length} matched records</span></div>` + renderSources(sources);
+        return;
+      }
+      let puterAns = "";
+      let puterErr = "";
+      try {
+        puterAns = await askWithPuter(q, sources, lang);
+      } catch (pe) {
+        puterErr = pe.message || "Puter request failed.";
+      }
+      let html = "";
+      if (puterErr) {
+        html += `<div class="notice">Puter AI failed (${esc(puterErr)}). Showing matched fatwa sources below.</div>`;
+      } else {
+        const rtlCls = isRtl(puterAns) ? "rtl-text" : "";
+        const dirAttr = rtlCls ? 'dir="rtl"' : 'dir="auto"';
+        html += `
+          <article class="ans-box">
+            <div class="ans-meta">
+              <span class="badge">Grounded RAG Answer</span>
+              <span>Puter Browser AI ($0) · Based on ${sources.length} sources</span>
+            </div>
+            <div class="ans-text ${rtlCls}" ${dirAttr}>${esc(puterAns)}</div>
+          </article>
+        `;
+      }
+      out.innerHTML = html + renderSources(sources);
       return;
     }
 
@@ -660,7 +765,7 @@ async function handleSubmit(ev) {
     html += renderSources(data.sources || []);
     out.innerHTML = html || `<div class="notice">No results returned.</div>`;
   } catch (err) {
-    out.innerHTML = `<div class="notice">Could not reach the RAG server at <code>${esc(apiUrl)}</code> (${esc(err.message)}). If your Hugging Face Space just woke up, wait 15 seconds and try again.</div>`;
+    out.innerHTML = `<div class="notice">Could not reach the RAG server at <code>${esc(apiUrl)}</code> (${esc(err.message)}).</div>`;
   } finally {
     btn.disabled = false;
   }
