@@ -3023,7 +3023,7 @@ function renderFooter(){
   var f=$('#footer');
   f.innerHTML='<div class="wrap footer-in">'+
     '<span><b>'+nf(S.docs)+'</b> records indexed</span><span class="dotsep"></span>'+
-    '<a href="#/ask">Ask</a><a href="#/library">Library</a><a href="#/stats">Statistics</a>'+
+    '<a href="#/ask">Ask</a><a href="ask-ai.html">Cloud AI Search</a><a href="#/library">Library</a><a href="#/stats">Statistics</a>'+
     '<a href="#/saved">Saved</a><a href="#/help">Guide</a><a href="#/about">About</a>'+
     '<a href="#" data-act="install-app" hidden>Install app</a>'+
     '<a href="#" data-act="shortcuts">Keyboard shortcuts</a>'+
@@ -5878,7 +5878,7 @@ function renderAsk(view){
   var recentAsk=(S.askHistory||[]).slice(0,4).map(function(q){ return '<button type="button" class="chip" data-act="ask-example" data-q="'+esc(q)+'">'+icon('clock')+' '+esc(q.slice(0,42))+(q.length>42?'…':'')+'</button>'; }).join('');
   var ex=ASK_EXAMPLES.map(function(x){ return '<button type="button" class="chip" data-act="ask-example" data-q="'+esc(x.q)+'">'+esc(x.label)+'</button>'; }).join('');
   view.innerHTML=tabsHTML()+'<div class="wrap"><div class="ask">'+
-    '<div class="ask-head"><h1>Ask the library</h1><p>Type a full question. The app finds the closest fatwas in your library and answers from their text, with citations. Offline mode invents nothing and needs no account. AI mode defaults to $0 free Puter models — no API key.</p></div>'+
+    '<div class="ask-head"><h1>Ask the library</h1><p>Type a full question. The app finds the closest fatwas in your library and answers from their text, with citations. Offline mode invents nothing and needs no account. AI mode defaults to $0 free Puter models — no API key. <a href="ask-ai.html">Try Cloud AI Search</a> to query without downloading datasets.</p></div>'+
     '<form class="ask-card" id="ask-form" autocomplete="off">'+
       '<textarea class="ask-input" id="ask-q" rows="3" placeholder="e.g. Is it permissible to pray while sitting on a chair?" aria-label="Your question">'+esc(prefill)+'</textarea>'+
       '<div class="ask-bar">'+

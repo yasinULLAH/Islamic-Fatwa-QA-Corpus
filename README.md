@@ -6,6 +6,8 @@ A structured, multi-institution collection of **Islamic jurisprudence (Fatawa / 
 
 > **Free use only, and a request for du'ā:** this corpus is shared for free apps, free websites, free research and free teaching — not for paid apps, subscriptions, paywalls or anything sold. We ask every user to make du'ā for the compilers and the institutions, and to keep the ṣalawāt line in their credits: **اللهم صلِّ على محمدٍ وعلى آل محمد**. Read [Copyright & Free-Use Request](./USAGE.md) for the full terms and copy-paste credit snippets.
 
+> **Live Web Apps:** Browse and search offline-first in [`index.html`](./index.html) (<https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/>), or query the full corpus instantly with grounded AI citations (no download required) in [`ask-ai.html`](./ask-ai.html) (<https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/ask-ai.html>).
+
 ---
 
 <!-- README_STATS_START -->
@@ -156,6 +158,11 @@ def iter_unified_fatwas(data_root="."):
 - **Filter by `sect`, `fiqh`, and `institution`:** The corpus spans **Deobandi**, **Barelvi (Ahle Sunnat)**, **Salafi / Ahl-e-Hadees**, and **Sunni Multi-Madhab (Hanafi, Shafi'i, Maliki, Hanbali)** sources. Always store `sect`, `fiqh`, and `institution` in your vector DB metadata so users can filter by school of thought or compare clearly attributed answers.
 - **Embed `title + question`:** Embed titles/questions for semantic matching while storing the full `answer`, `fatwa_id`, `mufti`, and `url` in metadata for grounded citations.
 - **Multilingual embeddings:** Pair hybrid BM25 + dense multilingual retrieval (`BAAI/bge-m3`, `intfloat/multilingual-e5-large`) to handle English, Urdu, Arabic, French, Indonesian, Turkish, and Roman Urdu queries cleanly.
+
+### 3. Live Online RAG Search & AI Assistant (`ask-ai.html`)
+
+- **Instant search & grounded Q&A:** [`ask-ai.html`](./ask-ai.html) (live at <https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/ask-ai.html>) lets anyone search across the Q&A corpus and ask questions in English, Urdu, or Arabic with clickable institutional citations—no dataset download needed.
+- **Three modes:** **Ask AI (Server RAG — Instant)**, **Ask AI via Puter (`$0` Free Browser)**, and **Instant Search Only**, with language, sect/school, and source-type filters plus optional user-supplied API key support.
 
 ---
 
