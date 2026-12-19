@@ -830,9 +830,11 @@ html[data-offline] .online-only{display:none!important}
 
 /* ===================== Fullscreen app launcher & in-app web viewer ===================== */
 .icon-btn.fs-on{color:var(--accent);background:var(--accent-soft)}
+html.wv-open,html.wv-open body,html:has(#web-viewer[open]),html:has(#web-viewer[open]) body{overflow:hidden!important}
 .wv{border:0;padding:0;margin:0;background:var(--bg);color:var(--text);overflow:hidden}
 .wv::backdrop{background:rgba(10,14,12,.58)}
-.wv[open]{position:fixed;inset:0;width:100vw;width:100dvw;height:100vh;height:100dvh;max-width:none;max-height:none;display:flex;flex-direction:column;animation:fade .18s ease both}
+.wv[open]{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;display:flex;flex-direction:column;animation:wvFade .16s ease both}
+@keyframes wvFade{from{opacity:0}to{opacity:1}}
 .wv-bar{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px 8px 12px;background:var(--surface);border-bottom:1px solid var(--line-soft);box-shadow:var(--shadow-1);min-height:56px}
 .wv-nav{display:flex;align-items:center;gap:2px;flex:none}
 .wv-nav .icon-btn[disabled]{opacity:.35;cursor:default}
@@ -849,8 +851,8 @@ html[data-offline] .online-only{display:none!important}
 .wv-progress{position:absolute;top:0;left:0;right:0;height:3px;z-index:4;pointer-events:none;overflow:hidden;background:transparent}
 .wv-progress::after{content:"";display:block;height:100%;width:38%;background:linear-gradient(90deg,var(--accent),var(--accent-2));animation:wvbar 1.2s ease-in-out infinite}
 @keyframes wvbar{0%{transform:translateX(-110%)}100%{transform:translateX(320%)}}
-.wv-body{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:var(--bg)}
-.wv-frame{flex:1;width:100%;height:100%;border:0;background:#fff;display:block}
+.wv-body{position:relative;flex:1 1 0%;min-height:0;min-width:0;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.wv-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;display:block}
 html[data-theme="dark"] .wv-frame{background:#1e1f20}
 .wv-load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;box-shadow:var(--shadow-3);padding:18px 22px;font-size:13px;color:var(--text-2);text-align:center;max-width:min(410px,90vw)}
 .wv-load .i{width:22px;height:22px;color:var(--accent);animation:spin 1.3s linear infinite}
@@ -858,7 +860,10 @@ html[data-theme="dark"] .wv-frame{background:#1e1f20}
 .wv-load .wv-note{font-size:12px;color:var(--text-3);line-height:1.5}
 .wv-load.done .i{animation:none}
 .wv-load-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px}
-.wv-reader{flex:1;overflow:auto;padding:24px 16px 48px}
+.wv-reader{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:24px 16px 48px;outline:none;scrollbar-color:var(--line) transparent}
+.wv-reader::-webkit-scrollbar{width:12px}
+.wv-reader::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px;border:3px solid var(--bg)}
+.wv-reader::-webkit-scrollbar-thumb:hover{background:var(--text-3)}
 .wv-reader-card{width:min(820px,100%);margin:0 auto;background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius-lg);padding:clamp(18px,3.5vw,34px);box-shadow:var(--shadow-1)}
 .wv-reader-body{font-size:var(--reader-size,17px);line-height:1.85;overflow-wrap:anywhere}
 .wv-reader-body.rtl{direction:rtl;text-align:right;font-family:var(--font-ar);line-height:2.1}
@@ -4007,7 +4012,7 @@ async function webRunSingleKey(id, q, keyVal, cxVal){
     var uJ='https://s.jina.ai/?q='+encodeURIComponent(q);
     var rJ=await webFetch(uJ,{headers:jHeaders},28000);
     if(!rJ.res.ok) throw webHttpError(rJ.res.status, rJ.text, id);
-    if(/^\s*[\[{]/.test(rJ.text)){
+    if(!/^\s*\[\d+\]\s/.test(rJ.text) && /^\s*[\[{]/.test(rJ.text)){
       var dJ=webJson(rJ.text, id);
       (dJ.data||[]).slice(0,maxRes).forEach(function(x){ if(x&&x.url) out.push({title:x.title||x.url, url:x.url, snippet:x.description||x.content||''}); });
     } else {
@@ -4384,7 +4389,7 @@ function syncFullscreenUI(){
   document.addEventListener(ev,function(){ syncFullscreenUI(); });
 });
 
-var viewerTimer=null, viewerUrl='', viewerTitle='', viewerMode='frame', viewerAutoSwitched=false, viewerHistory=[], viewerHistIdx=-1, viewerReqSeq=0;
+var viewerTimer=null, viewerUrl='', viewerTitle='', viewerMode='frame', viewerAutoSwitched=false, viewerHistory=[], viewerHistIdx=-1, viewerReqSeq=0, viewerPrevScrollY=0;
 var NO_FRAME_HOSTS=['google.com','bing.com','duckduckgo.com','github.com','facebook.com','x.com','twitter.com','instagram.com','linkedin.com','banuri.edu.pk','islamqa.info','binbaz.org.sa','fatwaqa.com','darulifta-deoband.com'];
 var READER_AUTO_HOSTS=['banuri.edu.pk','islamqa.info','binbaz.org.sa','fatwaqa.com','darulifta-deoband.com'];
 function matchHostList(host, list){
@@ -4474,7 +4479,8 @@ function renderWebViewerBody(){
       if(!parsed.html) throw new Error('No readable content returned');
       var titleEl=root.querySelector('.wv-t b');
       if(parsed.title && titleEl && viewerTitle===host) titleEl.textContent=parsed.title;
-      body.innerHTML='<div class="wv-reader"><article class="wv-reader-card"><div class="wv-reader-body'+(parsed.rtl?' rtl':'')+'" dir="'+(parsed.rtl?'rtl':'auto')+'">'+parsed.html+'</div></article></div>';
+      body.innerHTML='<div class="wv-reader" tabindex="-1"><article class="wv-reader-card"><div class="wv-reader-body'+(parsed.rtl?' rtl':'')+'" dir="'+(parsed.rtl?'rtl':'auto')+'">'+parsed.html+'</div></article></div>';
+      try{ var wr=body.querySelector('.wv-reader'); if(wr) wr.focus({preventScroll:true}); }catch(e){}
     }).catch(function(err){
       if(!S.viewerOpen || seq!==viewerReqSeq || viewerMode!=='reader') return;
       var prog=$('#wv-progress', root); if(prog) prog.remove();
@@ -4565,6 +4571,8 @@ function openWebViewer(url, title, opts){
     viewerHistory.push({url:href, title:viewerTitle});
     viewerHistIdx=viewerHistory.length-1;
   }
+  if(!S.viewerOpen) viewerPrevScrollY=window.scrollY||document.documentElement.scrollTop||0;
+  document.documentElement.classList.add('wv-open');
   S.viewerOpen=true;
   var root=$('#web-viewer');
   if(!root) return;
@@ -4614,6 +4622,12 @@ function closeWebViewer(){
     if(typeof root.close==='function' && root.open) root.close();
     else root.removeAttribute('open');
     root.innerHTML='';
+  }
+  document.documentElement.classList.remove('wv-open');
+  if(viewerPrevScrollY){
+    try{ window.scrollTo({top:viewerPrevScrollY,behavior:'instant'}); }
+    catch(e){ window.scrollTo(0,viewerPrevScrollY); }
+    viewerPrevScrollY=0;
   }
 }
 function openExternal(url, title){
