@@ -6,7 +6,7 @@
 <title>Fatwa AI — Grounded Islamic Fatwa Search</title>
 <meta name="description" content="Ask questions and search across hundreds of thousands of verified Sunni fatwas and classical fiqh books with grounded AI citations.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f5f8f6">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -17,78 +17,125 @@
 <style>
 :root{
   color-scheme: light dark;
-  --font: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-  --font-rtl: "Noto Naskh Arabic", "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Segoe UI", Tahoma, serif;
-  --bg:#f2f5f4;
+  --font: "Inter", "SF Pro Text", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-display: "Inter", "SF Pro Display", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-rtl: "Noto Naskh Arabic", "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Amiri", "Segoe UI", Tahoma, serif;
+  --bg:#f4f7f5;
+  --bg-subtle:#edf3f0;
   --surface:#ffffff;
-  --surface-2:#e6eeeb;
-  --surface-3:#f6f9f8;
-  --text:#101614;
-  --text-2:#3b4742;
-  --text-3:#5e6c66;
-  --line:#7d9289;
-  --line-soft:#dbe5e0;
-  --accent:#0b6b4f;
-  --accent-2:#095a42;
-  --accent-soft:#dff3ea;
+  --surface-2:#e7f0ec;
+  --surface-3:#f7faf8;
+  --surface-elevated:#ffffff;
+  --text:#0f1714;
+  --text-2:#384640;
+  --text-3:#5f6f68;
+  --line:#8ea39a;
+  --line-soft:#dde6e2;
+  --accent:#0a6c4f;
+  --accent-2:#08573f;
+  --accent-3:#0d8562;
+  --accent-soft:#def4eb;
+  --accent-softer:#eef9f4;
   --accent-ink:#ffffff;
+  --gold:#b57b00;
+  --gold-soft:#fff4d4;
   --link:#0b57d0;
-  --danger:#a9231c;
-  --danger-soft:#fdecea;
-  --warn-bg:#fff4d6;
-  --warn-ink:#6e4b00;
-  --radius:14px;
-  --radius-sm:10px;
-  --radius-lg:20px;
-  --shadow:0 1px 3px rgba(16,24,40,.06), 0 8px 24px rgba(16,24,40,.06);
-  --tabbar-h:64px;
-  --topbar-h:60px;
+  --danger:#b3261e;
+  --danger-soft:#fceceb;
+  --warn-bg:#fff5d6;
+  --warn-ink:#6b4700;
+  --info-bg:#e8f2ff;
+  --info-ink:#0b4ba8;
+  --mark-bg:#ffe58f;
+  --mark-ink:#261a00;
+  --radius-xs:8px;
+  --radius-sm:12px;
+  --radius:16px;
+  --radius-lg:22px;
+  --radius-xl:28px;
+  --shadow-xs:0 1px 2px rgba(15,23,20,.05);
+  --shadow:0 1px 3px rgba(15,23,20,.06), 0 6px 20px rgba(15,23,20,.05);
+  --shadow-lg:0 12px 36px rgba(15,23,20,.14), 0 2px 8px rgba(15,23,20,.06);
+  --tabbar-h:66px;
+  --topbar-h:58px;
+  --read-scale:1;
+  --ease-spring:cubic-bezier(.22,1,.36,1);
+  --ease-std:cubic-bezier(.2,0,0,1);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0d1110;
-    --surface:#161c1a;
-    --surface-2:#222b28;
-    --surface-3:#1b2320;
-    --text:#eef4f1;
-    --text-2:#c3d0cb;
-    --text-3:#9aaba4;
-    --line:#4d5f58;
-    --line-soft:#28332f;
-    --accent:#4bd9ad;
-    --accent-2:#6fe6c2;
-    --accent-soft:#123a2e;
-    --accent-ink:#04251b;
+    --bg:#0c110f;
+    --bg-subtle:#111815;
+    --surface:#151d1a;
+    --surface-2:#202b27;
+    --surface-3:#1a2420;
+    --surface-elevated:#1b2521;
+    --text:#eff5f2;
+    --text-2:#c4d2cc;
+    --text-3:#93a69e;
+    --line:#4a5e56;
+    --line-soft:#25312c;
+    --accent:#4ad8ac;
+    --accent-2:#6de5c0;
+    --accent-3:#36c297;
+    --accent-soft:#123b2e;
+    --accent-softer:#0e2a21;
+    --accent-ink:#04241a;
+    --gold:#f6c445;
+    --gold-soft:#3a2f08;
     --link:#8ab4f8;
     --danger:#f2b8b5;
-    --danger-soft:#3b1c1a;
-    --warn-bg:#3f3300;
-    --warn-ink:#fbe08a;
-    --shadow:0 2px 10px rgba(0,0,0,.35);
+    --danger-soft:#3d1b19;
+    --warn-bg:#3c3005;
+    --warn-ink:#fbe18e;
+    --info-bg:#142847;
+    --info-ink:#a8c7fa;
+    --mark-bg:#6b5200;
+    --mark-ink:#fff5cc;
+    --shadow-xs:0 1px 2px rgba(0,0,0,.3);
+    --shadow:0 2px 10px rgba(0,0,0,.32);
+    --shadow-lg:0 16px 44px rgba(0,0,0,.55);
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0d1110;
-  --surface:#161c1a;
-  --surface-2:#222b28;
-  --surface-3:#1b2320;
-  --text:#eef4f1;
-  --text-2:#c3d0cb;
-  --text-3:#9aaba4;
-  --line:#4d5f58;
-  --line-soft:#28332f;
-  --accent:#4bd9ad;
-  --accent-2:#6fe6c2;
-  --accent-soft:#123a2e;
-  --accent-ink:#04251b;
+  --bg:#0c110f;
+  --bg-subtle:#111815;
+  --surface:#151d1a;
+  --surface-2:#202b27;
+  --surface-3:#1a2420;
+  --surface-elevated:#1b2521;
+  --text:#eff5f2;
+  --text-2:#c4d2cc;
+  --text-3:#93a69e;
+  --line:#4a5e56;
+  --line-soft:#25312c;
+  --accent:#4ad8ac;
+  --accent-2:#6de5c0;
+  --accent-3:#36c297;
+  --accent-soft:#123b2e;
+  --accent-softer:#0e2a21;
+  --accent-ink:#04241a;
+  --gold:#f6c445;
+  --gold-soft:#3a2f08;
   --link:#8ab4f8;
   --danger:#f2b8b5;
-  --danger-soft:#3b1c1a;
-  --warn-bg:#3f3300;
-  --warn-ink:#fbe08a;
-  --shadow:0 2px 10px rgba(0,0,0,.35);
+  --danger-soft:#3d1b19;
+  --warn-bg:#3c3005;
+  --warn-ink:#fbe18e;
+  --info-bg:#142847;
+  --info-ink:#a8c7fa;
+  --mark-bg:#6b5200;
+  --mark-ink:#fff5cc;
+  --shadow-xs:0 1px 2px rgba(0,0,0,.3);
+  --shadow:0 2px 10px rgba(0,0,0,.32);
+  --shadow-lg:0 16px 44px rgba(0,0,0,.55);
 }
-*,*::before,*::after{box-sizing:border-box}
+:root[data-font-size="sm"]{--read-scale:.92}
+:root[data-font-size="md"]{--read-scale:1}
+:root[data-font-size="lg"]{--read-scale:1.12}
+:root[data-font-size="xl"]{--read-scale:1.25}
+
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html{
   -webkit-text-size-adjust:100%;
@@ -100,23 +147,29 @@ body{
   background:var(--bg);
   color:var(--text);
   font-family:var(--font);
-  font-size:16px;
+  font-size:15.5px;
   line-height:1.55;
   min-height:100dvh;
   overflow-wrap:break-word;
   -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overscroll-behavior-y:contain;
 }
+body.modal-open{overflow:hidden!important}
 button,input,select,textarea{font:inherit;color:inherit}
 img,svg{display:block;max-width:100%}
 a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+mark{background:var(--mark-bg);color:var(--mark-ink);padding:0 3px;border-radius:4px;font-weight:600}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:10px}
 ::selection{background:var(--accent-soft)}
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
-.skip-link{position:fixed;top:8px;left:8px;z-index:100;background:var(--accent);color:var(--accent-ink);padding:10px 14px;border-radius:10px;font-weight:700;transform:translateY(-200%);transition:transform .15s ease}
+.skip-link{position:fixed;top:10px;left:10px;z-index:200;background:var(--accent);color:var(--accent-ink);padding:10px 16px;border-radius:12px;font-weight:700;transform:translateY(-220%);transition:transform .16s var(--ease-std)}
 .skip-link:focus{transform:none}
+
 .app{min-height:100dvh;display:flex;flex-direction:column}
 
+/* ---------- Top App Bar (React Native / Material 3 style) ---------- */
 .topbar{
   position:sticky;
   top:0;
@@ -124,61 +177,91 @@ a:hover{text-decoration:underline}
   background:var(--surface);
   border-bottom:1px solid var(--line-soft);
   padding-top:env(safe-area-inset-top, 0px);
-  transition:transform .28s cubic-bezier(.2,0,0,1);
+  transition:transform .26s var(--ease-std), box-shadow .2s ease;
   will-change:transform;
 }
-@supports (backdrop-filter: blur(10px)){
-  .topbar{background:color-mix(in srgb, var(--surface) 90%, transparent);backdrop-filter:blur(12px)}
+@supports (backdrop-filter: blur(12px)){
+  .topbar{background:color-mix(in srgb, var(--surface) 86%, transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 }
 .topbar-in{
-  width:min(820px,100%);
+  width:min(860px,100%);
   margin-inline:auto;
-  padding:8px 14px;
+  padding:6px 12px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:8px;
   min-height:var(--topbar-h);
 }
-.brand{display:inline-flex;align-items:center;gap:8px;color:var(--text);font-weight:800;font-size:16px;letter-spacing:-.01em;flex:0 0 auto}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  color:var(--text);
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:16.5px;
+  letter-spacing:-.02em;
+  flex:0 0 auto;
+  padding:4px 6px 4px 2px;
+  border-radius:12px;
+}
 .brand:hover{text-decoration:none}
-.brand-mark{width:36px;height:36px;border-radius:11px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:0 0 auto}
-.brand-mark svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brand-mark{
+  width:36px;
+  height:36px;
+  border-radius:11px;
+  background:linear-gradient(135deg, var(--accent), var(--accent-3));
+  color:var(--accent-ink);
+  display:grid;
+  place-items:center;
+  flex:0 0 auto;
+  box-shadow:0 2px 8px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.brand-mark svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.brand-sub{display:block;font-size:10.5px;font-weight:600;color:var(--text-3);letter-spacing:.01em;line-height:1.1;margin-top:1px}
+.brand-name{display:flex;flex-direction:column;line-height:1.15}
 .brand b{color:var(--accent)}
+
 .top-actions{display:flex;align-items:center;gap:4px;min-width:0;flex:1 1 auto;justify-content:flex-end}
 .status-pill{
   display:inline-flex;
   align-items:center;
   gap:6px;
-  min-height:38px;
-  max-width:190px;
+  min-height:36px;
+  max-width:210px;
   padding:4px 11px;
   border-radius:999px;
   border:1px solid var(--line-soft);
-  background:var(--surface);
+  background:var(--surface-3);
   color:var(--text-2);
   font-size:12px;
   font-weight:650;
   cursor:pointer;
   min-width:0;
+  transition:background .15s ease, transform .12s ease;
 }
 .status-pill:hover{background:var(--surface-2)}
+.status-pill:active{transform:scale(.96)}
 .status-pill .status-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--text-3);flex:0 0 auto}
-.dot.ok{background:var(--accent)}
-.dot.err{background:var(--danger)}
-@media (max-width:400px){
+.dot.ok{background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent)}
+.dot.err{background:var(--danger);box-shadow:0 0 0 3px color-mix(in srgb, var(--danger) 20%, transparent)}
+.dot.pulse{animation:dot-pulse 1.4s ease-in-out infinite}
+@keyframes dot-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (max-width:420px){
   .status-pill{width:38px;height:38px;padding:0;justify-content:center;max-width:38px}
   .status-pill .status-text{display:none}
+  .brand-sub{display:none}
 }
 
 .icon-btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  width:44px;
-  height:44px;
-  min-width:44px;
+  width:42px;
+  height:42px;
+  min-width:42px;
   border-radius:50%;
   border:0;
   background:transparent;
@@ -186,57 +269,108 @@ a:hover{text-decoration:underline}
   cursor:pointer;
   flex:0 0 auto;
   padding:0;
+  transition:background .15s ease, color .15s ease, transform .12s ease;
 }
 .icon-btn:hover{background:var(--surface-2);color:var(--text)}
-.icon-btn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .icon-btn.is-saved{color:var(--accent)}
 .icon-btn.is-saved svg{fill:currentColor}
+.icon-btn.is-active{color:var(--accent);background:var(--accent-soft)}
+.icon-btn.is-recording{color:#fff;background:var(--danger);animation:rec-pulse 1.2s ease infinite}
+@keyframes rec-pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb, var(--danger) 45%, transparent)}50%{box-shadow:0 0 0 8px transparent}}
 
+/* ---------- Main Scroll Container ---------- */
 .main{
-  width:min(820px,100%);
+  width:min(860px,100%);
   margin-inline:auto;
   padding:14px 14px calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 28px);
   flex:1 1 auto;
   outline:none;
 }
-.panel{animation:panel-in .18s ease}
-@keyframes panel-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.panel{animation:panel-in .2s var(--ease-spring)}
+@keyframes panel-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
 .hero{margin:2px 0 14px;padding-inline:2px}
-.hero h1{margin:0 0 5px;font-size:clamp(22px,5.4vw,30px);line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+.hero-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 10px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-size:11.5px;
+  font-weight:750;
+  letter-spacing:.02em;
+  margin-bottom:8px;
+}
+.hero-kicker svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hero h1{
+  margin:0 0 5px;
+  font-family:var(--font-display);
+  font-size:clamp(22px,5.4vw,30px);
+  line-height:1.18;
+  letter-spacing:-.025em;
+  text-wrap:balance;
+}
 .hero p{margin:0;color:var(--text-2);font-size:14.5px;text-wrap:pretty}
 
+/* ---------- Cards & Forms ---------- */
 .card{
   background:var(--surface);
   border:1px solid var(--line-soft);
   border-radius:var(--radius-lg);
-  padding:15px;
+  padding:16px;
   box-shadow:var(--shadow);
 }
 @media (min-width:640px){.card{padding:20px}}
-.card h2{margin:0 0 12px;font-size:16px;line-height:1.3}
+.card h2{margin:0 0 12px;font-size:16px;line-height:1.3;letter-spacing:-.01em}
+
 .field{display:flex;flex-direction:column;gap:6px;margin-block-end:14px}
-.field>label,.field-label,.seg-field legend{font-size:13.5px;font-weight:650;color:var(--text-2);padding:0}
+.field>label,.field-label,.seg-field legend{font-size:13px;font-weight:700;color:var(--text-2);padding:0}
 .label-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+.textarea-wrap{position:relative}
 textarea,input[type="text"],input[type="url"],input[type="password"],input[type="search"],select{
   width:100%;
-  min-height:48px;
-  padding:11px 13px;
-  border:1.5px solid var(--line);
+  min-height:46px;
+  padding:11px 14px;
+  border:1.5px solid var(--line-soft);
   border-radius:var(--radius-sm);
-  background:var(--surface);
+  background:var(--surface-3);
   color:var(--text);
   font-size:16px;
   line-height:1.45;
+  transition:border-color .15s ease, background .15s ease, box-shadow .15s ease;
 }
-textarea{min-height:104px;max-height:260px;resize:vertical;overflow-y:auto}
-textarea::placeholder,input::placeholder{color:var(--text-3);opacity:.9}
-select{appearance:auto}
-input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--danger)}
+textarea:focus,input:focus,select:focus{
+  border-color:var(--accent);
+  background:var(--surface);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+  outline:none;
+}
+textarea{min-height:98px;max-height:260px;resize:vertical;overflow-y:auto;padding-bottom:38px}
+textarea::placeholder,input::placeholder{color:var(--text-3);opacity:.85}
+select{appearance:auto;cursor:pointer}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--danger)!important;box-shadow:0 0 0 3px color-mix(in srgb, var(--danger) 15%, transparent)!important}
+.textarea-tools{
+  position:absolute;
+  right:8px;
+  bottom:8px;
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+.textarea-tools .icon-btn{width:34px;height:34px;min-width:34px}
+.textarea-tools .icon-btn svg{width:17px;height:17px}
+
 .hint{font-size:12.5px;color:var(--text-3);line-height:1.45}
-.field-error{margin:0;font-size:13px;font-weight:600;color:var(--danger)}
+.field-error{margin:0;font-size:13px;font-weight:650;color:var(--danger)}
 fieldset{border:0;padding:0;margin:0;min-inline-size:0}
 .seg-field{margin-block-end:14px}
 .seg-field legend{margin-block-end:6px}
+
 .segmented{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -244,43 +378,101 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
   padding:4px;
   background:var(--surface-2);
   border:1px solid var(--line-soft);
-  border-radius:13px;
+  border-radius:14px;
 }
+.segmented.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .seg{position:relative;display:flex;cursor:pointer;min-width:0}
 .seg input{position:absolute;inset:0;width:1px;height:1px;opacity:0;margin:0}
 .seg span{
   display:flex;
   align-items:center;
   justify-content:center;
+  gap:5px;
   width:100%;
-  min-height:44px;
-  padding:6px 4px;
-  border-radius:9px;
+  min-height:42px;
+  padding:6px 6px;
+  border-radius:10px;
   font-size:13px;
   font-weight:650;
   color:var(--text-2);
   text-align:center;
-  line-height:1.25;
+  line-height:1.2;
+  transition:background .18s var(--ease-std), color .18s ease, box-shadow .18s ease, transform .1s ease;
 }
-.seg input:checked + span{background:var(--surface);color:var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.14)}
-.seg input:focus-visible + span{outline:3px solid var(--accent);outline-offset:2px}
+.seg:active span{transform:scale(.97)}
+.seg input:checked + span{
+  background:var(--surface);
+  color:var(--accent);
+  box-shadow:0 1px 4px rgba(0,0,0,.12);
+}
+.seg input:focus-visible + span{outline:2.5px solid var(--accent);outline-offset:2px}
 .mode-hint{margin:6px 0 0}
 
+/* ---------- Filters ---------- */
 .filter-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-block-end:10px}
 .filters{display:grid;grid-template-columns:1fr;gap:10px;margin-block-end:14px}
 @media (min-width:560px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.filters.cols-4{grid-template-columns:1fr}
+@media (min-width:560px){.filters.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:780px){.filters.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .filters .field{margin-block-end:0}
-.badge-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:11.5px;font-weight:800}
+.badge-count{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:20px;
+  height:20px;
+  padding:0 6px;
+  border-radius:999px;
+  background:var(--accent);
+  color:var(--accent-ink);
+  font-size:11px;
+  font-weight:800;
+}
 
+/* Quick horizontal scrollable chips (React Native ScrollView feel) */
+.chip-scroll{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:2px 2px 6px;
+  margin:12px -2px 0;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.chip-scroll::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:38px;
+  padding:6px 14px;
+  border-radius:999px;
+  border:1px solid var(--line-soft);
+  background:var(--surface);
+  color:var(--text-2);
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background .15s ease, border-color .15s ease, color .15s ease, transform .12s ease;
+}
+.chip:hover{background:var(--surface-2);color:var(--text)}
+.chip:active{transform:scale(.96)}
+.chip.is-active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+@media (pointer:coarse){.chip{min-height:42px}}
+
+/* ---------- Buttons ---------- */
 .btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:8px;
-  min-height:48px;
+  gap:7px;
+  min-height:46px;
   padding:0 18px;
   border-radius:999px;
-  border:1.5px solid var(--line);
+  border:1.5px solid var(--line-soft);
   background:var(--surface);
   color:var(--text);
   font-size:14.5px;
@@ -288,24 +480,37 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
   cursor:pointer;
   text-decoration:none;
   white-space:nowrap;
+  transition:background .15s ease, border-color .15s ease, transform .12s ease, box-shadow .15s ease;
 }
 .btn:hover{background:var(--surface-2);text-decoration:none}
-.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-.btn:disabled{opacity:.55;cursor:not-allowed}
-.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn-primary:hover{background:var(--accent-2);border-color:var(--accent-2)}
-.btn-secondary{background:var(--surface);border-color:var(--line);color:var(--text)}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.btn:disabled{opacity:.52;cursor:not-allowed}
+.btn-primary{
+  background:linear-gradient(135deg, var(--accent), var(--accent-3));
+  border-color:transparent;
+  color:var(--accent-ink);
+  box-shadow:0 3px 12px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.btn-primary:hover{background:var(--accent-2);box-shadow:0 4px 16px color-mix(in srgb, var(--accent) 36%, transparent)}
+.btn-secondary{background:var(--surface);border-color:var(--line-soft);color:var(--text)}
+.btn-tonal{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.btn-tonal:hover{background:color-mix(in srgb, var(--accent-soft) 75%, var(--accent) 12%)}
 .btn-ghost{border-color:transparent;background:transparent;color:var(--text-2);padding:0 12px}
-.btn-ghost:hover{background:var(--surface-2)}
+.btn-ghost:hover{background:var(--surface-2);color:var(--text)}
 .btn-block{width:100%}
-.btn-sm{min-height:40px;padding:0 14px;font-size:13.5px}
-.btn.is-saved{color:var(--accent);border-color:var(--accent)}
+.btn-sm{min-height:38px;padding:0 13px;font-size:13px}
+.btn.is-saved{color:var(--accent);border-color:var(--accent);background:var(--accent-softer)}
+.btn-danger{color:var(--danger);border-color:color-mix(in srgb, var(--danger) 50%, transparent);background:var(--surface)}
+.btn-danger:hover{background:var(--danger-soft)}
+.btn-danger-solid{background:var(--danger);border-color:transparent;color:#fff}
+.btn-danger-solid:hover{filter:brightness(1.08)}
 .link-btn{
   display:inline-flex;
   align-items:center;
   gap:6px;
-  min-height:44px;
-  padding:0 4px;
+  min-height:40px;
+  padding:0 6px;
   border:0;
   border-radius:8px;
   background:transparent;
@@ -316,170 +521,382 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
 }
 .link-btn:hover{text-decoration:underline}
 @media (pointer:coarse){
-  .btn-sm{min-height:44px}
-  .status-pill{min-height:44px}
+  .btn-sm{min-height:42px}
+  .status-pill{min-height:40px}
 }
 .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .actions .btn-primary{flex:1 1 180px}
-.examples{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
-.chip{
-  min-height:42px;
-  padding:7px 14px;
-  border-radius:999px;
-  border:1px solid var(--line-soft);
-  background:var(--surface);
-  color:var(--text-2);
-  font-size:13px;
-  font-weight:600;
-  cursor:pointer;
-  text-align:start;
-}
-.chip:hover{background:var(--surface-2);color:var(--text)}
-@media (pointer:coarse){.chip{min-height:44px}}
 
 .search-row{display:flex;gap:8px;align-items:stretch;margin-block-end:12px}
 .search-row input{flex:1 1 auto;min-width:0}
 .search-row .btn{flex:0 0 auto}
 
-.out{display:flex;flex-direction:column;gap:14px;margin-top:18px;scroll-margin-top:calc(var(--topbar-h) + 14px)}
+/* ---------- Session Thread Strip ---------- */
+.session-strip{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  overflow-x:auto;
+  padding:2px 0 4px;
+  scrollbar-width:none;
+}
+.session-strip::-webkit-scrollbar{display:none}
+.session-pill{
+  flex:0 0 auto;
+  max-width:240px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 12px;
+  border-radius:999px;
+  border:1px solid var(--line-soft);
+  background:var(--surface);
+  color:var(--text-2);
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+}
+.session-pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.session-pill.is-active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+
+/* ---------- Outputs & Notices ---------- */
+.out{display:flex;flex-direction:column;gap:14px;margin-top:16px;scroll-margin-top:calc(var(--topbar-h) + 14px)}
 .out:empty{display:none}
-.result-meta{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line-soft);font-size:12.5px;font-weight:650;color:var(--text-2)}
+.result-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.result-meta{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:var(--surface);
+  border:1px solid var(--line-soft);
+  font-size:12.5px;
+  font-weight:650;
+  color:var(--text-2);
+}
+.result-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.result-controls select{min-height:36px;padding:4px 10px;font-size:13px;width:auto;border-radius:999px;background:var(--surface)}
+
 .notice{
   display:flex;
   align-items:flex-start;
   justify-content:space-between;
   gap:10px;
   flex-wrap:wrap;
-  padding:12px 14px;
-  border-radius:12px;
+  padding:13px 15px;
+  border-radius:14px;
   background:var(--warn-bg);
   color:var(--warn-ink);
-  border:1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border:1px solid color-mix(in srgb, currentColor 20%, transparent);
   font-size:14px;
   font-weight:550;
 }
-.notice p{margin:4px 0 0}
+.notice p{margin:4px 0 0;font-weight:500}
 .notice.error{background:var(--danger-soft);color:var(--danger)}
-.notice.info{background:var(--accent-soft);color:var(--accent)}
+.notice.info{background:var(--info-bg);color:var(--info-ink)}
 .notice-actions{display:flex;gap:8px;flex-wrap:wrap}
+
 .empty{
-  padding:26px 16px;
+  padding:28px 18px;
   text-align:center;
   color:var(--text-3);
   border:1.5px dashed var(--line-soft);
   border-radius:var(--radius-lg);
   background:var(--surface);
 }
-.empty h2{margin:0 0 6px;font-size:16px;color:var(--text)}
-.empty p{margin:0;font-size:14px}
-.empty .btn{margin-top:14px}
-
-.ans-box{
-  background:var(--surface);
-  border:1.5px solid var(--accent);
-  border-radius:var(--radius-lg);
-  padding:15px;
-  box-shadow:var(--shadow);
-}
-@media (min-width:640px){.ans-box{padding:20px}}
-.ans-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:12.5px;color:var(--text-3)}
-.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:750;font-size:12px}
-.badge svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ans-text{white-space:pre-wrap;font-size:16px;line-height:1.75;overflow-wrap:break-word}
-.ans-text.rtl-text{font-size:17.5px}
-.ans-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft)}
-.cite-ref{
-  display:inline;
-  border:0;
-  margin:0 1px;
-  padding:1px 4px;
-  border-radius:5px;
+.empty-icon{
+  width:48px;
+  height:48px;
+  margin:0 auto 12px;
+  border-radius:16px;
   background:var(--accent-soft);
   color:var(--accent);
+  display:grid;
+  place-items:center;
+}
+.empty-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.empty h2{margin:0 0 6px;font-size:16.5px;color:var(--text)}
+.empty p{margin:0 auto;max-width:440px;font-size:14px}
+.empty .btn{margin-top:14px}
+.ask-idle{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:170px}
+
+/* ---------- Grounded Answer Card ---------- */
+.ans-box{
+  background:var(--surface);
+  border:1.5px solid color-mix(in srgb, var(--accent) 55%, var(--line-soft));
+  border-radius:var(--radius-lg);
+  padding:16px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.ans-box::before{
+  content:"";
+  position:absolute;
+  inset-inline:0;
+  top:0;
+  height:3.5px;
+  background:linear-gradient(90deg, var(--accent), var(--accent-3));
+}
+@media (min-width:640px){.ans-box{padding:22px}}
+.ans-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
   font-size:12.5px;
+  color:var(--text-3);
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 11px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:750;
+  font-size:12px;
+}
+.badge svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.ans-query-pill{
+  font-size:13.5px;
+  font-weight:650;
+  color:var(--text-2);
+  background:var(--surface-3);
+  border:1px solid var(--line-soft);
+  border-radius:12px;
+  padding:8px 12px;
+  margin-bottom:12px;
+}
+
+/* Rich Markdown Answer Typography */
+.ans-text{
+  font-size:calc(15.5px * var(--read-scale));
+  line-height:1.75;
+  overflow-wrap:break-word;
+  color:var(--text);
+}
+.ans-text.rtl-text{font-size:calc(17.5px * var(--read-scale));line-height:2.0}
+.ans-text p{margin:0 0 11px}
+.ans-text p:last-child{margin-bottom:0}
+.ans-text h3,.ans-text h4{margin:14px 0 6px;font-size:1.06em;line-height:1.35;color:var(--text);font-weight:750}
+.ans-text ul,.ans-text ol{margin:6px 0 12px;padding-inline-start:22px}
+.ans-text li{margin-bottom:5px}
+.ans-text blockquote{
+  margin:10px 0;
+  padding:8px 14px;
+  border-inline-start:3.5px solid var(--accent);
+  background:var(--surface-3);
+  border-radius:0 10px 10px 0;
+  color:var(--text-2);
+}
+.ans-text code{
+  font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size:.9em;
+  background:var(--surface-2);
+  padding:1px 5px;
+  border-radius:5px;
+}
+.ans-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:16px;
+  padding-top:14px;
+  border-top:1px solid var(--line-soft);
+}
+.cite-ref{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  margin:0 1.5px;
+  padding:1px 5px;
+  border-radius:6px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-size:.8em;
   font-weight:800;
   cursor:pointer;
   vertical-align:baseline;
+  transition:background .15s ease, transform .1s ease;
 }
-.cite-ref:hover{text-decoration:underline}
+.cite-ref:hover{background:var(--accent);color:var(--accent-ink)}
+.cite-ref:active{transform:scale(.92)}
 
-.sources-head{display:flex;align-items:center;gap:8px;margin:2px 0 0}
+/* ---------- Source Cards ---------- */
+.sources-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 0}
 .sources-title{margin:0;font-size:15px;line-height:1.3;display:inline-flex;align-items:center;gap:8px}
 .sources-list{display:flex;flex-direction:column;gap:12px;margin-top:10px}
 .src-card{
   background:var(--surface);
   border:1px solid var(--line-soft);
   border-radius:var(--radius);
-  padding:14px;
-  box-shadow:var(--shadow);
+  padding:15px;
+  box-shadow:var(--shadow-xs);
   scroll-margin-top:calc(var(--topbar-h) + 16px);
-  transition:border-color .2s ease, box-shadow .2s ease;
+  transition:border-color .2s ease, box-shadow .2s ease, transform .15s ease;
   outline:none;
 }
 @media (min-width:640px){.src-card{padding:18px}}
-.src-card:focus-visible{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.src-card.flash{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.src-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:12.5px;color:var(--text-3)}
-.src-meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;line-height:1.45;min-width:0;padding-top:8px}
-.src-index{font-weight:800;color:var(--accent);margin-right:2px}
-.src-actions{display:flex;gap:0;flex-shrink:0}
-.src-title{margin:0 0 8px;font-size:16.5px;line-height:1.4;font-weight:700;text-wrap:pretty}
-.src-q{padding:10px 12px;background:var(--surface-3);border-radius:10px;font-size:14.5px;line-height:1.55;color:var(--text-2);margin-bottom:10px;white-space:pre-wrap;overflow-wrap:break-word}
-.src-q-label{font-weight:700;color:var(--text-3)}
-.src-a{font-size:15px;line-height:1.7;white-space:pre-wrap;color:var(--text);overflow-wrap:break-word}
-.src-a.clamped{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
-.src-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
-.src-link{display:inline-flex;align-items:center;gap:6px;font-weight:650;font-size:13.5px;min-height:44px}
-.src-link svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.rtl-text{font-family:var(--font-rtl);line-height:1.9}
+.src-card:hover{border-color:color-mix(in srgb, var(--accent) 40%, var(--line-soft))}
+.src-card:focus-visible,.src-card.flash{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.src-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:12px;color:var(--text-3)}
+.src-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;line-height:1.4;min-width:0;padding-top:4px}
+.src-index{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:22px;
+  height:22px;
+  padding:0 6px;
+  border-radius:7px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:800;
+  font-size:11.5px;
+}
+.meta-pill{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 8px;
+  border-radius:999px;
+  background:var(--surface-3);
+  border:1px solid var(--line-soft);
+  color:var(--text-2);
+  font-size:11.5px;
+  font-weight:600;
+}
+.src-actions{display:flex;gap:2px;flex-shrink:0}
+.src-title{margin:0 0 8px;font-size:calc(16px * var(--read-scale));line-height:1.4;font-weight:750;text-wrap:pretty;cursor:pointer}
+.src-title:hover{color:var(--accent)}
+.src-q{
+  padding:10px 12px;
+  background:var(--surface-3);
+  border-inline-start:3px solid var(--line-soft);
+  border-radius:10px;
+  font-size:calc(14px * var(--read-scale));
+  line-height:1.58;
+  color:var(--text-2);
+  margin-bottom:10px;
+  white-space:pre-wrap;
+  overflow-wrap:break-word;
+}
+.src-q-label{font-weight:750;color:var(--text-3)}
+.src-a{
+  font-size:calc(14.8px * var(--read-scale));
+  line-height:1.72;
+  white-space:pre-wrap;
+  color:var(--text);
+  overflow-wrap:break-word;
+}
+.src-a.clamped{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.src-foot{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--line-soft)}
+.src-link{display:inline-flex;align-items:center;gap:5px;font-weight:650;font-size:13px;min-height:38px}
+.src-link svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rtl-text{font-family:var(--font-rtl);line-height:1.95}
 
+/* ---------- Loaders & Skeletons ---------- */
 .loader{
   display:flex;
   align-items:center;
   gap:12px;
-  padding:14px;
+  padding:14px 16px;
   background:var(--surface);
   border:1px solid var(--line-soft);
   border-radius:var(--radius);
+  box-shadow:var(--shadow-xs);
 }
 .loader-text{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
-.loader-text strong{font-size:14px;font-weight:650}
-.spinner{width:20px;height:20px;border:3px solid var(--line-soft);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;flex:0 0 auto}
-.spinner-sm{width:16px;height:16px;border-width:2.5px}
+.loader-text strong{font-size:14px;font-weight:700}
+.spinner{width:20px;height:20px;border:2.5px solid var(--line-soft);border-top-color:var(--accent);border-radius:50%;animation:spin .75s linear infinite;flex:0 0 auto}
+.spinner-sm{width:16px;height:16px;border-width:2px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .sk-card{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px}
-.sk-line{height:13px;border-radius:7px;background:linear-gradient(90deg,var(--surface-2) 25%,var(--surface-3) 37%,var(--surface-2) 63%);background-size:400% 100%;animation:shimmer 1.4s ease infinite}
+.sk-line{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--surface-2) 25%,var(--surface-3) 37%,var(--surface-2) 63%);background-size:400% 100%;animation:shimmer 1.35s ease infinite}
 .sk-line.w40{width:40%}
 .sk-line.w60{width:60%}
 .sk-line.w80{width:80%}
 @keyframes shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
 
-.list{display:flex;flex-direction:column;gap:10px}
-.list-item{display:flex;gap:8px;align-items:flex-start;background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius);padding:12px 10px 12px 14px;box-shadow:var(--shadow)}
-.list-main{flex:1 1 auto;min-width:0}
-.list-run{display:block;width:100%;border:0;background:transparent;padding:0;text-align:start;cursor:pointer;min-height:44px;border-radius:8px}
-.list-title{margin:0 0 3px;font-size:15px;font-weight:650;line-height:1.4;color:var(--text);overflow-wrap:break-word}
-.list-sub{margin:0;font-size:12.5px;color:var(--text-3);display:flex;gap:4px 8px;flex-wrap:wrap;line-height:1.45}
-.list-content{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--text-2);white-space:pre-wrap;overflow-wrap:break-word}
-.item-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.panel-tools{display:flex;justify-content:flex-end;margin:-6px 0 12px}
+/* ---------- Saved & History Lists ---------- */
+.panel-toolbar{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-bottom:14px;
+}
+.panel-toolbar-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.panel-search{flex:1 1 200px;min-width:0}
+.panel-search input{min-height:42px;padding:8px 14px;border-radius:999px;font-size:14.5px;background:var(--surface)}
 
+.list{display:flex;flex-direction:column;gap:10px}
+.list-item{
+  display:flex;
+  gap:8px;
+  align-items:flex-start;
+  background:var(--surface);
+  border:1px solid var(--line-soft);
+  border-radius:var(--radius);
+  padding:13px 10px 13px 15px;
+  box-shadow:var(--shadow-xs);
+  transition:border-color .15s ease;
+}
+.list-item:hover{border-color:color-mix(in srgb, var(--accent) 35%, var(--line-soft))}
+.list-main{flex:1 1 auto;min-width:0}
+.list-run{display:block;width:100%;border:0;background:transparent;padding:0;text-align:start;cursor:pointer;min-height:42px;border-radius:8px}
+.list-title{margin:0 0 4px;font-size:15px;font-weight:700;line-height:1.4;color:var(--text);overflow-wrap:break-word}
+.list-sub{margin:0;font-size:12.5px;color:var(--text-3);display:flex;gap:4px 8px;flex-wrap:wrap;line-height:1.45}
+.list-content{margin:7px 0 0;font-size:14px;line-height:1.6;color:var(--text-2);white-space:pre-wrap;overflow-wrap:break-word}
+.item-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+
+/* ---------- Settings & Stats ---------- */
 .settings-stack{display:flex;flex-direction:column;gap:14px}
 .settings-stack .card{margin:0}
 .key-row{display:flex;gap:8px;align-items:stretch}
 .key-row input{flex:1 1 auto;min-width:0}
 .key-row .btn{flex:0 0 auto}
-.check-row{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14.5px;color:var(--text-2);cursor:pointer;margin-top:-4px}
-.check-row input{width:20px;height:20px;accent-color:var(--accent);flex:0 0 auto;margin:0}
+.check-row{display:flex;align-items:center;gap:10px;min-height:42px;font-size:14.5px;color:var(--text-2);cursor:pointer;margin-top:-2px}
+.check-row input{width:20px;height:20px;accent-color:var(--accent);flex:0 0 auto;margin:0;cursor:pointer}
 .about-card p{margin:0 0 8px;color:var(--text-2);font-size:14px}
 .about-card p:last-child{margin-bottom:0}
-.salawat{font-family:var(--font-rtl);font-size:19px;text-align:center;color:var(--text);margin:12px 0 4px}
-.danger-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.btn-danger{color:var(--danger);border-color:var(--danger);background:var(--surface)}
-.btn-danger:hover{background:var(--danger-soft)}
+.salawat{font-family:var(--font-rtl);font-size:20px;text-align:center;color:var(--accent);margin:14px 0 4px}
+.danger-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .load-more-wrap{margin-top:4px}
 .center{text-align:center}
 
+/* Corpus KPI & Breakdown Grid */
+.kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.kpi-box{background:var(--surface-3);border:1px solid var(--line-soft);border-radius:14px;padding:12px 10px;text-align:center}
+.kpi-val{display:block;font-family:var(--font-display);font-size:clamp(16px,3.6vw,21px);font-weight:800;color:var(--accent);letter-spacing:-.02em}
+.kpi-lbl{display:block;font-size:11.5px;font-weight:650;color:var(--text-3);margin-top:2px}
+.bar-list{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:flex;flex-direction:column;gap:4px}
+.bar-head{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--text-2)}
+.bar-track{height:7px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg, var(--accent), var(--accent-3));transition:width .5s var(--ease-spring)}
+
+.kbd-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.kbd-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border-radius:10px;background:var(--surface-3);border:1px solid var(--line-soft);font-size:13px;color:var(--text-2)}
+kbd{display:inline-flex;align-items:center;padding:2px 7px;border-radius:6px;background:var(--surface);border:1px solid var(--line-soft);box-shadow:0 1px 0 var(--line-soft);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;font-weight:700;color:var(--text)}
+
+/* ---------- Native Bottom Tab Bar ---------- */
 .tabbar{
   position:fixed;
   inset-inline:0;
@@ -488,21 +905,23 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
   background:var(--surface);
   border-top:1px solid var(--line-soft);
   padding-bottom:env(safe-area-inset-bottom, 0px);
-  box-shadow:0 -4px 20px rgba(0,0,0,.07);
-  transition:transform .28s cubic-bezier(.2,0,0,1);
+  box-shadow:0 -4px 20px rgba(0,0,0,.06);
+  transition:transform .26s var(--ease-std);
   will-change:transform;
 }
-@media (max-width:999px){
-  .app.chrome-hidden .topbar{transform:translateY(-105%);box-shadow:none}
-  .app.chrome-hidden .tabbar{transform:translateY(105%)}
+@supports (backdrop-filter: blur(12px)){
+  .tabbar{background:color-mix(in srgb, var(--surface) 90%, transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 }
-.ask-idle{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:180px}
+@media (max-width:999px){
+  .app.chrome-hidden .topbar{transform:translateY(-108%);box-shadow:none}
+  .app.chrome-hidden .tabbar{transform:translateY(108%)}
+}
 .tabbar-in{
-  width:min(820px,100%);
+  width:min(860px,100%);
   margin-inline:auto;
   display:grid;
   grid-template-columns:repeat(5,minmax(0,1fr));
-  padding:4px 4px;
+  padding:5px 6px;
 }
 .tab-btn{
   position:relative;
@@ -510,8 +929,8 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:2px;
-  min-height:56px;
+  gap:3px;
+  min-height:54px;
   padding:4px 2px;
   border:0;
   background:transparent;
@@ -519,17 +938,26 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
   font-size:11px;
   font-weight:650;
   cursor:pointer;
-  border-radius:12px;
+  border-radius:14px;
+  transition:color .16s ease, transform .12s ease;
 }
-.tab-icon{display:grid;place-items:center;width:48px;height:28px;border-radius:999px}
-.tab-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tab-btn[aria-selected="true"]{color:var(--accent)}
+.tab-btn:active{transform:scale(.93)}
+.tab-icon{
+  display:grid;
+  place-items:center;
+  width:52px;
+  height:30px;
+  border-radius:999px;
+  transition:background .2s var(--ease-spring), transform .2s var(--ease-spring);
+}
+.tab-btn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab-btn[aria-selected="true"]{color:var(--accent);font-weight:750}
 .tab-btn[aria-selected="true"] .tab-icon{background:var(--accent-soft)}
 .tab-btn:hover{color:var(--text-2)}
 .tab-badge{
   position:absolute;
   top:4px;
-  left:calc(50% + 8px);
+  left:calc(50% + 9px);
   min-width:17px;
   height:17px;
   padding:0 4px;
@@ -544,34 +972,103 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
   line-height:1;
 }
 
+/* ---------- Native Bottom Sheet / Modal ---------- */
+.sheet-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:80;
+  background:rgba(10,16,14,.54);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding:0;
+  animation:fade-in .18s ease;
+}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+.sheet{
+  width:min(740px,100%);
+  max-height:90dvh;
+  background:var(--surface-elevated);
+  border-radius:24px 24px 0 0;
+  box-shadow:var(--shadow-lg);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  padding-bottom:env(safe-area-inset-bottom, 0px);
+  animation:sheet-up .24s var(--ease-spring);
+}
+.sheet.sheet-sm{width:min(460px,100%)}
+@keyframes sheet-up{from{transform:translateY(36px);opacity:.7}to{transform:none;opacity:1}}
+.sheet-handle{width:38px;height:4.5px;border-radius:999px;background:var(--line-soft);margin:10px auto 2px;flex:0 0 auto}
+.sheet-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 16px 12px;
+  border-bottom:1px solid var(--line-soft);
+  flex:0 0 auto;
+}
+.sheet-title{margin:0;font-size:16.5px;font-weight:800;line-height:1.3;min-width:0;flex:1 1 auto}
+.sheet-head-actions{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.sheet-body{
+  padding:16px 18px 20px;
+  overflow-y:auto;
+  flex:1 1 auto;
+  -webkit-overflow-scrolling:touch;
+}
+.sheet-foot{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+  flex-wrap:wrap;
+  padding:12px 16px;
+  border-top:1px solid var(--line-soft);
+  background:var(--surface-3);
+  flex:0 0 auto;
+}
+@media (min-width:640px){
+  .sheet-backdrop{align-items:center;padding:24px}
+  .sheet{border-radius:24px;max-height:86dvh}
+  .sheet-handle{display:none}
+  .sheet-head{padding:16px 20px 14px}
+  .sheet-body{padding:20px 22px}
+  .sheet-foot{padding:14px 20px}
+}
+
+/* ---------- Toasts ---------- */
 .toast-root{
   position:fixed;
   left:50%;
   bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 14px);
   transform:translateX(-50%);
-  z-index:60;
+  z-index:100;
   display:flex;
   flex-direction:column;
   gap:8px;
-  width:min(420px,calc(100% - 28px));
+  width:min(400px,calc(100% - 28px));
   pointer-events:none;
 }
 .toast{
   background:var(--text);
   color:var(--bg);
-  padding:11px 14px;
-  border-radius:12px;
-  font-size:14px;
-  font-weight:600;
+  padding:11px 16px;
+  border-radius:14px;
+  font-size:13.5px;
+  font-weight:650;
   text-align:center;
-  box-shadow:0 6px 24px rgba(0,0,0,.25);
-  animation:toast-in .2s ease;
+  box-shadow:0 8px 28px rgba(0,0,0,.24);
+  animation:toast-in .2s var(--ease-spring);
   overflow-wrap:break-word;
 }
 .toast.error{background:var(--danger);color:#fff}
 .toast.success{background:var(--accent);color:var(--accent-ink)}
-@keyframes toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes toast-in{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 
+/* ---------- Desktop Shell (>= 1000px) ---------- */
 @media (min-width:1000px){
   html,body{height:100%}
   body{overflow:hidden}
@@ -604,10 +1101,9 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     flex-wrap:nowrap;
     gap:12px;
   }
-  .brand{font-size:18px;gap:10px;letter-spacing:-.02em;flex:0 0 auto}
-  .brand-mark{width:36px;height:36px;border-radius:10px}
+  .brand{font-size:18px;gap:10px}
   .top-actions{flex:0 0 auto;justify-content:flex-end;gap:6px}
-  .status-pill{max-width:190px;min-height:38px;font-size:12px}
+  .status-pill{max-width:210px;min-height:38px;font-size:12px}
   .tabbar{
     grid-column:1;
     grid-row:1;
@@ -623,6 +1119,7 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     padding:0;
     transition:none;
     will-change:auto;
+    backdrop-filter:none;
   }
   .tabbar-in{
     width:auto;
@@ -639,75 +1136,72 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     gap:7px;
     width:auto;
     min-height:40px;
-    padding:0 11px;
+    padding:0 13px;
     border-radius:999px;
-    font-size:13px;
+    font-size:13.5px;
     font-weight:650;
     white-space:nowrap;
   }
-  .tab-icon{width:20px;height:20px;border-radius:0;background:transparent}
+  .tab-icon{width:19px;height:19px;border-radius:0;background:transparent}
   .tab-btn svg{width:17px;height:17px}
   .tab-btn:hover{background:var(--surface-2);color:var(--text)}
   .tab-btn[aria-selected="true"]{background:var(--accent-soft);color:var(--accent)}
   .tab-btn[aria-selected="true"] .tab-icon{background:transparent}
-  .tab-badge{position:static;margin-left:1px;min-width:16px;height:16px;font-size:9.5px}
+  .tab-badge{position:static;margin-left:2px;min-width:17px;height:17px;font-size:10px}
   .main{
     grid-column:1;
     grid-row:2;
     width:100%;
     max-width:none;
     margin:0;
-    padding:32px 24px 64px;
+    padding:28px 24px 64px;
     overflow-y:auto;
     min-height:0;
     scroll-padding-top:24px;
   }
   .main > .panel{max-width:1120px;margin-inline:auto}
-  #panel-saved,#panel-history{max-width:900px}
-  #panel-settings{max-width:820px}
-  .hero{text-align:center;max-width:740px;margin:8px auto 24px;padding-inline:0}
-  .hero h1{font-size:clamp(30px,3vw,38px);line-height:1.15;letter-spacing:-.03em;margin-bottom:10px}
-  .hero p{font-size:16px;line-height:1.55;max-width:620px;margin-inline:auto}
+  #panel-saved,#panel-history{max-width:920px}
+  #panel-settings{max-width:840px}
+  .hero{text-align:center;max-width:740px;margin:4px auto 22px;padding-inline:0}
+  .hero h1{font-size:clamp(28px,2.8vw,36px);line-height:1.15;letter-spacing:-.03em;margin-bottom:8px}
+  .hero p{font-size:15.5px;line-height:1.55;max-width:620px;margin-inline:auto}
   .card{border-radius:22px;padding:24px}
   #ask-form,#search-form{max-width:900px;margin-inline:auto;padding:24px;border-radius:24px}
   #ask-form:focus-within,#search-form:focus-within{box-shadow:0 0 0 4px var(--accent-soft),var(--shadow)}
-  #ask-form textarea{min-height:120px;padding:14px 16px;border-radius:14px}
+  #ask-form textarea{min-height:112px;padding:14px 16px 40px;border-radius:14px}
   #ask-form .segmented{max-width:520px}
   #ask-form .actions{justify-content:flex-end}
-  #ask-form .actions .btn-primary{flex:0 0 auto;min-width:180px}
+  #ask-form .actions .btn-primary{flex:0 0 auto;min-width:184px}
   #ask-form .actions .btn-secondary{min-width:92px}
-  #settings-form .segmented{max-width:360px}
-  .filters{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  .filters select{min-height:44px}
-  .examples{justify-content:center;max-width:900px;margin:16px auto 0}
-  .chip{min-height:38px;font-size:13px;padding:6px 14px}
-  .out{margin-top:24px}
+  #settings-form .segmented{max-width:420px}
+  .chip-scroll{justify-content:center;flex-wrap:wrap;max-width:900px;margin:14px auto 0;overflow-x:visible}
+  .out{margin-top:22px}
   #ask-output{max-width:960px;margin-inline:auto}
   #search-output{max-width:1120px;margin-inline:auto}
-  #saved-output,#history-output{max-width:900px;margin-inline:auto}
-  #panel-saved .panel-tools,#panel-history .panel-tools{justify-content:center}
+  #saved-output,#history-output{max-width:920px;margin-inline:auto}
   #ask-output .sources-list,
   #search-output .sources-list{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));
     align-items:start;
     gap:14px;
   }
-  .ans-box{padding:26px 28px;border-radius:22px}
-  .ans-text{font-size:16.5px;line-height:1.8}
-  .src-card{padding:20px;border-radius:16px}
-  .src-title{font-size:17px}
+  .ans-box{padding:24px 28px;border-radius:22px}
+  .src-card{padding:18px 20px;border-radius:18px}
   .empty{padding:36px 24px;border-radius:20px}
-  #ask-output .ask-idle{min-height:180px}
-  .search-row input{min-height:52px;border-radius:14px;font-size:16px}
-  .search-row .btn{min-height:52px;padding:0 24px}
+  .search-row input{min-height:50px;border-radius:14px}
+  .search-row .btn{min-height:50px;padding:0 24px}
   .list-item{padding:16px 14px 16px 18px;border-radius:16px}
-  .settings-stack{gap:16px}
-  .about-card p{font-size:14.5px}
-  .out,.src-card{scroll-margin-top:24px}
-  .toast-root{left:50%;bottom:24px;transform:translateX(-50%);width:min(400px,calc(100% - 48px));align-items:stretch}
-  .toast{width:auto}
+  .toast-root{bottom:24px;width:min(400px,calc(100% - 48px))}
 }
+
+@media print{
+  .topbar,.tabbar,.toast-root,.sheet-backdrop,#ask-form,#search-form,.chip-scroll,.ans-actions,.src-actions,.src-foot,.panel-toolbar{display:none!important}
+  body{background:#fff;color:#000;overflow:visible!important}
+  .app,.main{display:block!important;height:auto!important;overflow:visible!important;padding:0!important}
+  .ans-box,.src-card{box-shadow:none!important;border:1px solid #ccc!important;break-inside:avoid}
+}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   html{scroll-behavior:auto}
@@ -719,16 +1213,22 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
 <div class="app">
   <header class="topbar">
     <div class="topbar-in">
-      <a class="brand" href="./" aria-label="Fatwa AI home — open corpus library">
+      <button type="button" class="brand" id="brand-home-btn" style="border:0;background:transparent;cursor:pointer;text-align:start" aria-label="Fatwa AI home">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M4 19.5V6.5A2.5 2.5 0 0 1 6.5 4H19v14H6.5A2.5 2.5 0 0 0 4 20.5"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H19v-4"/><path d="M8.5 8.5h6M8.5 12h4"/></svg>
         </span>
-        <span>Fatwa <b>AI</b></span>
-      </a>
+        <span class="brand-name">
+          <span>Fatwa <b>AI</b></span>
+          <span class="brand-sub">Sunni Fiqh RAG</span>
+        </span>
+      </button>
       <div class="top-actions">
         <button type="button" class="status-pill" id="conn-pill" aria-label="Server status">
-          <span class="dot" id="conn-dot" aria-hidden="true"></span>
+          <span class="dot pulse" id="conn-dot" aria-hidden="true"></span>
           <span class="status-text" id="conn-text">Checking server…</span>
+        </button>
+        <button type="button" class="icon-btn" id="font-cycle-btn" aria-label="Adjust reading text size" title="Adjust text size">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h5M6.5 5 2 19M6.5 5 11 19M14 13h7M17.5 9.5v7"/></svg>
         </button>
         <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch theme"></button>
       </div>
@@ -736,24 +1236,37 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
   </header>
 
   <main class="main" id="main" tabindex="-1">
+    <!-- ==================== ASK PANEL ==================== -->
     <section class="panel" id="panel-ask" role="tabpanel" aria-labelledby="tab-ask">
       <div class="hero">
+        <span class="hero-kicker">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.9L18.7 9.7l-4.9 1.8L12 16.4l-1.8-4.9L5.3 9.7l4.9-1.8Z"/></svg>
+          Grounded Citations · Sunni Corpus
+        </span>
         <h1>Ask the Fatwa &amp; Fiqh Corpus</h1>
-        <p>Search hundreds of thousands of Sunni fatwas and classical books, or ask AI for a grounded answer with citations.</p>
+        <p>Search hundreds of thousands of verified Sunni fatwas and classical books, or ask AI for a strictly cited answer.</p>
       </div>
+
       <form class="card" id="ask-form" novalidate>
         <div class="field">
           <div class="label-row">
             <label for="q-input">Your question or keywords</label>
             <span class="hint" id="q-count" aria-hidden="true">0 / 2000</span>
           </div>
-          <textarea id="q-input" name="q" rows="3" maxlength="2000" enterkeyhint="search" dir="auto" autocapitalize="sentences" spellcheck="true" placeholder="e.g. Is zakat due on gold jewelry worn daily? / کیا روزانہ استعمال کے سونے پر زکوٰۃ واجب ہے؟" aria-describedby="q-hint q-error" required></textarea>
-          <p class="hint" id="q-hint">English, Urdu, or Arabic. Press Ctrl+Enter to send.</p>
+          <div class="textarea-wrap">
+            <textarea id="q-input" name="q" rows="3" maxlength="2000" enterkeyhint="search" dir="auto" autocapitalize="sentences" spellcheck="true" placeholder="e.g. Is zakat due on gold jewelry worn daily? / کیا روزانہ استعمال کے سونے پر زکوٰۃ واجب ہے؟" aria-describedby="q-hint q-error" required></textarea>
+            <div class="textarea-tools">
+              <button type="button" class="icon-btn" id="voice-btn" aria-label="Voice input" title="Speak your question" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg>
+              </button>
+            </div>
+          </div>
+          <p class="hint" id="q-hint">English, Urdu, or Arabic. Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to send.</p>
           <p class="field-error" id="q-error" role="alert" hidden></p>
         </div>
 
         <fieldset class="seg-field">
-          <legend>Mode</legend>
+          <legend>Answer Mode</legend>
           <div class="segmented">
             <label class="seg"><input type="radio" name="mode" value="ask" checked><span>Server AI</span></label>
             <label class="seg"><input type="radio" name="mode" value="puter"><span>Puter AI</span></label>
@@ -765,15 +1278,15 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
         <div class="filter-row">
           <button type="button" class="btn btn-ghost btn-sm" id="filters-toggle" aria-expanded="false" aria-controls="ask-filters">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
-            <span>Filters</span>
-            <span class="badge-count" id="filter-count" hidden>0</span>
+            <span>Filters &amp; Depth</span>
+            <span class="badge-count" id="ask-filter-count" hidden>0</span>
           </button>
-          <button type="button" class="link-btn" id="clear-filters-btn" hidden>Reset filters</button>
+          <button type="button" class="link-btn" id="clear-ask-filters-btn" hidden>Reset filters</button>
         </div>
-        <div class="filters" id="ask-filters" hidden>
+        <div class="filters cols-4" id="ask-filters" hidden>
           <div class="field">
             <label for="ask-lang">Language</label>
-            <select id="ask-lang" class="filter-select" data-filter="lang">
+            <select id="ask-lang" class="ask-filter-select" data-filter="lang">
               <option value="">Any language</option>
               <option value="ur">Urdu</option>
               <option value="en">English</option>
@@ -785,7 +1298,7 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
           </div>
           <div class="field">
             <label for="ask-sect">Sect / School</label>
-            <select id="ask-sect" class="filter-select" data-filter="sect">
+            <select id="ask-sect" class="ask-filter-select" data-filter="sect">
               <option value="">All Sunni schools</option>
               <option value="Deobandi">Deobandi</option>
               <option value="Salafi">Salafi / Ahl-e-Hadees</option>
@@ -800,10 +1313,18 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
           </div>
           <div class="field">
             <label for="ask-type">Source type</label>
-            <select id="ask-type" class="filter-select" data-filter="source_type">
+            <select id="ask-type" class="ask-filter-select" data-filter="source_type">
               <option value="">Fatwas &amp; Fiqh books</option>
               <option value="qa">Q&amp;A fatwas only</option>
               <option value="book">Classical Fiqh books only</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ask-topk">Sources to cite</label>
+            <select id="ask-topk">
+              <option value="3">3 sources (fast)</option>
+              <option value="5" selected>5 sources (balanced)</option>
+              <option value="8">8 sources (deep)</option>
             </select>
           </div>
         </div>
@@ -816,32 +1337,39 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
         </div>
       </form>
 
-      <div class="examples" aria-label="Example questions">
+      <div class="chip-scroll" aria-label="Example questions">
         <button type="button" class="chip" data-q="Is zakat obligatory on gold jewelry used daily?">Zakat on jewelry</button>
         <button type="button" class="chip" data-q="Can I pray sitting on a chair if my knees hurt?">Praying on a chair</button>
         <button type="button" class="chip" data-q="مسافر کتنے دن کی نیت کرے تو مقیم شمار ہوگا">مسافر کی نماز (Urdu)</button>
         <button type="button" class="chip" data-q="حكم الجمع بين الصلاتين في السفر">الجمع في السفر (Arabic)</button>
+        <button type="button" class="chip" data-q="What breaks wudu according to the four Sunni schools?">What breaks wudu?</button>
       </div>
 
       <section class="out" id="ask-output" aria-live="polite" aria-label="Answer and matched sources"></section>
     </section>
 
+    <!-- ==================== SEARCH PANEL ==================== -->
     <section class="panel" id="panel-search" role="tabpanel" aria-labelledby="tab-search" hidden>
       <div class="hero">
         <h1>Search Fatwas &amp; Books</h1>
-        <p>Instant keyword search across every institution, language, and classical fiqh book in the corpus.</p>
+        <p>Instant full-text search across every institution, language, and classical fiqh book in the corpus.</p>
       </div>
       <form class="card" id="search-form" novalidate>
         <div class="search-row">
           <label class="sr-only" for="search-input">Search keywords</label>
-          <input type="search" id="search-input" name="q" maxlength="500" enterkeyhint="search" dir="auto" autocomplete="off" placeholder="Search keywords…" aria-describedby="search-error" required>
+          <input type="search" id="search-input" name="q" maxlength="500" enterkeyhint="search" dir="auto" autocomplete="off" placeholder="Search keywords in English, Urdu, or Arabic…" aria-describedby="search-error" required>
           <button type="submit" class="btn btn-primary" id="search-btn">Search</button>
         </div>
         <p class="field-error" id="search-error" role="alert" hidden></p>
+
+        <div class="filter-row" style="margin-top:4px">
+          <span class="hint">Narrow results</span>
+          <button type="button" class="link-btn" id="clear-search-filters-btn" hidden>Reset filters</button>
+        </div>
         <div class="filters">
           <div class="field">
             <label for="search-lang">Language</label>
-            <select id="search-lang" class="filter-select" data-filter="lang">
+            <select id="search-lang" class="search-filter-select" data-filter="lang">
               <option value="">Any language</option>
               <option value="ur">Urdu</option>
               <option value="en">English</option>
@@ -853,7 +1381,7 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
           </div>
           <div class="field">
             <label for="search-sect">Sect / School</label>
-            <select id="search-sect" class="filter-select" data-filter="sect">
+            <select id="search-sect" class="search-filter-select" data-filter="sect">
               <option value="">All Sunni schools</option>
               <option value="Deobandi">Deobandi</option>
               <option value="Salafi">Salafi / Ahl-e-Hadees</option>
@@ -868,7 +1396,7 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
           </div>
           <div class="field">
             <label for="search-type">Source type</label>
-            <select id="search-type" class="filter-select" data-filter="source_type">
+            <select id="search-type" class="search-filter-select" data-filter="source_type">
               <option value="">Fatwas &amp; Fiqh books</option>
               <option value="qa">Q&amp;A fatwas only</option>
               <option value="book">Classical Fiqh books only</option>
@@ -879,54 +1407,101 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       <section class="out" id="search-output" aria-live="polite" aria-label="Search results"></section>
     </section>
 
+    <!-- ==================== SAVED PANEL ==================== -->
     <section class="panel" id="panel-saved" role="tabpanel" aria-labelledby="tab-saved" hidden>
       <div class="hero">
-        <h1>Saved</h1>
-        <p>Your bookmarked fatwas and grounded answers, stored only in this browser.</p>
+        <h1>Saved Bookmarks</h1>
+        <p>Your bookmarked fatwas and grounded answers, stored privately in this browser.</p>
       </div>
-      <div class="panel-tools"><button type="button" class="link-btn" data-clear-saved>Clear all saved</button></div>
+      <div class="panel-toolbar">
+        <div class="panel-toolbar-row">
+          <div class="panel-search">
+            <label class="sr-only" for="saved-filter-input">Filter saved items</label>
+            <input type="search" id="saved-filter-input" placeholder="Filter saved items…" dir="auto" autocomplete="off">
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="export-saved-btn">Export JSON</button>
+          <button type="button" class="link-btn" data-clear-saved>Clear all</button>
+        </div>
+        <div class="chip-scroll" style="margin-top:0" role="group" aria-label="Filter saved by type">
+          <button type="button" class="chip is-active" data-saved-type="all">All</button>
+          <button type="button" class="chip" data-saved-type="answer">AI Answers</button>
+          <button type="button" class="chip" data-saved-type="source">Fatwa Sources</button>
+        </div>
+      </div>
       <div class="out" id="saved-output" style="margin-top:0"></div>
     </section>
 
+    <!-- ==================== HISTORY PANEL ==================== -->
     <section class="panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
       <div class="hero">
-        <h1>History</h1>
-        <p>Recent questions and searches. Tap one to run it again.</p>
+        <h1>Recent History</h1>
+        <p>Tap any past question or search to run it again with its original filters.</p>
       </div>
-      <div class="panel-tools"><button type="button" class="link-btn" data-clear-history>Clear history</button></div>
+      <div class="panel-toolbar">
+        <div class="panel-toolbar-row">
+          <div class="panel-search">
+            <label class="sr-only" for="history-filter-input">Filter history</label>
+            <input type="search" id="history-filter-input" placeholder="Filter history…" dir="auto" autocomplete="off">
+          </div>
+          <button type="button" class="link-btn" data-clear-history>Clear history</button>
+        </div>
+        <div class="chip-scroll" style="margin-top:0" role="group" aria-label="Filter history by type">
+          <button type="button" class="chip is-active" data-history-type="all">All</button>
+          <button type="button" class="chip" data-history-type="ask">Ask AI</button>
+          <button type="button" class="chip" data-history-type="search">Search</button>
+        </div>
+      </div>
       <div class="out" id="history-output" style="margin-top:0"></div>
     </section>
 
+    <!-- ==================== SETTINGS PANEL ==================== -->
     <section class="panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
       <div class="hero">
         <h1>Settings</h1>
-        <p>Connect the app to your RAG server and choose how answers are generated.</p>
+        <p>Configure your RAG server, AI providers, reading comfort, and local data backup.</p>
       </div>
       <form class="settings-stack" id="settings-form" novalidate>
         <section class="card" aria-labelledby="conn-heading">
           <h2 id="conn-heading">Connection</h2>
           <div class="field">
             <label for="api-url">RAG API base URL (Worker or API server)</label>
-            <input type="url" id="api-url" inputmode="url" placeholder="https://fatwa-rag.your-subdomain.workers.dev" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="api-url-hint api-url-error">
+            <input type="url" id="api-url" inputmode="url" placeholder="https://fatwa-rag.yasincomps.workers.dev" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="api-url-hint api-url-error">
             <p class="hint" id="api-url-hint">Set this once to your deployed backend, or pass <code>?api=https://...</code> in the page URL.</p>
             <p class="field-error" id="api-url-error" role="alert" hidden></p>
           </div>
           <p class="hint" id="conn-detail"></p>
           <div class="actions" style="margin-top:10px">
             <button type="button" class="btn btn-secondary btn-sm" id="test-conn-btn">Test connection</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="load-stats-btn">View corpus stats</button>
           </div>
         </section>
 
+        <section class="card" id="stats-card" aria-labelledby="stats-heading" hidden>
+          <h2 id="stats-heading">Live Corpus Index</h2>
+          <div id="stats-body"></div>
+        </section>
+
         <section class="card" aria-labelledby="ai-heading">
-          <h2 id="ai-heading">AI provider</h2>
+          <h2 id="ai-heading">AI Provider &amp; Retrieval</h2>
           <div class="field">
-            <label for="provider-select">Provider preference</label>
+            <label for="provider-select">Server AI provider preference</label>
             <select id="provider-select">
-              <option value="auto">Auto (recommended)</option>
+              <option value="auto">Auto (Groq first, then Gemini)</option>
               <option value="groq">Groq</option>
               <option value="gemini">Gemini</option>
             </select>
-            <span class="hint">Used for Server AI answers. Auto uses Groq first, then Gemini.</span>
+            <span class="hint">Used for Server AI answers.</span>
+          </div>
+          <div class="field">
+            <label for="puter-model-select">Puter Browser AI model</label>
+            <select id="puter-model-select">
+              <option value="">Puter Default (auto)</option>
+              <option value="gpt-4o-mini">GPT-4o mini</option>
+              <option value="gpt-4o">GPT-4o</option>
+              <option value="claude-3-5-sonnet">Claude 3.5 Sonnet</option>
+              <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+            </select>
+            <span class="hint">Optional model hint when using Puter AI mode.</span>
           </div>
           <div class="field">
             <label for="user-key">Personal Gemini or Groq API key (optional)</label>
@@ -943,13 +1518,22 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
         </section>
 
         <section class="card" aria-labelledby="theme-heading">
-          <h2 id="theme-heading">Appearance</h2>
-          <fieldset>
-            <legend class="sr-only">Theme</legend>
+          <h2 id="theme-heading">Appearance &amp; Reading Comfort</h2>
+          <fieldset class="seg-field">
+            <legend>Theme</legend>
             <div class="segmented">
               <label class="seg"><input type="radio" name="theme" value="system" checked><span>System</span></label>
               <label class="seg"><input type="radio" name="theme" value="light"><span>Light</span></label>
               <label class="seg"><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="seg-field" style="margin-bottom:0">
+            <legend>Reading text size</legend>
+            <div class="segmented cols-4">
+              <label class="seg"><input type="radio" name="fontsize" value="sm"><span>Compact</span></label>
+              <label class="seg"><input type="radio" name="fontsize" value="md" checked><span>Normal</span></label>
+              <label class="seg"><input type="radio" name="fontsize" value="lg"><span>Large</span></label>
+              <label class="seg"><input type="radio" name="fontsize" value="xl"><span>XL</span></label>
             </div>
           </fieldset>
         </section>
@@ -958,22 +1542,36 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       </form>
 
       <section class="card" style="margin-top:14px" aria-labelledby="data-heading">
-        <h2 id="data-heading">Local data</h2>
-        <p class="hint" style="margin-top:-6px">History, saved items, and settings stay on this device. Nothing is sent to us.</p>
+        <h2 id="data-heading">Local Data &amp; Backup</h2>
+        <p class="hint" style="margin-top:-6px">History, saved items, and settings stay strictly on this device. Export a JSON backup anytime.</p>
         <div class="danger-row">
+          <button type="button" class="btn btn-secondary btn-sm" id="backup-export-btn">Export backup</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="backup-import-btn">Import backup</button>
+          <input type="file" id="backup-file-input" accept="application/json,.json" hidden>
           <button type="button" class="btn btn-danger btn-sm" data-reset-app>Reset all app data</button>
         </div>
       </section>
 
+      <section class="card" style="margin-top:14px" aria-labelledby="shortcuts-heading">
+        <h2 id="shortcuts-heading">Keyboard Shortcuts</h2>
+        <div class="kbd-list">
+          <div class="kbd-item"><span>Submit question</span><span><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span></div>
+          <div class="kbd-item"><span>Focus input</span><kbd>/</kbd></div>
+          <div class="kbd-item"><span>Cancel / Close modal</span><kbd>Esc</kbd></div>
+          <div class="kbd-item"><span>Switch tabs (in bar)</span><span><kbd>←</kbd> <kbd>→</kbd></span></div>
+        </div>
+      </section>
+
       <section class="card about-card" style="margin-top:14px" aria-labelledby="about-heading">
-        <h2 id="about-heading">About &amp; attribution</h2>
-        <p>Fatwa sources: <a href="./">Islamic Fatwa Q&amp;A Corpus</a>. Fatwa texts © their respective institutions. Compilation: CC BY-NC-SA 4.0. Free use only — no paid apps. App code: MIT.</p>
-        <p><a href="./USAGE.md" target="_blank" rel="noopener">Read usage &amp; attribution terms</a></p>
+        <h2 id="about-heading">About &amp; Attribution</h2>
+        <p>Fatwa sources: <a href="https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/" target="_blank" rel="noopener noreferrer">Islamic Fatwa Q&amp;A Corpus</a>. Fatwa texts © their respective institutions. Compilation: CC BY-NC-SA 4.0. Free use only — no paid apps. App code: MIT.</p>
+        <p><a href="https://github.com/yasinULLAH/Islamic-Fatwa-QA-Corpus/blob/main/USAGE.md" target="_blank" rel="noopener noreferrer">Read usage &amp; attribution terms</a></p>
         <p class="salawat" lang="ar" dir="rtl">اللهم صلِّ على محمدٍ وعلى آل محمد</p>
       </section>
     </section>
   </main>
 
+  <!-- Native Mobile Bottom Tab Bar / Desktop Top Nav -->
   <nav class="tabbar" aria-label="Main">
     <div class="tabbar-in" role="tablist" aria-label="App sections">
       <button type="button" class="tab-btn" id="tab-ask" role="tab" aria-selected="true" aria-controls="panel-ask" data-tab="ask" tabindex="0">
@@ -1000,6 +1598,43 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     </div>
   </nav>
 
+  <!-- Reader Bottom Sheet / Modal -->
+  <div class="sheet-backdrop" id="reader-backdrop" role="dialog" aria-modal="true" aria-labelledby="reader-title" hidden>
+    <div class="sheet" id="reader-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="reader-title">Reader</h2>
+        <div class="sheet-head-actions">
+          <button type="button" class="icon-btn" id="reader-tts-btn" aria-label="Read aloud" title="Read aloud">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="reader-close-btn" aria-label="Close reader">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="sheet-body" id="reader-body"></div>
+      <div class="sheet-foot" id="reader-foot"></div>
+    </div>
+  </div>
+
+  <!-- In-App Confirmation Dialog (replaces blocking window.confirm) -->
+  <div class="sheet-backdrop" id="confirm-backdrop" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-msg" hidden>
+    <div class="sheet sheet-sm">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="confirm-title">Confirm</h2>
+      </div>
+      <div class="sheet-body">
+        <p id="confirm-msg" style="margin:0;color:var(--text-2);font-size:15px"></p>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-secondary btn-sm" id="confirm-cancel-btn">Cancel</button>
+        <button type="button" class="btn btn-danger-solid btn-sm" id="confirm-ok-btn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast-root" id="toast-root" aria-live="polite" aria-atomic="true"></div>
 </div>
 
@@ -1015,22 +1650,31 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
   const PUTER_SRC = "https://js.puter.com/v2/";
   const MAX_Q = 2000;
   const MAX_SEARCH_Q = 500;
-  const MAX_SAVED = 60;
-  const MAX_HISTORY = 50;
+  const MAX_SAVED = 80;
+  const MAX_HISTORY = 60;
+  const MAX_OFFSET = 500;
   const SEARCH_LIMIT = 15;
 
   const LANG_NAMES = { en: "English", ur: "Urdu", ar: "Arabic", fr: "French", id: "Indonesian", tr: "Turkish" };
+  const FONT_SIZES = ["sm", "md", "lg", "xl"];
+  const FONT_LABELS = { sm: "Compact", md: "Normal", lg: "Large", xl: "Extra Large" };
 
   const ICONS = {
     bookmark: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V21l-6-3.6L6 21Z"/></svg>',
     copy: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>',
     share: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.1M8.6 13.4l6.8 4.1"/></svg>',
+    link: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.5.5l2.5-2.5a5 5 0 0 0-7.1-7.1L11.5 5.3"/><path d="M14 11a5 5 0 0 0-7.5-.5L4 13a5 5 0 0 0 7.1 7.1l1.4-1.4"/></svg>',
     trash: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>',
     open: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>',
+    expand: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>',
     sparkle: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 4.9L18.7 9.7l-4.9 1.8L12 16.4l-1.8-4.9L5.3 9.7l4.9-1.8ZM19 15l.9 2.4 2.4.9-2.4.9L19 21.6l-.9-2.4-2.4-.9 2.4-.9Z"/></svg>',
     retry: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
+    volume: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>',
+    stop: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
     sun: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
-    moon: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>'
+    moon: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>',
+    book: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19.5V6.5A2.5 2.5 0 0 1 6.5 4H19v14H6.5A2.5 2.5 0 0 0 4 20.5"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H19v-4"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.9 8.9 0 0 1-3.8-.9L3 21l1.9-5.2A8.2 8.2 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3.2 8.4 8.4 0 0 1 21 11.5Z"/></svg>'
   };
 
   const $ = (sel, root) => (root || document).querySelector(sel);
@@ -1039,16 +1683,26 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
   const state = {
     tab: "ask",
     theme: "system",
-    cfg: { apiUrl: DEFAULT_API, userKey: "", rememberKey: false, provider: "auto" },
-    filters: { lang: "", sect: "", source_type: "" },
+    cfg: { apiUrl: DEFAULT_API, userKey: "", rememberKey: false, provider: "auto", mode: "ask", topK: 5, fontSize: "md", puterModel: "" },
+    askFilters: { lang: "", sect: "", source_type: "" },
+    searchFilters: { lang: "", sect: "", source_type: "" },
     server: { status: "checking", total: 0, ai: false, message: "", checkedAt: 0, testedUrl: "" },
-    ask: { status: "idle", attempt: 0, ctrl: null, result: null, error: "", last: null, loadingTitle: "", loadingSub: "" },
-    search: { status: "idle", attempt: 0, ctrl: null, query: "", usedFilters: null, results: [], hasMore: false, loadingMore: false, error: "", last: null },
+    stats: null,
+    ask: { status: "idle", attempt: 0, ctrl: null, result: null, error: "", errorKind: "", last: null, loadingTitle: "", loadingSub: "", session: [], activeSessionIdx: -1 },
+    search: { status: "idle", attempt: 0, ctrl: null, query: "", usedFilters: null, results: [], sortBy: "relevance", hasMore: false, loadingMore: false, error: "", errorKind: "", last: null },
     saved: [],
+    savedFilter: { text: "", type: "all" },
     history: [],
-    healthSeq: 0
+    historyFilter: { text: "", type: "all" },
+    healthSeq: 0,
+    ttsSpeaking: false,
+    readerText: "",
+    readerLang: "",
+    readerSources: [],
+    confirmResolver: null
   };
 
+  /* ---------- Utilities ---------- */
   function esc(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
@@ -1057,6 +1711,13 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
 
   function isRtl(text) {
     return /[\u0590-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(String(text || ""));
+  }
+
+  function detectSpeechLang(text) {
+    const s = String(text || "");
+    if (/[\u0679\u067E\u0686\u0688\u0691\u0698\u06A9\u06AF\u06BA\u06BE\u06C1\u06C3\u06CC\u06D2]/.test(s)) return "ur-PK";
+    if (/[\u0600-\u06FF]/.test(s)) return "ar-SA";
+    return "en-US";
   }
 
   function safeUrl(raw) {
@@ -1126,26 +1787,35 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     const urlApi = params.get("api");
     let apiUrl = DEFAULT_API;
     try { apiUrl = normalizeApiUrl(urlApi || saved.apiUrl || DEFAULT_API); } catch (e) { apiUrl = DEFAULT_API; }
+    const topK = [3, 5, 8].indexOf(Number(saved.topK)) >= 0 ? Number(saved.topK) : 5;
+    const mode = ["ask", "puter", "search"].indexOf(saved.mode) >= 0 ? saved.mode : "ask";
+    const fontSize = FONT_SIZES.indexOf(saved.fontSize) >= 0 ? saved.fontSize : "md";
     return {
       apiUrl: apiUrl,
       userKey: typeof saved.userKey === "string" ? saved.userKey : "",
       rememberKey: !!saved.rememberKey,
-      provider: ["auto", "groq", "gemini"].indexOf(saved.provider) >= 0 ? saved.provider : "auto"
+      provider: ["auto", "groq", "gemini"].indexOf(saved.provider) >= 0 ? saved.provider : "auto",
+      mode: mode,
+      topK: topK,
+      fontSize: fontSize,
+      puterModel: typeof saved.puterModel === "string" ? saved.puterModel : ""
     };
   }
 
-  function saveConfigToStorage() {
+  function saveConfigToStorage(silent) {
     const data = {
       apiUrl: state.cfg.apiUrl,
       rememberKey: !!state.cfg.rememberKey,
       userKey: state.cfg.rememberKey ? state.cfg.userKey : "",
-      provider: state.cfg.provider
+      provider: state.cfg.provider,
+      mode: state.cfg.mode,
+      topK: state.cfg.topK,
+      fontSize: state.cfg.fontSize,
+      puterModel: state.cfg.puterModel
     };
-    if (!writeJSON(CFG_KEY, data)) {
-      showToast("Could not save settings in this browser.", "error");
-      return false;
-    }
-    return true;
+    const ok = writeJSON(CFG_KEY, data);
+    if (!ok && !silent) showToast("Could not save settings in browser storage.", "error");
+    return ok;
   }
 
   function sanitizeSource(source) {
@@ -1164,7 +1834,8 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       url: safeUrl(source.url),
       mufti: String(source.mufti || ""),
       source_type: String(source.source_type || ""),
-      folder: String(source.folder || "")
+      folder: String(source.folder || ""),
+      score: typeof source.score === "number" && isFinite(source.score) ? source.score : null
     };
   }
 
@@ -1182,7 +1853,8 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
 
   function getScopeSources(scope) {
     if (scope === "ask") return (state.ask.result && state.ask.result.sources) || [];
-    if (scope === "search") return state.search.results || [];
+    if (scope === "search") return getSortedSearchResults();
+    if (scope === "reader") return state.readerSources || [];
     return [];
   }
 
@@ -1197,6 +1869,9 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       return item && typeof item === "object" && item.key && (item.type === "source" || item.type === "answer");
     }).slice(0, MAX_SAVED).map(function (item) {
       if (item.type === "source") item.source = sanitizeSource(item.source) || {};
+      if (item.type === "answer" && Array.isArray(item.sources)) {
+        item.sources = item.sources.map(sanitizeSource).filter(Boolean);
+      }
       return item;
     });
   }
@@ -1212,6 +1887,7 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
   function showToast(message, type) {
     const root = $("#toast-root");
     if (!root) return;
+    while (root.children.length >= 3) root.removeChild(root.firstChild);
     const node = document.createElement("div");
     node.className = "toast" + (type ? " " + type : "");
     node.textContent = String(message || "");
@@ -1220,7 +1896,7 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       node.style.opacity = "0";
       node.style.transition = "opacity .2s ease";
       setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 220);
-    }, 3200);
+    }, 3000);
   }
 
   async function copyText(text) {
@@ -1261,9 +1937,9 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     const diff = Date.now() - (Number(ts) || 0);
     if (!isFinite(diff) || diff < 60000) return "Just now";
     const mins = Math.floor(diff / 60000);
-    if (mins < 60) return mins + " min ago";
+    if (mins < 60) return mins + "m ago";
     const hrs = Math.floor(mins / 60);
-    if (hrs < 24) return hrs + " hr ago";
+    if (hrs < 24) return hrs + "h ago";
     if (hrs < 48) return "Yesterday";
     return formatDate(ts);
   }
@@ -1288,7 +1964,351 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     return lang ? ("Respond in " + (LANG_NAMES[lang] || lang) + ".") : "Respond in the same language as the user's question.";
   }
 
-  /* ---------- Theme ---------- */
+  function buildShareUrl(query, tab, mode, filters) {
+    try {
+      const u = new URL(location.href);
+      u.search = "";
+      if (tab && tab !== "ask") u.searchParams.set("tab", tab);
+      if (query) u.searchParams.set("q", query.slice(0, 500));
+      if (tab !== "search" && mode && mode !== "ask") u.searchParams.set("mode", mode);
+      if (filters) {
+        if (filters.lang) u.searchParams.set("lang", filters.lang);
+        if (filters.sect) u.searchParams.set("sect", filters.sect);
+        if (filters.source_type) u.searchParams.set("type", filters.source_type);
+      }
+      if (state.cfg.apiUrl && state.cfg.apiUrl !== DEFAULT_API) u.searchParams.set("api", state.cfg.apiUrl);
+      return u.href;
+    } catch (e) {
+      return "";
+    }
+  }
+
+  /* ---------- Safe Markdown + Citation + Keyword Highlight Renderers ---------- */
+  function linkCitations(escapedText, maxSources, scope) {
+    if (!maxSources) return escapedText;
+    const sc = scope || "ask";
+    return String(escapedText || "").replace(/\[(\d{1,2}(?:\s*,\s*\d{1,2})*)\]/g, function (match, group) {
+      const nums = group.split(",").map(function (s) { return Number(s.trim()); });
+      const allValid = nums.every(function (n) { return isFinite(n) && n >= 1 && n <= maxSources; });
+      if (!allValid) return match;
+      return nums.map(function (n) {
+        return '<button type="button" class="cite-ref" data-cite="' + n + '" data-cite-scope="' + esc(sc) + '" aria-label="Jump to source ' + n + '">[' + n + ']</button>';
+      }).join("");
+    });
+  }
+
+  function formatInlineMarkdown(escapedLine, maxSources, scope) {
+    let s = escapedLine;
+    s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>");
+    s = linkCitations(s, maxSources, scope);
+    return s;
+  }
+
+  function renderMarkdown(rawText, maxSources, scope) {
+    const lines = String(rawText || "").replace(/\r\n?/g, "\n").split("\n");
+    const out = [];
+    let listType = null;
+    let para = [];
+
+    function flushPara() {
+      if (!para.length) return;
+      out.push("<p>" + para.join("<br>") + "</p>");
+      para = [];
+    }
+    function closeList() {
+      if (!listType) return;
+      out.push("</" + listType + ">");
+      listType = null;
+    }
+
+    for (let i = 0; i < lines.length; i++) {
+      const trimmed = lines[i].trim();
+      if (!trimmed) {
+        flushPara();
+        closeList();
+        continue;
+      }
+      const hMatch = trimmed.match(/^#{1,4}\s+(.+)$/);
+      if (hMatch) {
+        flushPara();
+        closeList();
+        out.push("<h3>" + formatInlineMarkdown(esc(hMatch[1]), maxSources, scope) + "</h3>");
+        continue;
+      }
+      const bqMatch = trimmed.match(/^>\s?(.*)$/);
+      if (bqMatch) {
+        flushPara();
+        closeList();
+        out.push("<blockquote>" + formatInlineMarkdown(esc(bqMatch[1]), maxSources, scope) + "</blockquote>");
+        continue;
+      }
+      const ulMatch = trimmed.match(/^[-*•]\s+(.+)$/);
+      if (ulMatch) {
+        flushPara();
+        if (listType !== "ul") { closeList(); out.push("<ul>"); listType = "ul"; }
+        out.push("<li>" + formatInlineMarkdown(esc(ulMatch[1]), maxSources, scope) + "</li>");
+        continue;
+      }
+      const olMatch = trimmed.match(/^\d+[.)]\s+(.+)$/);
+      if (olMatch) {
+        flushPara();
+        if (listType !== "ol") { closeList(); out.push("<ol>"); listType = "ol"; }
+        out.push("<li>" + formatInlineMarkdown(esc(olMatch[1]), maxSources, scope) + "</li>");
+        continue;
+      }
+      closeList();
+      para.push(formatInlineMarkdown(esc(trimmed), maxSources, scope));
+    }
+    flushPara();
+    closeList();
+    return out.join("");
+  }
+
+  function extractHighlightTerms(query) {
+    const raw = String(query || "").trim();
+    if (!raw) return [];
+    const tokens = raw.split(/[\s,.;:!?()[\]{}"'\/\\|]+/).filter(function (t) { return t.length >= 2; });
+    const seen = new Set();
+    const out = [];
+    for (let i = 0; i < tokens.length && out.length < 8; i++) {
+      const k = tokens[i].toLowerCase();
+      if (!seen.has(k)) { seen.add(k); out.push(tokens[i]); }
+    }
+    return out;
+  }
+
+  function highlightEscaped(rawText, query) {
+    const escaped = esc(rawText);
+    const terms = extractHighlightTerms(query);
+    if (!terms.length) return escaped;
+    const pattern = terms.map(function (t) { return esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|");
+    if (!pattern) return escaped;
+    try {
+      const re = new RegExp("(" + pattern + ")", "gi");
+      return escaped.replace(re, "<mark>$1</mark>");
+    } catch (e) {
+      return escaped;
+    }
+  }
+
+  /* ---------- In-App Confirmation Dialog ---------- */
+  function confirmDialog(title, message, okLabel) {
+    return new Promise(function (resolve) {
+      const backdrop = $("#confirm-backdrop");
+      const titleEl = $("#confirm-title");
+      const msgEl = $("#confirm-msg");
+      const okBtn = $("#confirm-ok-btn");
+      if (!backdrop) { resolve(false); return; }
+      state.confirmResolver = resolve;
+      if (titleEl) titleEl.textContent = title || "Confirm";
+      if (msgEl) msgEl.textContent = message || "Are you sure?";
+      if (okBtn) okBtn.textContent = okLabel || "Confirm";
+      backdrop.hidden = false;
+      document.body.classList.add("modal-open");
+      if (okBtn) okBtn.focus();
+    });
+  }
+
+  function closeConfirm(result) {
+    const backdrop = $("#confirm-backdrop");
+    if (backdrop) backdrop.hidden = true;
+    if ($("#reader-backdrop") && $("#reader-backdrop").hidden) {
+      document.body.classList.remove("modal-open");
+    }
+    if (state.confirmResolver) {
+      const fn = state.confirmResolver;
+      state.confirmResolver = null;
+      fn(!!result);
+    }
+  }
+
+  /* ---------- Text-to-Speech (Read Aloud) ---------- */
+  function stopTts() {
+    try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+    state.ttsSpeaking = false;
+    updateTtsButtons();
+  }
+
+  function updateTtsButtons() {
+    const readerBtn = $("#reader-tts-btn");
+    if (readerBtn) {
+      readerBtn.classList.toggle("is-active", state.ttsSpeaking);
+      readerBtn.setAttribute("aria-label", state.ttsSpeaking ? "Stop reading aloud" : "Read aloud");
+      readerBtn.title = state.ttsSpeaking ? "Stop reading aloud" : "Read aloud";
+      readerBtn.innerHTML = state.ttsSpeaking ? ICONS.stop : ICONS.volume;
+    }
+    $$("[data-tts-answer]").forEach(function (btn) {
+      btn.classList.toggle("is-saved", state.ttsSpeaking);
+      const span = btn.querySelector("span");
+      if (span) span.textContent = state.ttsSpeaking ? "Stop audio" : "Listen";
+    });
+  }
+
+  function toggleTts(text) {
+    if (!("speechSynthesis" in window)) {
+      showToast("Read aloud is not supported in this browser.", "error");
+      return;
+    }
+    if (state.ttsSpeaking) {
+      stopTts();
+      return;
+    }
+    const clean = String(text || "").replace(/\[\d+\]/g, "").replace(/[*#>`_]/g, "").trim();
+    if (!clean) return;
+    try {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(clean.slice(0, 4000));
+      utter.lang = detectSpeechLang(clean);
+      utter.rate = 0.98;
+      utter.onend = function () { state.ttsSpeaking = false; updateTtsButtons(); };
+      utter.onerror = function () { state.ttsSpeaking = false; updateTtsButtons(); };
+      state.ttsSpeaking = true;
+      updateTtsButtons();
+      window.speechSynthesis.speak(utter);
+    } catch (e) {
+      state.ttsSpeaking = false;
+      updateTtsButtons();
+      showToast("Could not start speech playback.", "error");
+    }
+  }
+
+  /* ---------- Reader Bottom Sheet ---------- */
+  function openSourceReader(source, idxLabel) {
+    const clean = sanitizeSource(source);
+    if (!clean) return;
+    stopTts();
+    const backdrop = $("#reader-backdrop");
+    const titleEl = $("#reader-title");
+    const bodyEl = $("#reader-body");
+    const footEl = $("#reader-foot");
+    if (!backdrop || !bodyEl || !footEl) return;
+
+    const key = sourceKey(clean);
+    const saved = isSaved(key);
+    const rtlCls = isRtl([clean.title, clean.question, clean.answer].join(" ")) ? " rtl-text" : "";
+    const metaPills = [
+      clean.institution,
+      clean.sect,
+      clean.fiqh && clean.fiqh !== "none" ? clean.fiqh : "",
+      clean.language ? clean.language.toUpperCase() : "",
+      clean.mufti ? "Mufti: " + clean.mufti : "",
+      clean.source_type === "book" ? "Fiqh Book" : ""
+    ].filter(Boolean);
+
+    titleEl.textContent = clean.title || ("Fatwa " + (idxLabel || ""));
+    state.readerText = [clean.title, clean.question, clean.answer].filter(Boolean).join(". ");
+    state.readerSources = [];
+
+    let html = '<div class="src-meta" style="margin-bottom:12px">' +
+      (idxLabel ? '<span class="src-index">' + esc(idxLabel) + '</span>' : '') +
+      metaPills.map(function (p) { return '<span class="meta-pill">' + esc(p) + '</span>'; }).join("") +
+      '</div>';
+    if (clean.question) {
+      html += '<div class="src-q' + rtlCls + '" dir="auto"><span class="src-q-label">Question:</span> ' + esc(clean.question) + '</div>';
+    }
+    html += '<div class="src-a' + rtlCls + '" dir="auto">' + esc(clean.answer || "No answer text available.") + '</div>';
+    bodyEl.innerHTML = html;
+
+    let footHtml = '<button type="button" class="btn btn-sm btn-secondary" id="reader-copy-btn">' + ICONS.copy + '<span>Copy</span></button>';
+    footHtml += '<button type="button" class="btn btn-sm btn-secondary' + (saved ? ' is-saved' : '') + '" id="reader-save-btn" aria-pressed="' + saved + '">' + ICONS.bookmark + '<span>' + (saved ? 'Saved' : 'Save') + '</span></button>';
+    if (clean.url) {
+      footHtml += '<a class="btn btn-sm btn-primary" href="' + esc(clean.url) + '" target="_blank" rel="noopener noreferrer">' + ICONS.open + '<span>Open original</span></a>';
+    }
+    footEl.innerHTML = footHtml;
+
+    const copyBtn = $("#reader-copy-btn");
+    if (copyBtn) copyBtn.addEventListener("click", async function () {
+      const ok = await copyText(formatSourceText(clean));
+      showToast(ok ? "Fatwa copied" : "Could not copy", ok ? "success" : "error");
+    });
+    const saveBtn = $("#reader-save-btn");
+    if (saveBtn) saveBtn.addEventListener("click", function () {
+      const nowSaved = toggleSaveSource(clean);
+      saveBtn.classList.toggle("is-saved", nowSaved);
+      saveBtn.setAttribute("aria-pressed", String(nowSaved));
+      const sp = saveBtn.querySelector("span");
+      if (sp) sp.textContent = nowSaved ? "Saved" : "Save";
+    });
+
+    backdrop.hidden = false;
+    document.body.classList.add("modal-open");
+    bodyEl.scrollTop = 0;
+    const closeBtn = $("#reader-close-btn");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function openSavedAnswerReader(item) {
+    if (!item) return;
+    stopTts();
+    const backdrop = $("#reader-backdrop");
+    const titleEl = $("#reader-title");
+    const bodyEl = $("#reader-body");
+    const footEl = $("#reader-foot");
+    if (!backdrop || !bodyEl || !footEl) return;
+
+    const sources = Array.isArray(item.sources) ? item.sources : [];
+    state.readerSources = sources;
+    state.readerText = item.answer || "";
+    const rtlCls = isRtl(item.answer || "") ? " rtl-text" : "";
+
+    titleEl.textContent = "Saved Grounded Answer";
+    let html = '<div class="ans-query-pill" dir="auto">' + esc(item.question || "Saved Question") + '</div>';
+    html += '<p class="hint" style="margin:0 0 12px">' + esc(item.model || "AI") + ' · ' + esc(formatDate(item.savedAt)) + ' · ' + sources.length + ' source' + (sources.length === 1 ? '' : 's') + '</p>';
+    html += '<div class="ans-text' + rtlCls + '" dir="auto">' + renderMarkdown(item.answer || "", sources.length, "reader") + '</div>';
+
+    if (sources.length) {
+      html += '<h3 style="margin:20px 0 10px;font-size:15px">Cited Sources (' + sources.length + ')</h3>';
+      html += '<div class="sources-list">';
+      sources.forEach(function (src, idx) {
+        const clean = sanitizeSource(src) || {};
+        const sRtl = isRtl([clean.title, clean.answer].join(" ")) ? " rtl-text" : "";
+        html += '<article class="src-card" id="reader-src-' + (idx + 1) + '" tabindex="-1">' +
+          '<div class="src-meta" style="margin-bottom:6px"><span class="src-index">[' + (idx + 1) + ']</span><span class="meta-pill">' + esc(clean.institution || "Fatwa") + '</span></div>' +
+          '<h4 class="src-title' + sRtl + '" dir="auto" style="cursor:default">' + esc(clean.title || ("Source #" + (idx + 1))) + '</h4>' +
+          '<div class="src-a' + sRtl + '" dir="auto">' + esc(String(clean.answer || "").slice(0, 600)) + (String(clean.answer || "").length > 600 ? "…" : "") + '</div>' +
+          (clean.url ? '<div class="src-foot"><a class="src-link" href="' + esc(clean.url) + '" target="_blank" rel="noopener noreferrer">Open original ' + ICONS.open + '</a></div>' : '') +
+        '</article>';
+      });
+      html += '</div>';
+    }
+    bodyEl.innerHTML = html;
+
+    footEl.innerHTML = '<button type="button" class="btn btn-sm btn-secondary" id="reader-copy-ans">' + ICONS.copy + '<span>Copy full answer</span></button>' +
+      '<button type="button" class="btn btn-sm btn-primary" id="reader-rerun-ans">' + ICONS.sparkle + '<span>Ask again</span></button>';
+
+    const copyBtn = $("#reader-copy-ans");
+    if (copyBtn) copyBtn.addEventListener("click", async function () {
+      const ok = await copyText(formatAnswerText({ query: item.question, answer: item.answer, model: item.model, sources: sources }));
+      showToast(ok ? "Answer copied" : "Could not copy", ok ? "success" : "error");
+    });
+    const rerunBtn = $("#reader-rerun-ans");
+    if (rerunBtn) rerunBtn.addEventListener("click", function () {
+      closeReader();
+      const input = $("#q-input");
+      if (input) { input.value = item.question || ""; updateCharCount(); }
+      switchTab("ask");
+      runAsk();
+    });
+
+    backdrop.hidden = false;
+    document.body.classList.add("modal-open");
+    bodyEl.scrollTop = 0;
+    const closeBtn = $("#reader-close-btn");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeReader() {
+    stopTts();
+    const backdrop = $("#reader-backdrop");
+    if (backdrop) backdrop.hidden = true;
+    if ($("#confirm-backdrop") && $("#confirm-backdrop").hidden) {
+      document.body.classList.remove("modal-open");
+    }
+  }
+
+  /* ---------- Theme & Font Size ---------- */
   const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
 
   function effectiveTheme() {
@@ -1301,7 +2321,7 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     else root.removeAttribute("data-theme");
     const eff = effectiveTheme();
     const meta = $('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", eff === "dark" ? "#0d1110" : "#ffffff");
+    if (meta) meta.setAttribute("content", eff === "dark" ? "#0c110f" : "#f4f7f5");
     const btn = $("#theme-btn");
     if (btn) {
       const nextLabel = eff === "dark" ? "Switch to light theme" : "Switch to dark theme";
@@ -1318,15 +2338,27 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     if (persist) safeSet(THEME_KEY, state.theme);
   }
 
-  /* ---------- Tabs and scroll-aware bars ---------- */
+  function applyFontSize() {
+    const size = FONT_SIZES.indexOf(state.cfg.fontSize) >= 0 ? state.cfg.fontSize : "md";
+    document.documentElement.setAttribute("data-font-size", size);
+    $$('input[name="fontsize"]').forEach(function (radio) { radio.checked = radio.value === size; });
+  }
+
+  function setFontSize(size, persist, announce) {
+    if (FONT_SIZES.indexOf(size) < 0) size = "md";
+    state.cfg.fontSize = size;
+    applyFontSize();
+    if (persist) saveConfigToStorage(true);
+    if (announce) showToast("Text size: " + FONT_LABELS[size]);
+  }
+
+  /* ---------- Tabs & Scroll-Aware Chrome ---------- */
   const TABS = ["ask", "search", "saved", "history", "settings"];
   const desktopMedia = window.matchMedia("(min-width: 1000px)");
   let lastScrollY = 0;
   let scrollTicking = false;
 
-  function isDesktop() {
-    return desktopMedia.matches;
-  }
+  function isDesktop() { return desktopMedia.matches; }
 
   function setChromeHidden(hidden) {
     const app = $(".app");
@@ -1358,12 +2390,12 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     }
     const y = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
     const diff = y - lastScrollY;
-    if (y <= 24) {
+    if (y <= 28) {
       setChromeHidden(false);
       lastScrollY = y;
       return;
     }
-    if (Math.abs(diff) < 6) return;
+    if (Math.abs(diff) < 8) return;
     setChromeHidden(diff > 0);
     lastScrollY = y;
   }
@@ -1390,23 +2422,29 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     }
   }
 
-  /* ---------- Filters and mode ---------- */
-  function syncFilterControls() {
-    $$(".filter-select").forEach(function (select) {
+  /* ---------- Independent Ask & Search Filters + Mode ---------- */
+  function syncAskFilters() {
+    $$(".ask-filter-select").forEach(function (select) {
       const key = select.dataset.filter;
-      if (key && key in state.filters) select.value = state.filters[key] || "";
+      if (key && key in state.askFilters) select.value = state.askFilters[key] || "";
     });
-    const count = Object.keys(state.filters).filter(function (k) { return !!state.filters[k]; }).length;
-    const badge = $("#filter-count");
+    const topk = $("#ask-topk");
+    if (topk) topk.value = String(state.cfg.topK || 5);
+    const count = Object.keys(state.askFilters).filter(function (k) { return !!state.askFilters[k]; }).length;
+    const badge = $("#ask-filter-count");
     if (badge) { badge.textContent = String(count); badge.hidden = count === 0; }
-    const reset = $("#clear-filters-btn");
+    const reset = $("#clear-ask-filters-btn");
     if (reset) reset.hidden = count === 0;
   }
 
-  function setFilter(key, value) {
-    if (!(key in state.filters)) return;
-    state.filters[key] = String(value || "");
-    syncFilterControls();
+  function syncSearchFilters() {
+    $$(".search-filter-select").forEach(function (select) {
+      const key = select.dataset.filter;
+      if (key && key in state.searchFilters) select.value = state.searchFilters[key] || "";
+    });
+    const count = Object.keys(state.searchFilters).filter(function (k) { return !!state.searchFilters[k]; }).length;
+    const reset = $("#clear-search-filters-btn");
+    if (reset) reset.hidden = count === 0;
   }
 
   function currentMode() {
@@ -1414,15 +2452,18 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     return radio ? radio.value : "ask";
   }
 
-  function setMode(mode) {
-    $$('input[name="mode"]').forEach(function (radio) { radio.checked = radio.value === mode; });
+  function setMode(mode, persist) {
+    const valid = ["ask", "puter", "search"].indexOf(mode) >= 0 ? mode : "ask";
+    state.cfg.mode = valid;
+    $$('input[name="mode"]').forEach(function (radio) { radio.checked = radio.value === valid; });
     updateModeHint();
+    if (persist) saveConfigToStorage(true);
   }
 
   const MODE_HINTS = {
-    ask: "Instant grounded answer from the cloud RAG server.",
-    puter: "Free browser AI via Puter.js. No server AI key needed.",
-    search: "Return matched fatwas without AI generation."
+    ask: "Instant grounded answer from the cloud RAG server with inline citations.",
+    puter: "Free browser AI via Puter.js ($0). Uses your browser session; no server key needed.",
+    search: "Instant keyword retrieval only — returns matched fatwas without AI generation."
   };
 
   function updateModeHint() {
@@ -1433,15 +2474,15 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
   function buildSearchParams(query, filters, limit, offset) {
     const params = new URLSearchParams();
     params.set("q", query);
-    params.set("lang", filters.lang || "");
-    params.set("sect", filters.sect || "");
-    params.set("source_type", filters.source_type || "");
+    params.set("lang", (filters && filters.lang) || "");
+    params.set("sect", (filters && filters.sect) || "");
+    params.set("source_type", (filters && filters.source_type) || "");
     params.set("limit", String(limit));
     params.set("offset", String(offset));
     return params.toString();
   }
 
-  /* ---------- API ---------- */
+  /* ---------- API Layer ---------- */
   function ApiError(message, opts) {
     const options = opts || {};
     const err = new Error(message);
@@ -1452,6 +2493,19 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     return err;
   }
 
+  function extractServerError(data, status) {
+    if (data && typeof data === "object") {
+      if (typeof data.error === "string" && data.error.trim()) return data.error.trim();
+      if (typeof data.notice === "string" && data.notice.trim()) return data.notice.trim();
+      if (typeof data.detail === "string" && data.detail.trim()) return data.detail.trim();
+      if (Array.isArray(data.detail) && data.detail.length) {
+        const first = data.detail[0];
+        if (first && first.msg) return String(first.msg);
+      }
+    }
+    return "Server error (HTTP " + status + ")";
+  }
+
   async function apiFetch(path, options) {
     const opts = options || {};
     const method = opts.method || "GET";
@@ -1459,7 +2513,7 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     const externalSignal = opts.signal || null;
     const baseUrl = opts.baseUrl || state.cfg.apiUrl;
     if (!navigator.onLine) {
-      throw ApiError("You appear to be offline. Check your connection and try again.", { offline: true });
+      throw ApiError("You appear to be offline. Saved bookmarks remain available.", { offline: true });
     }
     const ctrl = new AbortController();
     let timedOut = false;
@@ -1482,15 +2536,14 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
         try { data = JSON.parse(text); } catch (e) { data = null; }
       }
       if (!res.ok) {
-        const message = (data && (data.error || data.notice)) || ("Server error (HTTP " + res.status + ")");
-        throw ApiError(String(message).slice(0, 300), { status: res.status });
+        throw ApiError(extractServerError(data, res.status).slice(0, 300), { status: res.status });
       }
       if (data === null) throw ApiError("The server returned an invalid response.");
       return data;
     } catch (err) {
       if (err && err.name === "ApiError") throw err;
       if (err && err.name === "AbortError") {
-        if (timedOut) throw ApiError("The request timed out. Please try again.", { timeout: true });
+        if (timedOut) throw ApiError("The request timed out. Try again or switch to Search only mode.", { timeout: true });
         const abortErr = new Error("Request cancelled.");
         abortErr.name = "AbortError";
         throw abortErr;
@@ -1502,7 +2555,7 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     }
   }
 
-  /* ---------- Puter browser AI ---------- */
+  /* ---------- Puter Browser AI ---------- */
   function loadPuter() {
     if (window.puter && window.puter.ai) {
       try { window.puter.quiet = true; } catch (e) {}
@@ -1531,12 +2584,37 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     return window.__puterLoad;
   }
 
-  function withTimeout(promise, ms, message) {
-    let timer;
-    const timeout = new Promise(function (_, reject) {
-      timer = setTimeout(function () { reject(new Error(message || "Request timed out.")); }, ms);
+  function withAbortAndTimeout(promise, ms, signal, timeoutMsg) {
+    return new Promise(function (resolve, reject) {
+      if (signal && signal.aborted) {
+        const ae = new Error("Request cancelled."); ae.name = "AbortError";
+        reject(ae);
+        return;
+      }
+      let settled = false;
+      const timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        reject(new Error(timeoutMsg || "Request timed out."));
+      }, ms);
+      function onAbort() {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        const ae = new Error("Request cancelled."); ae.name = "AbortError";
+        reject(ae);
+      }
+      function cleanup() {
+        clearTimeout(timer);
+        if (signal) signal.removeEventListener("abort", onAbort);
+      }
+      if (signal) signal.addEventListener("abort", onAbort, { once: true });
+      promise.then(
+        function (val) { if (!settled) { settled = true; cleanup(); resolve(val); } },
+        function (err) { if (!settled) { settled = true; cleanup(); reject(err); } }
+      );
     });
-    return Promise.race([promise, timeout]).finally(function () { clearTimeout(timer); });
   }
 
   function puterText(resp) {
@@ -1568,7 +2646,7 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       "7. End with a brief reminder to consult a qualified local scholar for personal or complex situations."
     ].join("\n");
     const blocks = (sources || []).map(function (src, idx) {
-      return "[" + (idx + 1) + "] Institution: " + (src.institution || "") + " | Sect: " + (src.sect || "") + " | Fiqh: " + (src.fiqh || "") +
+      return "[" + (idx + 1) + "] Institution: " + (src.institution || "") + " | Sect: " + (src.sect || "") + " | Fiqh: " + (src.fiqh || "") + " | Lang: " + (src.language || "") +
         "\nTitle: " + (src.title || "") +
         "\nQuestion: " + String(src.question || "").slice(0, 500) +
         "\nAnswer: " + String(src.answer || "").slice(0, 1800);
@@ -1579,19 +2657,23 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     };
   }
 
-  async function askWithPuter(question, sources, lang) {
-    const puter = await withTimeout(loadPuter(), 20000, "Could not load Puter.js in time.");
+  async function askWithPuter(question, sources, lang, signal) {
+    const puter = await withAbortAndTimeout(loadPuter(), 20000, signal, "Could not load Puter.js in time.");
     const prompt = buildClientRagPrompt(question, sources, lang);
-    const resp = await withTimeout(puter.ai.chat(
-      [{ role: "system", content: prompt.systemPrompt }, { role: "user", content: prompt.userPrompt }],
-      { temperature: 0.2, max_tokens: 1200, normalize: true }
-    ), 60000, "Puter AI took too long to respond.");
+    const opts = { temperature: 0.2, max_tokens: 1200, normalize: true };
+    if (state.cfg.puterModel) opts.model = state.cfg.puterModel;
+    const resp = await withAbortAndTimeout(
+      puter.ai.chat([{ role: "system", content: prompt.systemPrompt }, { role: "user", content: prompt.userPrompt }], opts),
+      60000,
+      signal,
+      "Puter AI took too long to respond."
+    );
     const text = puterText(resp).trim();
     if (!text) throw new Error("Puter returned an empty response.");
     return text;
   }
 
-  /* ---------- Health ---------- */
+  /* ---------- Health & Corpus Stats ---------- */
   function renderServerStatus() {
     const dot = $("#conn-dot");
     const text = $("#conn-text");
@@ -1599,7 +2681,10 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     const detail = $("#conn-detail");
     const s = state.server;
     const endpoint = s.testedUrl || state.cfg.apiUrl;
-    if (dot) dot.className = "dot" + (s.status === "ok" ? " ok" : (s.status === "error" ? " err" : ""));
+    if (dot) {
+      dot.className = "dot" + (s.status === "ok" ? " ok" : (s.status === "error" ? " err" : " pulse"));
+    }
+    const checkedSuffix = s.checkedAt ? (" (checked " + relativeTime(s.checkedAt) + ")") : "";
     if (s.status === "checking") {
       if (text) text.textContent = "Checking server…";
       if (pill) { pill.setAttribute("aria-label", "Server status: checking"); pill.title = "Checking server…"; }
@@ -1607,22 +2692,22 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     } else if (s.status === "ok") {
       const total = Number(s.total || 0).toLocaleString();
       const aiText = s.ai ? "AI ready" : "Search only";
-      if (text) text.textContent = total + " records · " + aiText;
+      if (text) text.textContent = total + " · " + aiText;
       if (pill) {
         const label = "Server online. " + total + " records indexed. " + (s.ai ? "AI is ready." : "AI key is not configured on the server.");
         pill.setAttribute("aria-label", label);
         pill.title = label;
       }
-      if (detail) detail.textContent = "Connected to " + endpoint + ". " + total + " records indexed. AI " + (s.ai ? "is ready." : "is not configured on the server.");
+      if (detail) detail.textContent = "Connected to " + endpoint + " · " + total + " records indexed · AI " + (s.ai ? "ready" : "not configured") + checkedSuffix + ".";
     } else if (s.status === "error") {
       const offline = !navigator.onLine;
-      if (text) text.textContent = offline ? "You are offline" : "Server unreachable";
+      if (text) text.textContent = offline ? "Offline" : "Unreachable";
       if (pill) {
         const label = offline ? "You are offline. Open settings." : "Server unreachable. Open settings to check the API URL.";
         pill.setAttribute("aria-label", label);
         pill.title = label;
       }
-      if (detail) detail.textContent = "Could not reach " + endpoint + (s.message ? " — " + s.message : ".");
+      if (detail) detail.textContent = "Could not reach " + endpoint + (s.message ? " — " + s.message : "") + checkedSuffix + ".";
     }
   }
 
@@ -1644,6 +2729,7 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
         testedUrl: base
       };
       renderServerStatus();
+      if (options.toast) showToast("Connected to the search server.", "success");
       return true;
     } catch (err) {
       if (seq !== state.healthSeq) return false;
@@ -1656,11 +2742,49 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
         testedUrl: base
       };
       renderServerStatus();
+      if (options.toast) showToast("Could not reach the server.", "error");
       return false;
     }
   }
 
-  /* ---------- HTML builders ---------- */
+  async function loadCorpusStats() {
+    const card = $("#stats-card");
+    const body = $("#stats-body");
+    const btn = $("#load-stats-btn");
+    if (!card || !body) return;
+    card.hidden = false;
+    body.innerHTML = loaderHtml("Loading live corpus statistics…");
+    if (btn) btn.disabled = true;
+    try {
+      const data = await apiFetch("/stats", { timeout: 12000 });
+      state.stats = data;
+      const total = Number(data.total_records || state.server.total || 0);
+      const qa = Number(data.qa_records || 0);
+      const books = Number(data.book_chunks || 0);
+      let html = '<div class="kpi-grid">' +
+        '<div class="kpi-box"><span class="kpi-val">' + esc(total.toLocaleString()) + '</span><span class="kpi-lbl">Indexed Records</span></div>' +
+        '<div class="kpi-box"><span class="kpi-val">' + esc((qa || total).toLocaleString()) + '</span><span class="kpi-lbl">Q&amp;A Fatwas</span></div>' +
+        '<div class="kpi-box"><span class="kpi-val">' + esc(books.toLocaleString()) + '</span><span class="kpi-lbl">Book Chunks</span></div>' +
+      '</div>';
+
+      const langs = data.languages && typeof data.languages === "object" ? Object.entries(data.languages).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6) : [];
+      if (langs.length && total > 0) {
+        html += '<p class="field-label" style="margin:6px 0 8px">Top Languages</p><div class="bar-list">';
+        langs.forEach(function (pair) {
+          const pct = Math.max(2, Math.round((Number(pair[1]) / total) * 100));
+          html += '<div class="bar-row"><div class="bar-head"><span>' + esc(LANG_NAMES[pair[0]] || String(pair[0]).toUpperCase()) + '</span><span>' + esc(Number(pair[1]).toLocaleString()) + ' (' + pct + '%)</span></div><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div></div>';
+        });
+        html += '</div>';
+      }
+      body.innerHTML = html;
+    } catch (err) {
+      body.innerHTML = '<div class="notice error"><div><strong>Stats unavailable.</strong><p>' + esc((err && err.message) || "Could not load /stats.") + '</p></div></div>';
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  /* ---------- HTML Builders ---------- */
   function skeletonHtml(count) {
     let html = '<div class="sk-card" aria-hidden="true"><div class="sk-line w40"></div><div class="sk-line"></div><div class="sk-line w80"></div><div class="sk-line w60"></div></div>';
     for (let i = 0; i < (count || 2); i++) {
@@ -1677,22 +2801,38 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       '</div>';
   }
 
-  function emptyHtml(title, text, actionHtml) {
-    return '<div class="empty"><h2>' + esc(title) + '</h2><p>' + esc(text) + '</p>' + (actionHtml || '') + '</div>';
+  function emptyHtml(title, text, actionHtml, iconKey) {
+    return '<div class="empty">' +
+      '<div class="empty-icon" aria-hidden="true">' + (ICONS[iconKey || "book"] || ICONS.book) + '</div>' +
+      '<h2>' + esc(title) + '</h2><p>' + esc(text) + '</p>' + (actionHtml || '') +
+    '</div>';
   }
 
-  function errorHtml(message, retryAttr) {
-    return '<div class="notice error" role="alert"><div><strong>Something went wrong.</strong><p>' + esc(message || "Request failed.") + '</p></div>' +
-      (retryAttr ? '<div class="notice-actions"><button type="button" class="btn btn-sm btn-primary" ' + retryAttr + '>' + ICONS.retry + '<span>Try again</span></button></div>' : '') +
-      '</div>';
+  function errorHtml(message, retryAttr, kind) {
+    let heading = "Something went wrong.";
+    let extraBtn = "";
+    if (kind === "offline") {
+      heading = "You are offline.";
+      extraBtn = '<button type="button" class="btn btn-sm btn-secondary" data-goto-tab="saved">Open Saved</button>';
+    } else if (kind === "timeout") {
+      heading = "Request timed out.";
+    }
+    return '<div class="notice error" role="alert"><div><strong>' + esc(heading) + '</strong><p>' + esc(message || "Request failed.") + '</p></div>' +
+      '<div class="notice-actions">' +
+        (retryAttr ? '<button type="button" class="btn btn-sm btn-primary" ' + retryAttr + '>' + ICONS.retry + '<span>Try again</span></button>' : '') +
+        extraBtn +
+      '</div></div>';
   }
 
-  function linkCitations(escapedText, maxSources) {
-    return String(escapedText || "").replace(/\[(\d{1,2})\]/g, function (match, digits) {
-      const n = Number(digits);
-      if (!isFinite(n) || n < 1 || n > maxSources) return match;
-      return '<button type="button" class="cite-ref" data-cite="' + n + '" aria-label="Jump to source ' + n + '">[' + n + ']</button>';
+  function renderSessionStrip() {
+    if (state.ask.session.length < 2) return "";
+    let html = '<div class="session-strip" role="list" aria-label="Session answers">';
+    state.ask.session.forEach(function (entry, idx) {
+      const active = idx === state.ask.activeSessionIdx;
+      html += '<button type="button" class="session-pill' + (active ? ' is-active' : '') + '" data-session-idx="' + idx + '" title="' + esc(entry.query) + '"><span>' + esc(entry.query) + '</span></button>';
     });
+    html += '</div>';
+    return html;
   }
 
   function renderAnswerCard(result) {
@@ -1701,8 +2841,9 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     const key = answerKey(result);
     const saved = isSaved(key);
     const rtlCls = isRtl(answer) ? " rtl-text" : "";
-    const htmlAnswer = linkCitations(esc(answer), sources.length);
+    const htmlAnswer = renderMarkdown(answer, sources.length, "ask");
     const modelLabel = result.model || "AI";
+    const ttsLabel = state.ttsSpeaking ? "Stop audio" : "Listen";
     return '<article class="ans-box">' +
       '<div class="ans-head">' +
         '<span class="badge">' + ICONS.sparkle + ' Grounded RAG Answer</span>' +
@@ -1712,54 +2853,67 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       '<div class="ans-actions">' +
         '<button type="button" class="btn btn-sm btn-secondary" data-copy-answer="ask">' + ICONS.copy + '<span>Copy</span></button>' +
         '<button type="button" class="btn btn-sm btn-secondary" data-share-answer="ask">' + ICONS.share + '<span>Share</span></button>' +
+        '<button type="button" class="btn btn-sm btn-secondary" data-link-answer="ask">' + ICONS.link + '<span>Copy link</span></button>' +
+        '<button type="button" class="btn btn-sm btn-secondary' + (state.ttsSpeaking ? ' is-saved' : '') + '" data-tts-answer="ask">' + ICONS.volume + '<span>' + ttsLabel + '</span></button>' +
         '<button type="button" class="btn btn-sm btn-secondary' + (saved ? ' is-saved' : '') + '" data-save-answer="ask" data-save-style="label" aria-pressed="' + saved + '">' + ICONS.bookmark + '<span>' + (saved ? 'Saved' : 'Save') + '</span></button>' +
+        '<button type="button" class="btn btn-sm btn-tonal" data-retry-ask>' + ICONS.retry + '<span>Regenerate</span></button>' +
       '</div>' +
       '</article>';
   }
 
-  function renderSourceCard(source, idx, scope) {
+  function renderSourceCard(source, idx, scope, highlightQuery) {
     const clean = sanitizeSource(source) || {};
     const key = sourceKey(clean);
     const saved = isSaved(key);
     const rtlCls = isRtl([clean.title, clean.question, clean.answer].join(" ")) ? " rtl-text" : "";
-    const metaParts = [clean.institution, clean.sect, clean.fiqh, clean.language ? clean.language.toUpperCase() : "", clean.mufti ? "Mufti: " + clean.mufti : ""].filter(Boolean);
-    const meta = metaParts.map(esc).join(" · ");
+    const pills = [
+      clean.institution,
+      clean.sect,
+      clean.fiqh && clean.fiqh !== "none" ? clean.fiqh : "",
+      clean.language ? clean.language.toUpperCase() : "",
+      clean.mufti ? "Mufti: " + clean.mufti : ""
+    ].filter(Boolean);
     const qText = clean.question || "";
+    const qSlice = qText.length > 500 ? qText.slice(0, 500) + "…" : qText;
     const qHtml = qText
-      ? '<div class="src-q' + rtlCls + '" dir="auto"><span class="src-q-label">Question:</span> ' + esc(qText.length > 700 ? qText.slice(0, 700) + "…" : qText) + '</div>'
+      ? '<div class="src-q' + rtlCls + '" dir="auto"><span class="src-q-label">Question:</span> ' + highlightEscaped(qSlice, highlightQuery) + '</div>'
       : '';
     const answerText = clean.answer || "No answer text is available for this record.";
-    const longText = answerText.length > 520;
-    const cardId = scope + '-src-' + (idx + 1);
+    const longText = answerText.length > 420;
+    const cardId = scope + "-src-" + (idx + 1);
     const url = clean.url;
     return '<article class="src-card" id="' + esc(cardId) + '" tabindex="-1">' +
       '<div class="src-head">' +
-        '<div class="src-meta"><span class="src-index">[' + (idx + 1) + ']</span><span>' + (meta || 'Islamic fatwa') + '</span></div>' +
+        '<div class="src-meta"><span class="src-index">[' + (idx + 1) + ']</span>' +
+          (pills.length ? pills.map(function (p) { return '<span class="meta-pill">' + esc(p) + '</span>'; }).join("") : '<span class="meta-pill">Islamic fatwa</span>') +
+        '</div>' +
         '<div class="src-actions">' +
+          '<button type="button" class="icon-btn" data-open-reader="' + idx + '" data-scope="' + esc(scope) + '" aria-label="Open full reader" title="Open full reader">' + ICONS.expand + '</button>' +
           '<button type="button" class="icon-btn' + (saved ? ' is-saved' : '') + '" data-save-source="' + idx + '" data-scope="' + esc(scope) + '" data-save-style="icon" aria-pressed="' + saved + '" aria-label="' + (saved ? 'Remove from saved' : 'Save fatwa') + '">' + ICONS.bookmark + '</button>' +
         '</div>' +
       '</div>' +
-      '<h3 class="src-title' + rtlCls + '" dir="auto">' + esc(clean.title || ("Fatwa #" + (idx + 1))) + '</h3>' +
+      '<h3 class="src-title' + rtlCls + '" dir="auto" data-open-reader="' + idx + '" data-scope="' + esc(scope) + '">' + highlightEscaped(clean.title || ("Fatwa #" + (idx + 1)), highlightQuery) + '</h3>' +
       qHtml +
-      '<div class="src-a' + rtlCls + (longText ? ' clamped' : '') + '" dir="auto">' + esc(answerText) + '</div>' +
+      '<div class="src-a' + rtlCls + (longText ? ' clamped' : '') + '" dir="auto">' + highlightEscaped(answerText, highlightQuery) + '</div>' +
       '<div class="src-foot">' +
-        (longText ? '<button type="button" class="link-btn" data-toggle-src="' + idx + '" data-scope="' + esc(scope) + '" aria-expanded="false">Read full fatwa</button>' : '') +
-        (url ? '<a class="src-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">Open original fatwa ' + ICONS.open + '</a>' : '') +
+        (longText ? '<button type="button" class="link-btn" data-toggle-src="' + idx + '" data-scope="' + esc(scope) + '" aria-expanded="false">Expand inline</button>' : '') +
+        '<button type="button" class="link-btn" data-open-reader="' + idx + '" data-scope="' + esc(scope) + '">Reader view</button>' +
+        (url ? '<a class="src-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">Original ' + ICONS.open + '</a>' : '') +
       '</div>' +
       '</article>';
   }
 
-  function renderSourcesList(sources, scope) {
+  function renderSourcesList(sources, scope, highlightQuery) {
     if (!sources || !sources.length) return "";
     let html = '<section class="sources" aria-label="Matched fatwa sources">';
     html += '<div class="sources-head"><h2 class="sources-title">Matched sources <span class="badge-count">' + sources.length + '</span></h2></div>';
     html += '<div class="sources-list">';
-    sources.forEach(function (source, idx) { html += renderSourceCard(source, idx, scope); });
+    sources.forEach(function (source, idx) { html += renderSourceCard(source, idx, scope, highlightQuery); });
     html += '</div></section>';
     return html;
   }
 
-  /* ---------- Ask output ---------- */
+  /* ---------- Ask Output ---------- */
   function updateAskButton() {
     const btn = $("#submit-btn");
     if (!btn) return;
@@ -1776,7 +2930,7 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     if (!out) return;
     const a = state.ask;
     if (a.status === "idle") {
-      out.innerHTML = '<div class="empty ask-idle"><h2>Answers appear here</h2><p>Ask a question above or pick an example. Results and sources will appear here.</p></div>';
+      out.innerHTML = renderSessionStrip() + emptyHtml("Grounded answers appear here", "Ask a question above or tap an example chip. Every AI answer cites its exact Sunni fatwa sources.", "", "chat");
       return;
     }
     if (a.status === "loading") {
@@ -1784,28 +2938,40 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       return;
     }
     if (a.status === "error") {
-      out.innerHTML = errorHtml(a.error, a.last ? "data-retry-ask" : "");
+      out.innerHTML = renderSessionStrip() + errorHtml(a.error, a.last ? "data-retry-ask" : "", a.errorKind);
       return;
     }
     const result = a.result;
     if (!result) { out.innerHTML = ""; return; }
-    let html = "";
-    if (result.notice) html += '<div class="notice" role="status">' + esc(result.notice) + '</div>';
+    let html = renderSessionStrip();
+    if (result.notice) html += '<div class="notice" role="status"><div>' + esc(result.notice) + '</div></div>';
     if (result.kind === "answer" && result.answer) {
       html += renderAnswerCard(result);
     } else if (result.kind === "search") {
       const count = (result.sources || []).length;
-      if (count) html += '<div class="result-meta"><span class="dot ok" aria-hidden="true"></span><span>Showing ' + count + ' matched record' + (count === 1 ? '' : 's') + '</span></div>';
+      if (count) {
+        html += '<div class="result-bar"><div class="result-meta"><span class="dot ok" aria-hidden="true"></span><span>Showing ' + count + ' matched record' + (count === 1 ? '' : 's') + '</span></div></div>';
+      }
     }
     if (result.sources && result.sources.length) {
-      html += renderSourcesList(result.sources, "ask");
+      html += renderSourcesList(result.sources, "ask", result.query);
     } else if (!result.notice) {
-      html += emptyHtml("No matching fatwas found", "Try shorter keywords, check the language or school filter, or reset the filters to All.");
+      html += emptyHtml("No matching fatwas found", "Try shorter keywords, remove stopwords, or reset the language and school filters to All.");
     }
     out.innerHTML = html;
   }
 
-  /* ---------- Search output ---------- */
+  /* ---------- Search Output ---------- */
+  function getSortedSearchResults() {
+    const list = (state.search.results || []).slice();
+    if (state.search.sortBy === "longest") {
+      list.sort(function (a, b) { return String(b.answer || "").length - String(a.answer || "").length; });
+    } else if (state.search.sortBy === "title") {
+      list.sort(function (a, b) { return String(a.title || "").localeCompare(String(b.title || "")); });
+    }
+    return list;
+  }
+
   function updateSearchButton() {
     const btn = $("#search-btn");
     if (!btn) return;
@@ -1820,24 +2986,35 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     if (!out) return;
     const s = state.search;
     if (s.status === "idle") {
-      out.innerHTML = emptyHtml("Start searching", "Enter keywords in English, Urdu, or Arabic. Use filters to narrow by language, school, or source type.");
+      out.innerHTML = emptyHtml("Search the full corpus", "Enter keywords in English, Urdu, or Arabic. Use filters to narrow by language, school, or source type.", "", "book");
       return;
     }
     if (s.status === "loading") {
-      out.innerHTML = loaderHtml("Searching the corpus…", "", "data-cancel-search") + skeletonHtml(3);
+      out.innerHTML = loaderHtml("Searching the corpus…", "Querying FTS5 index across all institutions…", "data-cancel-search") + skeletonHtml(3);
       return;
     }
     if (s.status === "error") {
-      out.innerHTML = errorHtml(s.error, s.last ? "data-retry-search" : "");
+      out.innerHTML = errorHtml(s.error, s.last ? "data-retry-search" : "", s.errorKind);
       return;
     }
-    const results = s.results || [];
+    const results = getSortedSearchResults();
     if (!results.length) {
       out.innerHTML = emptyHtml("No matching fatwas found", "Try shorter keywords, check the spelling, or reset the filters to All.");
       return;
     }
-    let html = '<div class="result-meta"><span class="dot ok" aria-hidden="true"></span><span>Showing ' + results.length + ' result' + (results.length === 1 ? '' : 's') + ' for “' + esc(s.query) + '”</span></div>';
-    html += renderSourcesList(results, "search");
+    let html = '<div class="result-bar">' +
+      '<div class="result-meta"><span class="dot ok" aria-hidden="true"></span><span>' + results.length + ' result' + (results.length === 1 ? '' : 's') + ' for “' + esc(s.query) + '”</span></div>' +
+      '<div class="result-controls">' +
+        '<label class="sr-only" for="search-sort">Sort results</label>' +
+        '<select id="search-sort" aria-label="Sort results">' +
+          '<option value="relevance"' + (s.sortBy === "relevance" ? " selected" : "") + '>Sort: Relevance</option>' +
+          '<option value="longest"' + (s.sortBy === "longest" ? " selected" : "") + '>Sort: Most detailed</option>' +
+          '<option value="title"' + (s.sortBy === "title" ? " selected" : "") + '>Sort: Title A–Z</option>' +
+        '</select>' +
+        '<button type="button" class="btn btn-sm btn-tonal" data-ask-from-search>' + ICONS.sparkle + '<span>Ask AI</span></button>' +
+      '</div>' +
+    '</div>';
+    html += renderSourcesList(results, "search", s.query);
     if (s.hasMore) {
       html += '<div class="load-more-wrap"><button type="button" class="btn btn-secondary btn-block" data-load-more' + (s.loadingMore ? ' disabled' : '') + '>' +
         (s.loadingMore ? '<span class="spinner spinner-sm" aria-hidden="true"></span><span>Loading…</span>' : '<span>Load more results</span>') + '</button></div>';
@@ -1845,9 +3022,17 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       html += '<p class="hint center">End of results.</p>';
     }
     out.innerHTML = html;
+
+    const sortSel = $("#search-sort");
+    if (sortSel) {
+      sortSel.addEventListener("change", function () {
+        state.search.sortBy = sortSel.value;
+        renderSearchOutput();
+      });
+    }
   }
 
-  /* ---------- Saved and history ---------- */
+  /* ---------- Saved & History ---------- */
   function updateTabBadge() {
     const badge = $("#saved-badge");
     if (!badge) return;
@@ -1902,7 +3087,7 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       state.saved.unshift({ key: key, type: "source", savedAt: Date.now(), source: clean });
       if (state.saved.length > MAX_SAVED) state.saved.length = MAX_SAVED;
       saved = true;
-      showToast("Saved to bookmarks");
+      showToast("Saved to bookmarks", "success");
     }
     if (!writeJSON(SAVED_KEY, state.saved)) showToast("Could not write to browser storage.", "error");
     updateTabBadge();
@@ -1933,7 +3118,7 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       });
       if (state.saved.length > MAX_SAVED) state.saved.length = MAX_SAVED;
       saved = true;
-      showToast("Answer saved");
+      showToast("Answer saved", "success");
     }
     if (!writeJSON(SAVED_KEY, state.saved)) showToast("Could not write to browser storage.", "error");
     updateTabBadge();
@@ -1947,26 +3132,42 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     if (!out) return;
     updateTabBadge();
     if (!state.saved.length) {
-      out.innerHTML = emptyHtml("No saved items yet", "Tap the bookmark icon on any fatwa or answer to keep it here.", '<button type="button" class="btn btn-sm btn-primary" data-goto-tab="ask">Ask a question</button>');
+      out.innerHTML = emptyHtml("No saved items yet", "Tap the bookmark icon on any fatwa or grounded answer to keep it here for offline reading.", '<button type="button" class="btn btn-sm btn-primary" data-goto-tab="ask">Ask a question</button>', "bookmark");
+      return;
+    }
+    const q = state.savedFilter.text.trim().toLowerCase();
+    const type = state.savedFilter.type;
+    const filtered = state.saved.filter(function (item) {
+      if (type !== "all" && item.type !== type) return false;
+      if (!q) return true;
+      if (item.type === "source") {
+        const s = item.source || {};
+        return [s.title, s.question, s.answer, s.institution, s.sect].join(" ").toLowerCase().indexOf(q) >= 0;
+      }
+      return [item.question, item.answer, item.model].join(" ").toLowerCase().indexOf(q) >= 0;
+    });
+    if (!filtered.length) {
+      out.innerHTML = emptyHtml("No matching bookmarks", "Try a different filter or clear the search box above.");
       return;
     }
     let html = '<div class="list">';
-    state.saved.forEach(function (item) {
+    filtered.forEach(function (item) {
       if (item.type === "source") {
         const s = item.source || {};
         const rtlCls = isRtl([s.title, s.question, s.answer].join(" ")) ? " rtl-text" : "";
-        const meta = [s.institution, s.sect, s.fiqh, s.language ? String(s.language).toUpperCase() : ""].filter(Boolean).join(" · ");
+        const meta = [s.institution, s.sect, s.fiqh && s.fiqh !== "none" ? s.fiqh : "", s.language ? String(s.language).toUpperCase() : ""].filter(Boolean).join(" · ");
         const answer = String(s.answer || "");
-        const snippet = answer.slice(0, 320);
+        const snippet = answer.slice(0, 260);
         const url = safeUrl(s.url);
         html += '<article class="list-item">' +
           '<div class="list-main">' +
             '<h2 class="list-title' + rtlCls + '" dir="auto">' + esc(s.title || "Fatwa") + '</h2>' +
             '<p class="list-sub">' + esc(meta || "Saved fatwa") + ' · ' + esc(formatDate(item.savedAt)) + '</p>' +
-            (snippet ? '<p class="list-content' + rtlCls + '" dir="auto">' + esc(snippet) + (answer.length > 320 ? '…' : '') + '</p>' : '') +
+            (snippet ? '<p class="list-content' + rtlCls + '" dir="auto">' + esc(snippet) + (answer.length > 260 ? '…' : '') + '</p>' : '') +
             '<div class="item-actions">' +
-              (url ? '<a class="btn btn-sm btn-secondary" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + ICONS.open + '<span>Open</span></a>' : '') +
+              '<button type="button" class="btn btn-sm btn-tonal" data-open-saved="' + esc(item.key) + '">' + ICONS.expand + '<span>Read full</span></button>' +
               '<button type="button" class="btn btn-sm btn-secondary" data-copy-saved-source="' + esc(item.key) + '">' + ICONS.copy + '<span>Copy</span></button>' +
+              (url ? '<a class="btn btn-sm btn-secondary" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + ICONS.open + '<span>Original</span></a>' : '') +
             '</div>' +
           '</div>' +
           '<button type="button" class="icon-btn" data-remove-saved="' + esc(item.key) + '" aria-label="Remove saved fatwa">' + ICONS.trash + '</button>' +
@@ -1976,11 +3177,12 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
         const rtlCls = isRtl(answer) ? " rtl-text" : "";
         html += '<article class="list-item">' +
           '<div class="list-main">' +
-            '<h2 class="list-title">' + esc(item.question || "Saved answer") + '</h2>' +
+            '<h2 class="list-title" dir="auto">' + esc(item.question || "Saved answer") + '</h2>' +
             '<p class="list-sub">Grounded answer · ' + esc(item.model || "AI") + ' · ' + esc(formatDate(item.savedAt)) + '</p>' +
-            '<p class="list-content' + rtlCls + '" dir="auto">' + esc(answer.slice(0, 420)) + (answer.length > 420 ? '…' : '') + '</p>' +
+            '<p class="list-content' + rtlCls + '" dir="auto">' + esc(answer.slice(0, 320)) + (answer.length > 320 ? '…' : '') + '</p>' +
             '<div class="item-actions">' +
-              '<button type="button" class="btn btn-sm btn-secondary" data-copy-saved-answer="' + esc(item.key) + '">' + ICONS.copy + '<span>Copy full answer</span></button>' +
+              '<button type="button" class="btn btn-sm btn-tonal" data-open-saved="' + esc(item.key) + '">' + ICONS.expand + '<span>Read full</span></button>' +
+              '<button type="button" class="btn btn-sm btn-secondary" data-copy-saved-answer="' + esc(item.key) + '">' + ICONS.copy + '<span>Copy</span></button>' +
             '</div>' +
           '</div>' +
           '<button type="button" class="icon-btn" data-remove-saved="' + esc(item.key) + '" aria-label="Remove saved answer">' + ICONS.trash + '</button>' +
@@ -1999,6 +3201,7 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       mode: entry.mode || "ask",
       filters: { lang: filters.lang || "", sect: filters.sect || "", source_type: filters.source_type || "" },
       tab: entry.tab || "ask",
+      count: typeof entry.count === "number" ? entry.count : null,
       ts: Date.now()
     };
     const sameSignature = function (h) {
@@ -2014,16 +3217,28 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     const out = $("#history-output");
     if (!out) return;
     if (!state.history.length) {
-      out.innerHTML = emptyHtml("No history yet", "Your recent questions and searches will appear here.", '<button type="button" class="btn btn-sm btn-primary" data-goto-tab="ask">Ask a question</button>');
+      out.innerHTML = emptyHtml("No history yet", "Your successful questions and searches will appear here for 1-tap replay.", '<button type="button" class="btn btn-sm btn-primary" data-goto-tab="ask">Ask a question</button>', "retry");
+      return;
+    }
+    const q = state.historyFilter.text.trim().toLowerCase();
+    const type = state.historyFilter.type;
+    const filtered = state.history.filter(function (item) {
+      if (type !== "all" && item.tab !== type) return false;
+      if (!q) return true;
+      return item.query.toLowerCase().indexOf(q) >= 0;
+    });
+    if (!filtered.length) {
+      out.innerHTML = emptyHtml("No matching history", "Try a different filter or clear the search box above.");
       return;
     }
     let html = '<div class="list">';
-    state.history.forEach(function (item) {
+    filtered.forEach(function (item) {
       const label = item.tab === "search" ? "Search" : modeLabel(item.mode);
+      const countText = typeof item.count === "number" ? (" · " + item.count + " source" + (item.count === 1 ? "" : "s")) : "";
       html += '<div class="list-item">' +
         '<button type="button" class="list-main list-run" data-rerun-history="' + esc(item.id) + '">' +
           '<span class="list-title" dir="auto">' + esc(item.query) + '</span>' +
-          '<span class="list-sub">' + esc(label) + ' · ' + esc(filtersSummary(item.filters)) + ' · ' + esc(relativeTime(item.ts)) + '</span>' +
+          '<span class="list-sub">' + esc(label) + ' · ' + esc(filtersSummary(item.filters)) + esc(countText) + ' · ' + esc(relativeTime(item.ts)) + '</span>' +
         '</button>' +
         '<button type="button" class="icon-btn" data-remove-history="' + esc(item.id) + '" aria-label="Remove from history">' + ICONS.trash + '</button>' +
       '</div>';
@@ -2035,19 +3250,22 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
   function rerunHistory(id) {
     const item = state.history.find(function (h) { return h.id === id; });
     if (!item) return;
-    state.filters = {
+    const nextFilters = {
       lang: (item.filters && item.filters.lang) || "",
       sect: (item.filters && item.filters.sect) || "",
       source_type: (item.filters && item.filters.source_type) || ""
     };
-    syncFilterControls();
     if (item.tab === "search") {
+      state.searchFilters = nextFilters;
+      syncSearchFilters();
       const input = $("#search-input");
       if (input) input.value = item.query;
       switchTab("search");
       runSearch();
     } else {
-      setMode(item.mode || "ask");
+      state.askFilters = nextFilters;
+      syncAskFilters();
+      setMode(item.mode || "ask", true);
       const input = $("#q-input");
       if (input) { input.value = item.query; updateCharCount(); }
       clearFieldError();
@@ -2056,7 +3274,84 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     }
   }
 
-  /* ---------- Formatting helpers for copy/share ---------- */
+  /* ---------- Backup Export / Import ---------- */
+  function downloadJsonFile(filename, dataObj) {
+    try {
+      const blob = new Blob([JSON.stringify(dataObj, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function exportBackup(savedOnly) {
+    const payload = {
+      app: "Fatwa AI",
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      saved: state.saved,
+      history: savedOnly ? undefined : state.history
+    };
+    const stamp = new Date().toISOString().slice(0, 10);
+    const name = savedOnly ? ("fatwa-ai-saved-" + stamp + ".json") : ("fatwa-ai-backup-" + stamp + ".json");
+    const ok = downloadJsonFile(name, payload);
+    showToast(ok ? "Backup exported (" + name + ")" : "Could not export backup.", ok ? "success" : "error");
+  }
+
+  function importBackupFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function () {
+      try {
+        const parsed = JSON.parse(String(reader.result || ""));
+        if (!parsed || typeof parsed !== "object") throw new Error("Invalid backup format.");
+        let addedSaved = 0;
+        let addedHistory = 0;
+        if (Array.isArray(parsed.saved)) {
+          const existingKeys = new Set(state.saved.map(function (it) { return it.key; }));
+          parsed.saved.forEach(function (it) {
+            if (it && it.key && (it.type === "source" || it.type === "answer") && !existingKeys.has(it.key)) {
+              if (it.type === "source") it.source = sanitizeSource(it.source) || {};
+              state.saved.push(it);
+              existingKeys.add(it.key);
+              addedSaved++;
+            }
+          });
+          state.saved = state.saved.slice(0, MAX_SAVED);
+          writeJSON(SAVED_KEY, state.saved);
+          updateTabBadge();
+        }
+        if (Array.isArray(parsed.history)) {
+          const existingIds = new Set(state.history.map(function (it) { return it.id; }));
+          parsed.history.forEach(function (it) {
+            if (it && it.id && typeof it.query === "string" && !existingIds.has(it.id)) {
+              state.history.push(it);
+              existingIds.add(it.id);
+              addedHistory++;
+            }
+          });
+          state.history = state.history.slice(0, MAX_HISTORY);
+          writeJSON(HISTORY_KEY, state.history);
+        }
+        renderSaved();
+        renderHistory();
+        showToast("Imported " + addedSaved + " saved & " + addedHistory + " history items.", "success");
+      } catch (e) {
+        showToast("Invalid backup JSON file.", "error");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  /* ---------- Formatting for Copy / Share ---------- */
   function formatAnswerText(result) {
     const lines = [];
     if (result.query) lines.push("Question: " + result.query);
@@ -2077,15 +3372,16 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
   function formatSourceText(source) {
     const s = source || {};
     const lines = [];
+    if (s.title) lines.push(s.title);
     if (s.question) lines.push("Question: " + s.question);
     if (s.answer) lines.push("Answer: " + s.answer);
-    const meta = [s.institution, s.sect, s.fiqh].filter(Boolean).join(" · ");
+    const meta = [s.institution, s.sect, s.fiqh && s.fiqh !== "none" ? s.fiqh : ""].filter(Boolean).join(" · ");
     if (meta) lines.push(meta);
     if (safeUrl(s.url)) lines.push(safeUrl(s.url));
     return lines.join("\n\n");
   }
 
-  /* ---------- Run Ask ---------- */
+  /* ---------- Validation & Cancellation ---------- */
   function setFieldError(message) {
     const input = $("#q-input");
     const error = $("#q-error");
@@ -2128,10 +3424,11 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     if (state.ask.ctrl) {
       try { state.ask.ctrl.abort(); } catch (e) {}
     }
-    state.ask.status = "idle";
+    state.ask.status = state.ask.result ? "done" : "idle";
     state.ask.ctrl = null;
     updateAskButton();
     renderAskOutput();
+    showToast("Request cancelled");
   }
 
   function cancelSearch() {
@@ -2140,15 +3437,22 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     if (state.search.ctrl) {
       try { state.search.ctrl.abort(); } catch (e) {}
     }
-    state.search.status = "idle";
+    state.search.status = state.search.results.length ? "done" : "idle";
     state.search.ctrl = null;
-    state.search.results = [];
-    state.search.hasMore = false;
     state.search.loadingMore = false;
     updateSearchButton();
     renderSearchOutput();
+    showToast("Search cancelled");
   }
 
+  function pushSessionResult(result) {
+    if (!result || !result.query) return;
+    state.ask.session.unshift(result);
+    if (state.ask.session.length > 8) state.ask.session.length = 8;
+    state.ask.activeSessionIdx = 0;
+  }
+
+  /* ---------- Run Ask ---------- */
   async function runAsk() {
     const qInput = $("#q-input");
     if (!qInput) return;
@@ -2164,8 +3468,10 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       return;
     }
     clearFieldError();
+    stopTts();
     const mode = currentMode();
-    const filters = { lang: state.filters.lang, sect: state.filters.sect, source_type: state.filters.source_type };
+    const filters = { lang: state.askFilters.lang, sect: state.askFilters.sect, source_type: state.askFilters.source_type };
+    const topK = state.cfg.topK || 5;
     if (state.ask.ctrl) {
       try { state.ask.ctrl.abort(); } catch (e) {}
     }
@@ -2176,39 +3482,48 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       ? "Searching fatwas and generating grounded answer…"
       : (mode === "puter" ? "Searching fatwas and asking Puter AI…" : "Searching the corpus…");
     const loadingSub = mode === "ask"
-      ? "This can take a few seconds."
-      : (mode === "puter" ? "Puter runs in your browser and may ask you to sign in." : "");
-    state.ask = { status: "loading", attempt: attempt, ctrl: ctrl, result: state.ask.result, error: "", last: last, loadingTitle: loadingTitle, loadingSub: loadingSub };
+      ? "Retrieving top " + topK + " sources and citing them."
+      : (mode === "puter" ? "Puter runs in your browser and may prompt you to sign in." : "");
+    state.ask.status = "loading";
+    state.ask.ctrl = ctrl;
+    state.ask.error = "";
+    state.ask.errorKind = "";
+    state.ask.last = last;
+    state.ask.loadingTitle = loadingTitle;
+    state.ask.loadingSub = loadingSub;
     updateAskButton();
     renderAskOutput();
-    addHistory({ query: q, mode: mode, filters: filters, tab: "ask" });
+
     try {
+      let resultObj = null;
       if (mode === "search") {
-        const data = await apiFetch("/search?" + buildSearchParams(q, filters, 15, 0), { signal: ctrl.signal, timeout: 25000 });
+        const data = await apiFetch("/search?" + buildSearchParams(q, filters, SEARCH_LIMIT, 0), { signal: ctrl.signal, timeout: 25000 });
         if (attempt !== state.ask.attempt) return;
         const sources = (data.results || []).map(sanitizeSource).filter(Boolean);
         const notice = sources.length ? "" : "No matching fatwas found. Try shorter keywords or set Language/Sect filters to All.";
-        state.ask = { status: "done", attempt: attempt, ctrl: null, error: "", last: last, loadingTitle: "", loadingSub: "", result: { kind: "search", query: q, mode: mode, sources: sources, notice: notice, answer: "", model: "" } };
+        resultObj = { kind: "search", query: q, mode: mode, filters: filters, sources: sources, notice: notice, answer: "", model: "" };
       } else if (mode === "puter") {
-        const data = await apiFetch("/search?" + buildSearchParams(q, filters, 5, 0), { signal: ctrl.signal, timeout: 25000 });
+        const data = await apiFetch("/search?" + buildSearchParams(q, filters, topK, 0), { signal: ctrl.signal, timeout: 25000 });
         if (attempt !== state.ask.attempt) return;
         const sources = (data.results || []).map(sanitizeSource).filter(Boolean);
         if (!sources.length) {
-          state.ask = { status: "done", attempt: attempt, ctrl: null, error: "", last: last, loadingTitle: "", loadingSub: "", result: { kind: "search", query: q, mode: mode, sources: [], notice: "No matching fatwas found. Try shorter keywords or adjust filters.", answer: "", model: "" } };
-          return;
-        }
-        let answer = "";
-        let puterErr = "";
-        try {
-          answer = await askWithPuter(q, sources, filters.lang);
-        } catch (pe) {
-          puterErr = (pe && pe.message) ? pe.message : "Puter request failed.";
-        }
-        if (attempt !== state.ask.attempt) return;
-        if (puterErr) {
-          state.ask = { status: "done", attempt: attempt, ctrl: null, error: "", last: last, loadingTitle: "", loadingSub: "", result: { kind: "notice", query: q, mode: mode, sources: sources, notice: "Puter AI failed (" + puterErr + "). Showing matched fatwa sources below.", answer: "", model: "Puter Browser AI ($0)" } };
+          resultObj = { kind: "search", query: q, mode: mode, filters: filters, sources: [], notice: "No matching fatwas found. Try shorter keywords or adjust filters.", answer: "", model: "" };
         } else {
-          state.ask = { status: "done", attempt: attempt, ctrl: null, error: "", last: last, loadingTitle: "", loadingSub: "", result: { kind: "answer", query: q, mode: mode, sources: sources, notice: "", answer: answer, model: "Puter Browser AI ($0)" } };
+          let answer = "";
+          let puterErr = "";
+          try {
+            answer = await askWithPuter(q, sources, filters.lang, ctrl.signal);
+          } catch (pe) {
+            if (pe && pe.name === "AbortError") throw pe;
+            puterErr = (pe && pe.message) ? pe.message : "Puter request failed.";
+          }
+          if (attempt !== state.ask.attempt) return;
+          const mName = state.cfg.puterModel ? ("Puter AI · " + state.cfg.puterModel) : "Puter Browser AI ($0)";
+          if (puterErr) {
+            resultObj = { kind: "notice", query: q, mode: mode, filters: filters, sources: sources, notice: "Puter AI failed (" + puterErr + "). Showing matched fatwa sources below.", answer: "", model: mName };
+          } else {
+            resultObj = { kind: "answer", query: q, mode: mode, filters: filters, sources: sources, notice: "", answer: answer, model: mName };
+          }
         }
       } else {
         const body = {
@@ -2216,7 +3531,7 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
           lang: filters.lang,
           sect: filters.sect,
           source_type: filters.source_type,
-          top_k: 5,
+          top_k: topK,
           provider: state.cfg.provider || "auto"
         };
         if (state.cfg.userKey) body.api_key = state.cfg.userKey;
@@ -2227,12 +3542,25 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
         const rawNotice = data.notice ? String(data.notice) : "";
         const notice = answer ? "" : rawNotice;
         const kind = answer ? "answer" : (notice ? "notice" : "search");
-        state.ask = { status: "done", attempt: attempt, ctrl: null, error: "", last: last, loadingTitle: "", loadingSub: "", result: { kind: kind, query: q, mode: mode, sources: sources, notice: notice, answer: answer, model: data.model || "AI" } };
+        resultObj = { kind: kind, query: q, mode: mode, filters: filters, sources: sources, notice: notice, answer: answer, model: data.model || "AI" };
       }
+
+      state.ask.status = "done";
+      state.ask.ctrl = null;
+      state.ask.result = resultObj;
+      state.ask.loadingTitle = "";
+      state.ask.loadingSub = "";
+      pushSessionResult(resultObj);
+      addHistory({ query: q, mode: mode, filters: filters, tab: "ask", count: (resultObj.sources || []).length });
     } catch (err) {
       if (attempt !== state.ask.attempt) return;
       if (err && err.name === "AbortError") return;
-      state.ask = { status: "error", attempt: attempt, ctrl: null, result: state.ask.result, error: (err && err.message) ? err.message : "Request failed.", last: last, loadingTitle: "", loadingSub: "" };
+      state.ask.status = "error";
+      state.ask.ctrl = null;
+      state.ask.error = (err && err.message) ? err.message : "Request failed.";
+      state.ask.errorKind = (err && err.offline) ? "offline" : ((err && err.timeout) ? "timeout" : "");
+      state.ask.loadingTitle = "";
+      state.ask.loadingSub = "";
     } finally {
       if (attempt === state.ask.attempt) {
         updateAskButton();
@@ -2247,6 +3575,11 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     const s = state.search;
     if (append) {
       if (s.status !== "done" || s.loadingMore || !s.hasMore) return;
+      if (s.results.length >= MAX_OFFSET) {
+        s.hasMore = false;
+        renderSearchOutput();
+        return;
+      }
       const attempt = s.attempt;
       const ctrl = new AbortController();
       s.ctrl = ctrl;
@@ -2261,7 +3594,7 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
         const existing = new Set(state.search.results.map(sourceKey));
         const fresh = raw.filter(function (item) { return !existing.has(sourceKey(item)); });
         state.search.results = state.search.results.concat(fresh);
-        state.search.hasMore = raw.length >= SEARCH_LIMIT && fresh.length > 0;
+        state.search.hasMore = raw.length >= SEARCH_LIMIT && fresh.length > 0 && state.search.results.length < MAX_OFFSET;
         state.search.loadingMore = false;
         state.search.ctrl = null;
         renderSearchOutput();
@@ -2291,7 +3624,7 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       return;
     }
     clearSearchError();
-    const filters = { lang: state.filters.lang, sect: state.filters.sect, source_type: state.filters.source_type };
+    const filters = { lang: state.searchFilters.lang, sect: state.searchFilters.sect, source_type: state.searchFilters.source_type };
     if (state.search.ctrl) {
       try { state.search.ctrl.abort(); } catch (e) {}
     }
@@ -2299,12 +3632,11 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     const attempt = ++state.search.attempt;
     state.search = {
       status: "loading", attempt: attempt, ctrl: ctrl, query: q, usedFilters: filters,
-      results: [], hasMore: false, loadingMore: false, error: "",
+      results: [], sortBy: "relevance", hasMore: false, loadingMore: false, error: "", errorKind: "",
       last: { query: q, filters: filters }
     };
     updateSearchButton();
     renderSearchOutput();
-    addHistory({ query: q, mode: "search", filters: filters, tab: "search" });
     try {
       const params = buildSearchParams(q, filters, SEARCH_LIMIT, 0);
       const data = await apiFetch("/search?" + params, { signal: ctrl.signal, timeout: 25000 });
@@ -2312,14 +3644,16 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       const items = (data.results || []).map(sanitizeSource).filter(Boolean);
       state.search.status = "done";
       state.search.results = items;
-      state.search.hasMore = items.length >= SEARCH_LIMIT;
+      state.search.hasMore = items.length >= SEARCH_LIMIT && items.length < MAX_OFFSET;
       state.search.ctrl = null;
       state.search.error = "";
+      addHistory({ query: q, mode: "search", filters: filters, tab: "search", count: items.length });
     } catch (err) {
       if (attempt !== state.search.attempt) return;
       if (err && err.name === "AbortError") return;
       state.search.status = "error";
       state.search.error = (err && err.message) ? err.message : "Search failed.";
+      state.search.errorKind = (err && err.offline) ? "offline" : ((err && err.timeout) ? "timeout" : "");
       state.search.ctrl = null;
       state.search.results = [];
       state.search.hasMore = false;
@@ -2337,9 +3671,9 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     if (!last) return;
     const input = $("#q-input");
     if (input) { input.value = last.query; updateCharCount(); }
-    setMode(last.mode || "ask");
-    state.filters = { lang: last.filters.lang || "", sect: last.filters.sect || "", source_type: last.filters.source_type || "" };
-    syncFilterControls();
+    setMode(last.mode || "ask", true);
+    state.askFilters = { lang: last.filters.lang || "", sect: last.filters.sect || "", source_type: last.filters.source_type || "" };
+    syncAskFilters();
     clearFieldError();
     runAsk();
   }
@@ -2349,17 +3683,64 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     if (!last) return;
     const input = $("#search-input");
     if (input) input.value = last.query;
-    state.filters = { lang: last.filters.lang || "", sect: last.filters.sect || "", source_type: last.filters.source_type || "" };
-    syncFilterControls();
+    state.searchFilters = { lang: last.filters.lang || "", sect: last.filters.sect || "", source_type: last.filters.source_type || "" };
+    syncSearchFilters();
     clearSearchError();
     runSearch();
+  }
+
+  /* ---------- Voice Input (Web Speech API) ---------- */
+  function setupVoiceInput() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const btn = $("#voice-btn");
+    if (!SpeechRec || !btn) return;
+    btn.hidden = false;
+    let rec = null;
+    let listening = false;
+    btn.addEventListener("click", function () {
+      if (listening && rec) {
+        try { rec.stop(); } catch (e) {}
+        return;
+      }
+      try {
+        rec = new SpeechRec();
+        const lang = state.askFilters.lang;
+        rec.lang = lang === "ur" ? "ur-PK" : (lang === "ar" ? "ar-SA" : "en-US");
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        listening = true;
+        btn.classList.add("is-recording");
+        btn.setAttribute("aria-label", "Stop voice input");
+        rec.onresult = function (ev) {
+          const transcript = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
+          const input = $("#q-input");
+          if (transcript && input) {
+            input.value = (input.value ? input.value.trim() + " " : "") + transcript;
+            updateCharCount();
+            clearFieldError();
+            input.focus();
+          }
+        };
+        rec.onerror = function () { showToast("Voice input could not capture audio.", "error"); };
+        rec.onend = function () {
+          listening = false;
+          btn.classList.remove("is-recording");
+          btn.setAttribute("aria-label", "Voice input");
+        };
+        rec.start();
+      } catch (e) {
+        listening = false;
+        btn.classList.remove("is-recording");
+        showToast("Voice input is unavailable.", "error");
+      }
+    });
   }
 
   /* ---------- Textarea ---------- */
   function autoGrow(input) {
     if (!input) return;
     input.style.height = "auto";
-    const next = Math.min(Math.max(input.scrollHeight, 104), 260);
+    const next = Math.min(Math.max(input.scrollHeight, 98), 260);
     input.style.height = next + "px";
   }
 
@@ -2370,9 +3751,10 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     autoGrow(input);
   }
 
-  /* ---------- Delegated actions ---------- */
-  function jumpToCitation(n) {
-    const card = document.getElementById("ask-src-" + n);
+  /* ---------- Citations & Delegated Clicks ---------- */
+  function jumpToCitation(n, scope) {
+    const prefix = scope === "reader" ? "reader-src-" : "ask-src-";
+    const card = document.getElementById(prefix + n);
     if (!card) return;
     const body = card.querySelector(".src-a");
     const toggle = card.querySelector("[data-toggle-src]");
@@ -2390,9 +3772,34 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
   }
 
   async function handleDelegatedClick(ev) {
-    const target = ev.target && ev.target.nodeType === 1 ? ev.target.closest("button, a") : null;
+    const target = ev.target && ev.target.nodeType === 1 ? ev.target.closest("button, a, [data-open-reader]") : null;
     if (!target) return;
 
+    if (target.hasAttribute("data-open-reader")) {
+      const scope = target.dataset.scope || "ask";
+      const idx = Number(target.dataset.openReader);
+      const list = getScopeSources(scope);
+      if (list && list[idx]) openSourceReader(list[idx], "[" + (idx + 1) + "]");
+      return;
+    }
+    if (target.hasAttribute("data-open-saved")) {
+      const key = target.dataset.openSaved;
+      const item = state.saved.find(function (it) { return it.key === key; });
+      if (!item) return;
+      if (item.type === "source") openSourceReader(item.source, "Saved");
+      else openSavedAnswerReader(item);
+      return;
+    }
+    if (target.hasAttribute("data-session-idx")) {
+      const idx = Number(target.dataset.sessionIdx);
+      if (state.ask.session[idx]) {
+        state.ask.activeSessionIdx = idx;
+        state.ask.result = state.ask.session[idx];
+        state.ask.status = "done";
+        renderAskOutput();
+      }
+      return;
+    }
     if (target.hasAttribute("data-save-source")) {
       const scope = target.dataset.scope;
       const idx = Number(target.dataset.saveSource);
@@ -2404,6 +3811,10 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       if (state.ask.result && state.ask.result.answer) toggleSaveAnswer(state.ask.result);
       return;
     }
+    if (target.hasAttribute("data-tts-answer")) {
+      if (state.ask.result && state.ask.result.answer) toggleTts(state.ask.result.answer);
+      return;
+    }
     if (target.hasAttribute("data-toggle-src")) {
       const scope = target.dataset.scope || "ask";
       const idx = Number(target.dataset.toggleSrc);
@@ -2413,11 +3824,11 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       if (!body) return;
       const expanded = body.classList.toggle("clamped") === false;
       target.setAttribute("aria-expanded", String(expanded));
-      target.textContent = expanded ? "Show less" : "Read full fatwa";
+      target.textContent = expanded ? "Show less" : "Expand inline";
       return;
     }
     if (target.hasAttribute("data-cite")) {
-      jumpToCitation(Number(target.dataset.cite));
+      jumpToCitation(Number(target.dataset.cite), target.dataset.citeScope || "ask");
       return;
     }
     if (target.hasAttribute("data-cancel-ask")) { cancelAsk(); return; }
@@ -2425,6 +3836,18 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     if (target.hasAttribute("data-retry-ask")) { retryAsk(); return; }
     if (target.hasAttribute("data-retry-search")) { retrySearch(); return; }
     if (target.hasAttribute("data-load-more")) { runSearch(true); return; }
+    if (target.hasAttribute("data-ask-from-search")) {
+      const q = state.search.query;
+      if (!q) return;
+      state.askFilters = Object.assign({}, state.search.usedFilters || state.searchFilters);
+      syncAskFilters();
+      const input = $("#q-input");
+      if (input) { input.value = q; updateCharCount(); }
+      if (currentMode() === "search") setMode("ask", true);
+      switchTab("ask");
+      runAsk();
+      return;
+    }
     if (target.hasAttribute("data-copy-answer")) {
       const result = state.ask.result;
       if (!result || !result.answer) return;
@@ -2432,16 +3855,25 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       showToast(ok ? "Answer copied" : "Could not copy", ok ? "success" : "error");
       return;
     }
+    if (target.hasAttribute("data-link-answer")) {
+      const result = state.ask.result;
+      if (!result || !result.query) return;
+      const url = buildShareUrl(result.query, "ask", result.mode, result.filters);
+      const ok = await copyText(url);
+      showToast(ok ? "Shareable link copied" : "Could not copy link", ok ? "success" : "error");
+      return;
+    }
     if (target.hasAttribute("data-share-answer")) {
       const result = state.ask.result;
       if (!result || !result.answer) return;
       const text = formatAnswerText(result);
+      const url = buildShareUrl(result.query, "ask", result.mode, result.filters);
       if (navigator.share) {
-        try { await navigator.share({ title: "Fatwa AI Answer", text: text }); return; }
+        try { await navigator.share({ title: "Fatwa AI Answer", text: text, url: url || undefined }); return; }
         catch (err) { if (err && err.name === "AbortError") return; }
       }
       const ok = await copyText(text);
-      showToast(ok ? "Answer copied (sharing is not available here)" : "Could not share", ok ? "success" : "error");
+      showToast(ok ? "Answer copied (native share unavailable)" : "Could not share", ok ? "success" : "error");
       return;
     }
     if (target.hasAttribute("data-remove-saved")) {
@@ -2483,6 +3915,8 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     }
     if (target.hasAttribute("data-clear-history")) {
       if (!state.history.length) { showToast("History is already empty."); return; }
+      const yes = await confirmDialog("Clear history?", "Remove all " + state.history.length + " recent searches and questions from this browser?", "Clear history");
+      if (!yes) return;
       state.history = [];
       writeJSON(HISTORY_KEY, state.history);
       renderHistory();
@@ -2491,7 +3925,8 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     }
     if (target.hasAttribute("data-clear-saved")) {
       if (!state.saved.length) { showToast("Saved list is already empty."); return; }
-      if (!window.confirm("Remove all saved fatwas and answers?")) return;
+      const yes = await confirmDialog("Clear all saved items?", "Remove all " + state.saved.length + " bookmarked fatwas and grounded answers?", "Clear all");
+      if (!yes) return;
       state.saved = [];
       writeJSON(SAVED_KEY, state.saved);
       updateTabBadge();
@@ -2506,7 +3941,8 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       return;
     }
     if (target.hasAttribute("data-reset-app")) {
-      if (!window.confirm("Reset all settings, history, and saved items in this browser?")) return;
+      const yes = await confirmDialog("Reset all app data?", "This clears all settings, API key, saved bookmarks, and history from this browser.", "Reset app");
+      if (!yes) return;
       try {
         [CFG_KEY, THEME_KEY, SAVED_KEY, HISTORY_KEY].forEach(function (k) { localStorage.removeItem(k); });
       } catch (e) {}
@@ -2532,9 +3968,8 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       return;
     }
     if (btn) btn.disabled = true;
-    const ok = await checkHealth(url, { silent: true });
+    await checkHealth(url, { toast: true });
     if (btn) btn.disabled = false;
-    showToast(ok ? "Connected to the search server." : "Could not reach the server.", ok ? "success" : "error");
   }
 
   async function saveSettings(ev) {
@@ -2556,20 +3991,65 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     const keyInput = $("#user-key");
     const remember = $("#remember-key");
     const provider = $("#provider-select");
+    const puterModel = $("#puter-model-select");
     state.cfg.apiUrl = apiUrl;
     state.cfg.userKey = keyInput ? keyInput.value.trim() : "";
     state.cfg.rememberKey = !!(remember && remember.checked);
     state.cfg.provider = provider ? provider.value : "auto";
+    state.cfg.puterModel = puterModel ? puterModel.value : "";
     if (apiInput) apiInput.value = apiUrl;
-    saveConfigToStorage();
-    showToast("Settings saved. Testing connection…");
+    const savedOk = saveConfigToStorage(true);
+    if (!savedOk) {
+      showToast("Applied for this session (browser storage is unavailable).", "error");
+    } else {
+      showToast("Settings saved. Testing connection…");
+    }
     if (saveBtn) saveBtn.disabled = true;
-    const ok = await checkHealth(apiUrl, { silent: true });
+    const ok = await checkHealth(apiUrl, { toast: false });
     if (saveBtn) saveBtn.disabled = false;
     showToast(ok ? "Connected to the search server." : "Saved, but the server could not be reached.", ok ? "success" : "error");
   }
 
-  /* ---------- Init and events ---------- */
+  /* ---------- Deep Links (?q=, ?tab=, ?mode=, ?lang=, ?sect=, ?type=) ---------- */
+  function applyUrlParams() {
+    const params = new URLSearchParams(location.search);
+    const q = (params.get("q") || "").trim();
+    const tab = params.get("tab") || "";
+    const mode = params.get("mode") || "";
+    const lang = params.get("lang") || "";
+    const sect = params.get("sect") || "";
+    const type = params.get("type") || params.get("source_type") || "";
+
+    if (mode && ["ask", "puter", "search"].indexOf(mode) >= 0) {
+      setMode(mode, false);
+    }
+    if (tab === "search") {
+      if (lang) state.searchFilters.lang = lang;
+      if (sect) state.searchFilters.sect = sect;
+      if (type) state.searchFilters.source_type = type;
+      syncSearchFilters();
+      switchTab("search");
+      if (q) {
+        const input = $("#search-input");
+        if (input) input.value = q;
+        runSearch();
+      }
+      return;
+    }
+    if (lang) state.askFilters.lang = lang;
+    if (sect) state.askFilters.sect = sect;
+    if (type) state.askFilters.source_type = type;
+    syncAskFilters();
+    if (tab && TABS.indexOf(tab) >= 0) switchTab(tab);
+    if (q) {
+      const input = $("#q-input");
+      if (input) { input.value = q; updateCharCount(); }
+      switchTab("ask");
+      runAsk();
+    }
+  }
+
+  /* ---------- Service Worker & Event Binding ---------- */
   function registerServiceWorker() {
     if (!("serviceWorker" in navigator)) return;
     const host = location.hostname;
@@ -2602,10 +4082,19 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     const themeBtn = $("#theme-btn");
     if (themeBtn) {
       themeBtn.addEventListener("click", function () {
-        const eff = effectiveTheme();
-        setTheme(eff === "dark" ? "light" : "dark", true);
+        setTheme(effectiveTheme() === "dark" ? "light" : "dark", true);
       });
     }
+    const fontBtn = $("#font-cycle-btn");
+    if (fontBtn) {
+      fontBtn.addEventListener("click", function () {
+        const idx = FONT_SIZES.indexOf(state.cfg.fontSize);
+        const next = FONT_SIZES[(idx + 1) % FONT_SIZES.length];
+        setFontSize(next, true, true);
+      });
+    }
+    const brandBtn = $("#brand-home-btn");
+    if (brandBtn) brandBtn.addEventListener("click", function () { switchTab("ask"); });
     const pill = $("#conn-pill");
     if (pill) pill.addEventListener("click", function () { switchTab("settings"); });
 
@@ -2635,6 +4124,7 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     if (clearBtn) {
       clearBtn.addEventListener("click", function () {
         if (state.ask.status === "loading") cancelAsk();
+        stopTts();
         const input = $("#q-input");
         if (input) input.value = "";
         updateCharCount();
@@ -2643,6 +4133,7 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
         state.ask.result = null;
         state.ask.error = "";
         state.ask.last = null;
+        state.ask.activeSessionIdx = -1;
         updateAskButton();
         renderAskOutput();
         if (input) input.focus();
@@ -2650,14 +4141,33 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     }
 
     $$('input[name="mode"]').forEach(function (radio) {
-      radio.addEventListener("change", updateModeHint);
+      radio.addEventListener("change", function () { if (radio.checked) setMode(radio.value, true); });
     });
     $$('input[name="theme"]').forEach(function (radio) {
       radio.addEventListener("change", function () { if (radio.checked) setTheme(radio.value, true); });
     });
-    $$(".filter-select").forEach(function (select) {
-      select.addEventListener("change", function () { setFilter(select.dataset.filter, select.value); });
+    $$('input[name="fontsize"]').forEach(function (radio) {
+      radio.addEventListener("change", function () { if (radio.checked) setFontSize(radio.value, true, false); });
     });
+    $$(".ask-filter-select").forEach(function (select) {
+      select.addEventListener("change", function () {
+        const key = select.dataset.filter;
+        if (key in state.askFilters) { state.askFilters[key] = select.value; syncAskFilters(); }
+      });
+    });
+    $$(".search-filter-select").forEach(function (select) {
+      select.addEventListener("change", function () {
+        const key = select.dataset.filter;
+        if (key in state.searchFilters) { state.searchFilters[key] = select.value; syncSearchFilters(); }
+      });
+    });
+    const topkSel = $("#ask-topk");
+    if (topkSel) {
+      topkSel.addEventListener("change", function () {
+        state.cfg.topK = Number(topkSel.value) || 5;
+        saveConfigToStorage(true);
+      });
+    }
 
     const filtersToggle = $("#filters-toggle");
     if (filtersToggle) {
@@ -2669,11 +4179,18 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
         filtersToggle.setAttribute("aria-expanded", String(willOpen));
       });
     }
-    const clearFilters = $("#clear-filters-btn");
-    if (clearFilters) {
-      clearFilters.addEventListener("click", function () {
-        state.filters = { lang: "", sect: "", source_type: "" };
-        syncFilterControls();
+    const clearAskFilters = $("#clear-ask-filters-btn");
+    if (clearAskFilters) {
+      clearAskFilters.addEventListener("click", function () {
+        state.askFilters = { lang: "", sect: "", source_type: "" };
+        syncAskFilters();
+      });
+    }
+    const clearSearchFilters = $("#clear-search-filters-btn");
+    if (clearSearchFilters) {
+      clearSearchFilters.addEventListener("click", function () {
+        state.searchFilters = { lang: "", sect: "", source_type: "" };
+        syncSearchFilters();
       });
     }
 
@@ -2688,8 +4205,55 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       });
     });
 
+    /* Saved & History local filters */
+    const savedFilterInput = $("#saved-filter-input");
+    if (savedFilterInput) {
+      savedFilterInput.addEventListener("input", function () {
+        state.savedFilter.text = savedFilterInput.value;
+        renderSaved();
+      });
+    }
+    $$("[data-saved-type]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.savedFilter.type = btn.dataset.savedType || "all";
+        $$("[data-saved-type]").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        renderSaved();
+      });
+    });
+    const historyFilterInput = $("#history-filter-input");
+    if (historyFilterInput) {
+      historyFilterInput.addEventListener("input", function () {
+        state.historyFilter.text = historyFilterInput.value;
+        renderHistory();
+      });
+    }
+    $$("[data-history-type]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.historyFilter.type = btn.dataset.historyType || "all";
+        $$("[data-history-type]").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        renderHistory();
+      });
+    });
+
+    /* Backup buttons */
+    const exportSavedBtn = $("#export-saved-btn");
+    if (exportSavedBtn) exportSavedBtn.addEventListener("click", function () { exportBackup(true); });
+    const exportAllBtn = $("#backup-export-btn");
+    if (exportAllBtn) exportAllBtn.addEventListener("click", function () { exportBackup(false); });
+    const importBtn = $("#backup-import-btn");
+    const importInput = $("#backup-file-input");
+    if (importBtn && importInput) {
+      importBtn.addEventListener("click", function () { importInput.click(); });
+      importInput.addEventListener("change", function () {
+        if (importInput.files && importInput.files[0]) importBackupFile(importInput.files[0]);
+        importInput.value = "";
+      });
+    }
+
     const testBtn = $("#test-conn-btn");
     if (testBtn) testBtn.addEventListener("click", testConnection);
+    const statsBtn = $("#load-stats-btn");
+    if (statsBtn) statsBtn.addEventListener("click", loadCorpusStats);
 
     const toggleKey = $("#toggle-key-btn");
     if (toggleKey) {
@@ -2704,24 +4268,54 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
       });
     }
 
+    /* Reader & Confirm modal bindings */
+    const readerBackdrop = $("#reader-backdrop");
+    const readerClose = $("#reader-close-btn");
+    const readerTts = $("#reader-tts-btn");
+    if (readerClose) readerClose.addEventListener("click", closeReader);
+    if (readerTts) readerTts.addEventListener("click", function () { toggleTts(state.readerText); });
+    if (readerBackdrop) {
+      readerBackdrop.addEventListener("click", function (ev) { if (ev.target === readerBackdrop) closeReader(); });
+    }
+    const confirmBackdrop = $("#confirm-backdrop");
+    const confirmCancel = $("#confirm-cancel-btn");
+    const confirmOk = $("#confirm-ok-btn");
+    if (confirmCancel) confirmCancel.addEventListener("click", function () { closeConfirm(false); });
+    if (confirmOk) confirmOk.addEventListener("click", function () { closeConfirm(true); });
+    if (confirmBackdrop) {
+      confirmBackdrop.addEventListener("click", function (ev) { if (ev.target === confirmBackdrop) closeConfirm(false); });
+    }
+
     document.addEventListener("click", function (ev) {
       handleDelegatedClick(ev).catch(function () {});
     });
 
     document.addEventListener("keydown", function (ev) {
-      if (ev.key !== "Escape") return;
-      if (state.tab === "ask" && state.ask.status === "loading") cancelAsk();
-      else if (state.tab === "search" && state.search.status === "loading") cancelSearch();
+      if (ev.key === "Escape") {
+        if ($("#confirm-backdrop") && !$("#confirm-backdrop").hidden) { closeConfirm(false); return; }
+        if ($("#reader-backdrop") && !$("#reader-backdrop").hidden) { closeReader(); return; }
+        if (state.tab === "ask" && state.ask.status === "loading") cancelAsk();
+        else if (state.tab === "search" && state.search.status === "loading") cancelSearch();
+        return;
+      }
+      if (ev.key === "/" && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+        const tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        if (state.tab === "ask") { ev.preventDefault(); $("#q-input").focus(); }
+        else if (state.tab === "search") { ev.preventDefault(); $("#search-input").focus(); }
+        else if (state.tab === "saved") { ev.preventDefault(); $("#saved-filter-input").focus(); }
+        else if (state.tab === "history") { ev.preventDefault(); $("#history-filter-input").focus(); }
+      }
     });
 
     window.addEventListener("offline", function () {
       state.server = { status: "error", total: 0, ai: false, message: "You are offline.", checkedAt: Date.now(), testedUrl: state.cfg.apiUrl };
       renderServerStatus();
-      showToast("You are offline. Some features may not work.", "error");
+      showToast("You are offline. Saved bookmarks remain readable.", "error");
     });
     window.addEventListener("online", function () {
       showToast("Back online.", "success");
-      checkHealth(state.cfg.apiUrl, { silent: true });
+      checkHealth(state.cfg.apiUrl, { toast: false });
     });
     window.addEventListener("scroll", function () {
       if (scrollTicking) return;
@@ -2756,13 +4350,17 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     const keyInput = $("#user-key");
     const remember = $("#remember-key");
     const provider = $("#provider-select");
+    const puterModel = $("#puter-model-select");
     if (apiInput) apiInput.value = state.cfg.apiUrl;
     if (keyInput) keyInput.value = state.cfg.userKey;
     if (remember) remember.checked = state.cfg.rememberKey;
     if (provider) provider.value = state.cfg.provider;
+    if (puterModel) puterModel.value = state.cfg.puterModel;
 
-    syncFilterControls();
-    updateModeHint();
+    setMode(state.cfg.mode, false);
+    applyFontSize();
+    syncAskFilters();
+    syncSearchFilters();
     updateCharCount();
     applyTheme();
     updateAskButton();
@@ -2772,8 +4370,10 @@ fieldset{border:0;padding:0;margin:0;min-inline-size:0}
     switchTab("ask");
     renderAskOutput();
     renderSearchOutput();
+    setupVoiceInput();
     bindEvents();
-    checkHealth(state.cfg.apiUrl, { silent: true });
+    checkHealth(state.cfg.apiUrl, { toast: false });
+    applyUrlParams();
     registerServiceWorker();
   }
 
