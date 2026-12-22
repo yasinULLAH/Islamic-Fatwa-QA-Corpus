@@ -11,7 +11,7 @@ A structured, multi-institution collection of **Islamic jurisprudence (Fatawa / 
 ---
 
 <!-- README_STATS_START -->
-*Last auto-updated on **2026-12-17 10:25:17 UTC***
+*Last auto-updated on **2026-12-21 07:36:55 UTC***
 
 ## Corpus Overview & Counts Summary
 
