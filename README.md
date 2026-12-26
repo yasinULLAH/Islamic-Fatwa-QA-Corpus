@@ -1,5 +1,19 @@
 # Islamic Fatwa Q&A Corpus
 
+---
+
+## 📦 Dataset files moved to a GitHub Release (December 2026)
+
+The account's **Git LFS storage quota (10 GB) was exhausted**, so the large
+data files that were tracked via Git LFS have been **moved out of the
+repository** to the **[data-v1 release](../../releases/tag/data-v1)** — release assets are
+free and do not count against the LFS quota.
+
+Moved (80 files, **3.22 GB**): every folder's `*_qa.jsonl` corpus. **Deleted (208 files, 3.46 GB): the redundant `.json` array duplicates** — each was exactly the same records as its `.jsonl` twin (one JSON object per line); regenerate an array from the `.jsonl` by wrapping its lines in `[ … ]`, or use the scraper's `export` step. Per-folder README file tables reflect the old in-repo layout — download from the release instead.
+
+> History was rewritten with `git filter-repo` so the old LFS objects can be
+> garbage-collected; commit hashes before 2026-12-26 have changed.
+
 A structured, multi-institution collection of **Islamic jurisprudence (Fatawa / Q&A)** datasets organized in descriptive per-institution folders, ready for **search engines, NLP research, RAG pipelines, and Islamic Q&A chatbots**.
 
 > **Licensing & legal:** code is [MIT](./LICENSE), the compilation is CC BY-NC-SA 4.0, and all fatwa texts remain © their respective institutions, included for non-commercial education and research. Collection was `robots.txt`-compliant and honoured Content-Signals. Read the full [License, Copyright & Legal Notices](#license-copyright--legal-notices) before reuse.
@@ -21,7 +35,7 @@ A structured, multi-institution collection of **Islamic jurisprudence (Fatawa / 
 | **Completed Q&A / Fatwa Records** | **`887,874`** | Committed & verified across `41` completed institutions |
 | **Remaining Planned Records** | **`0`** | All sources complete |
 | **Projected Total Corpus** | **`887,874`** | Completed + Remaining across all `41` sources |
-| **Dataset Size (`.json` + `.jsonl`)** | **`6.02 GB`** | `6,460,885,583` bytes tracked under Git LFS |
+| **Dataset Size (`.json` + `.jsonl`)** | **`6.02 GB`** | `6,460,885,583` bytes — now hosted on the data-v1 release (moved out of Git LFS) |
 
 ### Breakdown by Sect & Fiqh
 
