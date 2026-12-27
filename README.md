@@ -20,7 +20,7 @@ A structured, multi-institution collection of **Islamic jurisprudence (Fatawa / 
 
 > **Free use only, and a request for du'ā:** this corpus is shared for free apps, free websites, free research and free teaching — not for paid apps, subscriptions, paywalls or anything sold. We ask every user to make du'ā for the compilers and the institutions, and to keep the ṣalawāt line in their credits: **اللهم صلِّ على محمدٍ وعلى آل محمد**. Read [Copyright & Free-Use Request](./USAGE.md) for the full terms and copy-paste credit snippets.
 
-> **Live Web Apps:** Browse and search offline-first in [`index.html`](./index.html) (<https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/>), or query the full corpus instantly with grounded AI citations (no download required) in [`ask-ai.html`](./ask-ai.html) (<https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/ask-ai.html>).
+> **Live Web Apps:** Browse and search offline-first in [`index.html`](./index.html) (<https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/>) — now enhanced with lazy-loaded **4-language (`ur`, `en`, `Roman Urdu`, `ar`) metadata** for **542,711** unique titles, categories, and muftis (`meta_i18n/*.json.gz`) — or query the full corpus instantly with grounded AI citations (no download required) in [`ask-ai.html`](./ask-ai.html) (<https://yasinullah.github.io/Islamic-Fatwa-QA-Corpus/ask-ai.html>).
 
 ---
 

@@ -1,4 +1,4 @@
-const APP_VERSION = '1797739188-fea825e7';
+const APP_VERSION = '1798367600-r5meta';
 const CACHE_NAME = 'fatwa-search-' + APP_VERSION;
 const APP_SHELL = [
   "./",
@@ -53,6 +53,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (/\/sw\.js$/i.test(url.pathname)) return;
   if (/\.jsonl?(\?|$)/i.test(url.pathname)) return;
+  if (/\.gz(\?|$)/i.test(url.pathname)) return;
 
   const scopePath = new URL('./', self.registration.scope).pathname;
   const askAiPath = new URL('./ask-ai.html', self.registration.scope).pathname;

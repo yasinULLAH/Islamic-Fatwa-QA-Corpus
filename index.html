@@ -966,6 +966,15 @@ html[data-theme="dark"] .wv-frame{background:#1e1f20}
 .setrow .switch,.setrow .seg{flex:none}
 @media (max-width:760px){.prov-fields,.set-grid{grid-template-columns:1fr}.setrow{flex-wrap:wrap}.setrow .seg{flex-wrap:wrap}.setrow select.select,.setrow .select{max-width:100%}.ws-qedit{flex-wrap:wrap}}
 
+.meta-i18n-line{display:flex;flex-wrap:wrap;gap:6px 10px;margin:4px 0 6px;font-size:12.5px;line-height:1.45;color:var(--text-2)}
+.meta-i18n-chip{display:inline-flex;align-items:baseline;gap:4px;max-width:100%}
+.meta-i18n-chip b{font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:1px 5px;border-radius:4px;flex:none}
+.meta-i18n-box{margin:10px 0 14px;border:1px solid var(--line,rgba(128,128,128,.22));border-radius:10px;padding:8px 12px;background:var(--surface-2,rgba(128,128,128,.05));font-size:13px}
+.meta-i18n-box summary{cursor:pointer;font-weight:600;color:var(--text-2);user-select:none}
+.meta-i18n-grid{display:grid;gap:6px;margin-top:8px}
+.meta-i18n-row{display:grid;grid-template-columns:82px 1fr;gap:8px;align-items:baseline}
+.meta-i18n-row .ml{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase}
+@media(max-width:600px){.meta-i18n-row{grid-template-columns:1fr;gap:2px}}
 </style>
 </head>
 <body>
@@ -4837,6 +4846,7 @@ async function executeSearch(){
   var items=[];
   for(var i=0;i<docs.length;i++){ if(docs[i]) items.push(resultItemHTML(docs[i],ctx)); }
   listEl.innerHTML=items.join('');
+  scheduleResultMetaHydrate(docs);
   $('#no-results').hidden=res.total>0;
   if(!res.total) $('#no-results').innerHTML=noResultsHTML();
   renderPagination(res);
@@ -5087,6 +5097,120 @@ function makeSnippet(doc,ctx){
   var pre=oStart>0?'…':'', suf=oEnd<best.text.length?'…':'';
   return { label:best.label, html:pre+out+suf };
 }
+var META_I18N={shards:{mufti:null,category:null,title_ur:null,title_ar:null,title_en:null},loading:{},entityEl:null};
+function metaCleanKey(s){
+  if(s===null||s===undefined) return '';
+  var t=String(s);
+  if(t.indexOf('&')>=0){
+    if(!META_I18N.entityEl) META_I18N.entityEl=document.createElement('textarea');
+    META_I18N.entityEl.innerHTML=t;
+    t=META_I18N.entityEl.value;
+  }
+  if(t.indexOf('<')>=0&&t.indexOf('>')>=0) t=t.replace(/<[^>]+>/g,' ');
+  return t.replace(/[\ufeff\u200b\u200e\u200f]/g,'').replace(/\s+/g,' ').trim();
+}
+function loadMetaShard(name){
+  if(META_I18N.shards[name]) return Promise.resolve(META_I18N.shards[name]);
+  if(META_I18N.loading[name]) return META_I18N.loading[name];
+  if(typeof DecompressionStream!=='function'||typeof fetch!=='function') return Promise.resolve(null);
+  if(!/^https?:$/.test(location.protocol)) return Promise.resolve(null);
+  META_I18N.loading[name]=fetch('meta_i18n/'+name+'.json.gz',{cache:'force-cache'}).then(function(r){
+    if(!r.ok||!r.body) return null;
+    var ds=new DecompressionStream('gzip');
+    return new Response(r.body.pipeThrough(ds)).json();
+  }).then(function(data){
+    if(data&&typeof data==='object') META_I18N.shards[name]=data;
+    return META_I18N.shards[name];
+  }).catch(function(){ return null; }).finally(function(){ delete META_I18N.loading[name]; });
+  return META_I18N.loading[name];
+}
+function metaLookup(shard,raw){
+  var d=META_I18N.shards[shard];
+  if(!d||!raw) return null;
+  var k=metaCleanKey(raw);
+  return (k&&d[k])||null;
+}
+function metaTitleShard(lang){
+  if(lang==='ur'||lang==='ar'||lang==='en') return 'title_'+lang;
+  return 'title_ur';
+}
+function metaLineHTML(doc){
+  var t=doc.t||'';
+  if(!t) return '';
+  var l=(doc.l||'ur').toLowerCase();
+  var vals=metaLookup(metaTitleShard(l),t);
+  if(!vals) return '';
+  var order=l==='ur'?[[1,'EN'],[2,'RU']]:l==='ar'?[[1,'EN'],[0,'UR'],[2,'RU']]:[[0,'UR'],[2,'RU'],[3,'AR']];
+  var parts=[];
+  for(var i=0;i<order.length;i++){
+    var idx=order[i][0], lbl=order[i][1], v=vals[idx];
+    if(!v) continue;
+    var rtl=(idx===0||idx===3);
+    parts.push('<span class="meta-i18n-chip"><b>'+lbl+'</b><span dir="'+(rtl?'rtl':'ltr')+'"'+(idx===0?' class="urdu"':'')+'>'+esc(v)+'</span></span>');
+  }
+  return parts.length?'<div class="meta-i18n-line">'+parts.join('')+'</div>':'';
+}
+function metaReaderBoxHTML(doc){
+  var l=(doc.l||'ur').toLowerCase();
+  var tv=metaLookup(metaTitleShard(l),doc.t||'');
+  var mv=doc.m?metaLookup('mufti',doc.m):null;
+  var cats=(doc.c||[]);
+  var cv=null;
+  for(var ci=cats.length-1;ci>=0;ci--){ cv=metaLookup('category',cats[ci]); if(cv) break; }
+  if(!tv&&!mv&&!cv) return '';
+  var rows=[];
+  function pushGroup(heading,arr){
+    if(!arr) return;
+    var map=[[0,'Urdu',true],[1,'English',false],[2,'Roman',false],[3,'Arabic',true]];
+    rows.push('<div style="font-size:11px;font-weight:700;color:var(--text-3);margin-top:4px">'+esc(heading)+'</div>');
+    for(var i=0;i<map.length;i++){
+      var idx=map[i][0], lbl=map[i][1], rtl=map[i][2], v=arr[idx];
+      if(!v) continue;
+      rows.push('<div class="meta-i18n-row"><span class="ml">'+lbl+'</span><span dir="'+(rtl?'rtl':'ltr')+'"'+(idx===0?' class="urdu"':'')+'>'+esc(v)+'</span></div>');
+    }
+  }
+  if(tv) pushGroup('Title',tv);
+  if(cv) pushGroup('Category',cv);
+  if(mv) pushGroup('Mufti / Scholar',mv);
+  return '<details class="meta-i18n-box" open><summary>Multilingual metadata (UR · EN · Roman Urdu · AR)</summary><div class="meta-i18n-grid">'+rows.join('')+'</div></details>';
+}
+function scheduleResultMetaHydrate(docs){
+  if(!docs||!docs.length) return;
+  var need={};
+  for(var i=0;i<docs.length;i++){
+    if(!docs[i]||!docs[i].t) continue;
+    var s=metaTitleShard((docs[i].l||'ur').toLowerCase());
+    if(!META_I18N.shards[s]) need[s]=1;
+  }
+  var keys=Object.keys(need);
+  if(!keys.length) return;
+  Promise.all(keys.map(loadMetaShard)).then(function(){
+    var listEl=$('#result-list');
+    if(!listEl) return;
+    for(var i=0;i<docs.length;i++){
+      var d=docs[i]; if(!d) continue;
+      var slot=listEl.querySelector('[data-meta-uid="'+String(d.uid).replace(/"/g,'')+'"]');
+      if(slot && !slot.innerHTML){
+        var h=metaLineHTML(d);
+        if(h) slot.innerHTML=h;
+      }
+    }
+  });
+}
+function scheduleReaderMetaHydrate(doc,uid){
+  var l=(doc.l||'ur').toLowerCase();
+  var tShard=metaTitleShard(l);
+  var need=[];
+  if(!META_I18N.shards.mufti) need.push(loadMetaShard('mufti'));
+  if(!META_I18N.shards.category) need.push(loadMetaShard('category'));
+  if(!META_I18N.shards[tShard]) need.push(loadMetaShard(tShard));
+  if(!need.length) return;
+  Promise.all(need).then(function(){
+    if(S.route.name!=='reader'||S.route.uid!==uid) return;
+    var el=$('#reader-meta-i18n');
+    if(el) el.innerHTML=metaReaderBoxHTML(doc);
+  });
+}
 function resultItemHTML(doc,ctx,opts){
   opts=opts||{};
   var saved=S.saved.indexOf(doc.uid)>=0;
@@ -5109,7 +5233,7 @@ function resultItemHTML(doc,ctx,opts){
     '<div class="src"><span class="fav">'+esc((doc.i||'F').replace(/^Darul\s+/i,'').slice(0,1).toUpperCase())+'</span>'+
       '<span>'+(doc.u?'<a href="'+esc(doc.u)+'" target="_blank" rel="noopener noreferrer" style="color:inherit">'+esc(doc.i||'Source')+'</a>':esc(doc.i||'Source'))+'</span>'+
       '<span class="path" dir="auto">'+meta.slice(1).join(' › ')+'</span></div>'+
-    '<h3 class="'+(isUrdu(title)?'urdu'+(S.settings.nastaliq?' nastaliq':''):'')+'" dir="'+(isUrdu(title)?'rtl':'auto')+'"><a href="#/fatwa/'+encodeURIComponent(doc.uid)+'">'+inlineHighlight(title,needleList)+'</a></h3>'+
+    '<h3 class="'+(isUrdu(title)?'urdu'+(S.settings.nastaliq?' nastaliq':''):'')+'" dir="'+(isUrdu(title)?'rtl':'auto')+'"><a href="#/fatwa/'+encodeURIComponent(doc.uid)+'">'+inlineHighlight(title,needleList)+'</a></h3>'+    '<div data-meta-uid="'+esc(doc.uid)+'">'+metaLineHTML(doc)+'</div>'+
     (sn?'<p class="snippet'+(isUrdu(sn.html)?' urdu':'')+'" dir="'+(isUrdu(sn.html)?'rtl':'ltr')+'"><span class="lbl" dir="ltr">'+sn.label+'</span>'+sn.html+'</p>':'')+
     (opts.showNote&&note?'<div class="note-excerpt">'+icon('note')+'<span>'+esc(note.slice(0,220))+(note.length>220?'…':'')+'</span></div>':'')+
     '<div class="result-foot">'+badges.join(' ')+
@@ -5190,7 +5314,7 @@ async function renderReader(view, uid){
       '<div class="reader-src"><span class="fav" style="width:22px;height:22px;border-radius:6px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:12px;font-weight:800">'+esc((doc.i||'F').replace(/^Darul\s+/i,'').slice(0,1).toUpperCase())+'</span>'+
         (doc.u?'<a href="'+esc(doc.u)+'" target="_blank" rel="noopener noreferrer">'+esc(doc.i||'Source')+'</a>':esc(doc.i||'Source'))+
         (cats.length?'<span style="color:var(--text-3)">› '+esc(cats.join(' › '))+'</span>':'')+'</div>'+
-      '<h1 class="'+(titleUrdu?'urdu':'')+'" dir="'+(titleUrdu?'rtl':'auto')+'">'+(hlOn?inlineHighlight(titleText,needles):esc(titleText))+'</h1>'+
+      '<h1 class="'+(titleUrdu?'urdu':'')+'" dir="'+(titleUrdu?'rtl':'auto')+'">'+(hlOn?inlineHighlight(titleText,needles):esc(titleText))+'</h1>'+      '<div id="reader-meta-i18n">'+metaReaderBoxHTML(doc)+'</div>'+
       '<div class="reader-meta">'+meta.join('')+'</div>'+
       '<div class="reader-tools">'+
         '<button type="button" class="chip" data-act="font-dec" title="Decrease text size" aria-label="Decrease text size">'+icon('minus')+' A</button>'+
@@ -5226,6 +5350,7 @@ async function renderReader(view, uid){
       (prev?'<button class="btn" data-act="open" data-uid="'+esc(prev)+'">'+icon('left')+' Previous result</button>':'<span></span>')+
       (next?'<button class="btn" data-act="open" data-uid="'+esc(next)+'">Next result '+icon('right')+'</button>':'<span></span>')+
     '</div></div></div>';
+  scheduleReaderMetaHydrate(doc,uid);
   loadRelatedFatwas(uid);
 }
 async function loadRelatedFatwas(uid){
@@ -8472,6 +8597,7 @@ async function boot(){
   if(navigator.storage&&navigator.storage.persist){ setTimeout(function(){ navigator.storage.persist().catch(function(){}); },5000); }
   registerSW();
   syncInstallUI();
+  setTimeout(function(){ loadMetaShard('mufti'); loadMetaShard('category'); },1200);
   setTimeout(autoStartDefault,900);
 }
 async function autoStartDefault(){
