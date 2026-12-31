@@ -63,8 +63,11 @@ self.addEventListener('fetch', (event) => {
   if (req.mode === 'navigate' || isIndex || isAskAi) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
-      try {
-        const res = await fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }));
+      const cached = (await cache.match(req, { ignoreSearch: true }))
+        || (isAskAi ? await cache.match(new URL('./ask-ai.html', self.registration.scope).href, { ignoreSearch: true }) : null)
+        || (await cache.match('./index.html'))
+        || (await cache.match('./'));
+      const refresh = fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' })).then(async (res) => {
         if (res && res.ok && !res.redirected) {
           if (isIndex) {
             const scopeRoot = new URL('./', self.registration.scope).href;
@@ -77,14 +80,14 @@ self.addEventListener('fetch', (event) => {
             await cache.put(new URL('./ask-ai.html', self.registration.scope).href, res.clone()).catch(() => {});
           }
         }
+        return res;
+      }).catch(() => null);
+      if (cached) return cached;
+      const res = await refresh;
+      if (res && res.ok) {
         return res && res.redirected ? Response.redirect(res.url, 302) : res;
-      } catch (err) {
-        return (await cache.match(req, { ignoreSearch: true }))
-          || (isAskAi ? await cache.match(new URL('./ask-ai.html', self.registration.scope).href, { ignoreSearch: true }) : null)
-          || (await cache.match('./index.html'))
-          || (await cache.match('./'))
-          || Response.error();
       }
+      return Response.error();
     })());
     return;
   }
