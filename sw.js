@@ -1,4 +1,4 @@
-const APP_VERSION = '1798367600-r5meta';
+const APP_VERSION = '1798367601-r5meta';
 const CACHE_NAME = 'fatwa-search-' + APP_VERSION;
 const APP_SHELL = [
   "./",
@@ -28,14 +28,24 @@ self.addEventListener('install', (event) => {
         }
       } catch (err) {}
     }));
+    const hasIndex = await cache.match(new Request('./index.html'), { ignoreSearch: true })
+      || await cache.match(new Request('./'), { ignoreSearch: true });
+    if (!hasIndex) {
+      throw new Error('Could not precache index.html');
+    }
     await self.skipWaiting();
   })());
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)));
+    const newCache = await caches.open(CACHE_NAME);
+    const hasNewIndex = await newCache.match(new Request('./index.html'), { ignoreSearch: true })
+      || await newCache.match(new Request('./'), { ignoreSearch: true });
+    if (hasNewIndex) {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)));
+    }
     await self.clients.claim();
   })());
 });
@@ -82,7 +92,10 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       }).catch(() => null);
-      if (cached) return cached;
+      if (cached) {
+        event.waitUntil(refresh);
+        return cached;
+      }
       const res = await refresh;
       if (res && res.ok) {
         return res && res.redirected ? Response.redirect(res.url, 302) : res;
